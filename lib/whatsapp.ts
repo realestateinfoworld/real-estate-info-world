@@ -26,3 +26,10 @@ export function sampleWhatsappUrl(product: Product): string {
     `Hello, I requested a free sample of the ${product.name}. Please send it here.`
   )}`;
 }
+
+/** wa.me link that opens a chat with a question about a product before buying. */
+export function questionWhatsappUrl(product: Product): string {
+  return `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComponent(
+    `Hello, I have a question about the ${product.name} before I buy.`
+  )}`;
+}

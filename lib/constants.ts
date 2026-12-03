@@ -944,8 +944,8 @@ export const PURCHASE_STEPS = [
     body: "Pick the Dubai owner database or buyer leads for your market. Every dataset is one CRM-ready Excel file.",
   },
   {
-    title: "Pay by card or USDT",
-    body: "Enter your name and email on the dataset page. We send a secure payment link straight to you on WhatsApp.",
+    title: "Pay by card or crypto",
+    body: "Get a secure card payment link on WhatsApp, or pay directly in USDT, BTC, ETH or SOL and upload the receipt.",
   },
   {
     title: "Receive your Excel file",

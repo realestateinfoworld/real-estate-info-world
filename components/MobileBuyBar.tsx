@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
  * Mirrors its state onto <html data-buy-bar="visible|hidden"> so the footer
  * and the floating chat buttons can make room for it (see globals.css).
  */
-export function MobileBuyBar({ price, label }: { price: number; label: string }) {
+export function MobileBuyBar({ price, label, questionHref }: { price: number; label: string; questionHref: string }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -47,11 +47,13 @@ export function MobileBuyBar({ price, label }: { price: number; label: string })
         </div>
         <div className="flex flex-shrink-0 items-center gap-2">
           <a
-            href="#sample"
+            href={questionHref}
+            target="_blank"
+            rel="noopener noreferrer"
             tabIndex={visible ? 0 : -1}
             className="flex h-11 items-center rounded-full border border-line-strong px-4 text-sm font-semibold text-ivory"
           >
-            Free sample
+            Ask a question
           </a>
           <a
             href="#buy"
