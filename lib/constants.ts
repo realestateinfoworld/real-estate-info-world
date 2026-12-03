@@ -244,7 +244,7 @@ export const PRODUCTS: readonly Product[] = [
       emphasisColumn: 3,
     },
     seo: {
-      title: "Dubai Property Owner Database 2026 | 1M+ Verified Owners",
+      title: "Dubai Property Owners Database & Real Estate Database 2026",
       description:
         "Dubai property owner database: 1,000,000+ verified owners with direct mobiles in 200+ communities. Dubai real estate database for brokers. $300. Free sample.",
       keywords: [
