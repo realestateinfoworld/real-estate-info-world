@@ -13,8 +13,10 @@ import { ProductCard } from "@/components/ProductCard";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HowItWorks } from "@/components/HowItWorks";
 import { FaqList } from "@/components/FaqList";
-import { MARKETS, MARKET_ORDER, PRODUCTS, getProduct, getMarket, getFaqs, getUnitPriceLabel } from "@/lib/constants";
+import { MARKETS, MARKET_ORDER, PRODUCTS, TESTIMONIALS, getProduct, getMarket, getFaqs, getUnitPriceLabel } from "@/lib/constants";
 import { MobileBuyBar } from "@/components/MobileBuyBar";
+import { ExitPrompt } from "@/components/ExitPrompt";
+import { questionWhatsappUrl } from "@/lib/whatsapp";
 import { MIAMI_LINKS } from "@/components/MiamiSpotlight";
 import { GaEvent } from "@/components/GaEvent";
 import { getGuideForProduct } from "@/lib/guides";
@@ -59,6 +61,9 @@ export default async function ProductPage({ params }: Props) {
   const market = getMarket(product);
   const faqs = getFaqs(product);
   const isBuyer = product.type === "buyer";
+  // A review that matches what is on the page: owners, Dubai buyers, or the general one.
+  const testimonial =
+    product.type === "owner" ? TESTIMONIALS[0] : product.market === "dubai" ? TESTIMONIALS[1] : TESTIMONIALS[2];
 
   const guide = getGuideForProduct(product.slug);
   const others = PRODUCTS.filter((p) => p.slug !== product.slug);
@@ -327,10 +332,12 @@ export default async function ProductPage({ params }: Props) {
               <PaymentChooser product={product} />
 
               <a
-                href="#sample"
+                href={questionWhatsappUrl(product)}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="mt-4 block text-center text-sm font-semibold text-brand hover:text-brand-pale"
               >
-                Not ready to buy? Get a free sample first →
+                Have a question first? Ask us on WhatsApp →
               </a>
 
               <div className="mt-7 space-y-3 border-t border-line pt-6 text-sm">
@@ -345,6 +352,13 @@ export default async function ProductPage({ params }: Props) {
                   </div>
                 ))}
               </div>
+
+              <figure className="mt-6 rounded-2xl bg-brand/[0.06] p-5">
+                <blockquote className="text-sm leading-relaxed text-sand">&ldquo;{testimonial.quote}&rdquo;</blockquote>
+                <figcaption className="mt-3 text-xs text-stone">
+                  <span className="font-semibold text-ivory">{testimonial.name}</span> · {testimonial.role}
+                </figcaption>
+              </figure>
             </div>
           </aside>
         </div>
@@ -398,7 +412,8 @@ export default async function ProductPage({ params }: Props) {
         </section>
       )}
 
-      <MobileBuyBar price={product.price} label={product.shortName} />
+      <MobileBuyBar price={product.price} label={product.shortName} questionHref={questionWhatsappUrl(product)} />
+      <ExitPrompt productName={product.name} whatsappHref={questionWhatsappUrl(product)} />
 
       {/* Structured data for rich results */}
       <script
