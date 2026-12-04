@@ -200,7 +200,7 @@ export const PRODUCTS: readonly Product[] = [
     shortName: "Dubai Owner Database",
     type: "owner",
     market: "dubai",
-    version: "October 2026",
+    version: "November 2026",
     price: 300,
     premium: false,
     shortDescription:
@@ -337,7 +337,7 @@ export const PRODUCTS: readonly Product[] = [
     shortName: "Dubai Buyer Leads",
     type: "buyer",
     market: "dubai",
-    version: "November 2026",
+    version: "December 2026",
     price: 1200,
     premium: true,
     shortDescription:
@@ -451,7 +451,7 @@ export const PRODUCTS: readonly Product[] = [
     shortName: "Miami Buyer Leads",
     type: "buyer",
     market: "miami",
-    version: "November 2026",
+    version: "December 2026",
     price: 1500,
     premium: true,
     shortDescription:
@@ -575,7 +575,7 @@ export const PRODUCTS: readonly Product[] = [
     shortName: "California Buyer Leads",
     type: "buyer",
     market: "california",
-    version: "November 2026",
+    version: "December 2026",
     price: 1500,
     premium: true,
     shortDescription:
@@ -699,7 +699,7 @@ export const PRODUCTS: readonly Product[] = [
     shortName: "UK Buyer Leads",
     type: "buyer",
     market: "uk",
-    version: "November 2026",
+    version: "December 2026",
     price: 750,
     premium: true,
     shortDescription:
@@ -852,7 +852,7 @@ export const FAST_DELIVERY_BADGE =
   "⚡ Fastest Delivery in the Industry (10-Minute Instant Access Available)";
 
 /** Newest release across PRODUCTS, for site-wide copy. Update alongside PRODUCTS. */
-export const LATEST_RELEASE = "November 2026";
+export const LATEST_RELEASE = "December 2026";
 
 /** Headline numbers on the homepage. Update alongside PRODUCTS. */
 export const HOMEPAGE_STATS = [
