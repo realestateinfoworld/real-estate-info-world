@@ -184,7 +184,7 @@ export default function Home() {
               {
                 icon: Database,
                 title: "Refreshed monthly",
-                body: `Every dataset is updated each month. Current release: ${LATEST_RELEASE}.`,
+                body: `Every dataset is updated each month. Latest release: ${LATEST_RELEASE}.`,
               },
             ].map((item, i) => (
               <Reveal key={item.title} delay={0.08 * (i + 1)} className="md:col-span-6 lg:col-span-3">
