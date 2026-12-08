@@ -119,6 +119,85 @@ export const TOOLS: readonly Tool[] = [
     ],
   },
   {
+    slug: "dubai-rent-increase-calculator",
+    title: "Dubai Rent Increase Calculator (RERA)",
+    seo: {
+      title: "RERA Rent Calculator Dubai 2026 | Rent Increase Calculator",
+      description:
+        "Free RERA rent calculator for Dubai: see the maximum rent increase allowed at renewal under Decree 43 of 2013, from your rent and the average market rent.",
+      keywords: [
+        "RERA rent calculator",
+        "Dubai rent calculator",
+        "rent increase calculator Dubai",
+        "RERA rent increase",
+        "Dubai rental increase calculator",
+        "Decree 43 of 2013",
+        "Dubai rent increase rules",
+      ],
+    },
+    excerpt:
+      "See the most a Dubai landlord can raise the rent at renewal under the RERA bands, from the current rent and the average market rent.",
+    productSlug: "owner-database",
+    updated: "2026-12-08",
+    sections: [
+      {
+        heading: "How the RERA rent increase rules work",
+        paragraphs: [
+          "Under Decree No. 43 of 2013, a Dubai landlord can only raise the rent at renewal if the current rent is clearly below the average market rent for a similar unit. The further below the average it is, the bigger the increase allowed:",
+        ],
+        bullets: [
+          "Up to 10% below the average rent: no increase.",
+          "11% to 20% below: up to 5%.",
+          "21% to 30% below: up to 10%.",
+          "31% to 40% below: up to 15%.",
+          "More than 40% below: up to 20%.",
+        ],
+      },
+      {
+        heading: "Where the average rent comes from",
+        paragraphs: [
+          "The average is the official Dubai Rental Index for the same area, property type and size, published by the Dubai Land Department (DLD). Look your unit up on the DLD website or app, enter that figure as the average market rent above, and the calculator applies the bands for you.",
+          "Example: a 2-bed rented at AED 90,000 where the index average is AED 110,000 is 18.2% below the average, so the landlord can add up to 5%, or AED 4,500 a year.",
+        ],
+      },
+      {
+        heading: "Notice: 90 days before the contract ends",
+        paragraphs: [
+          "Dubai's rent law requires the landlord to give the tenant written notice of any change to the tenancy terms, including the rent, at least 90 days before the contract expires. Without that notice, the contract renews on the same terms.",
+        ],
+      },
+      {
+        heading: "For brokers: renewal time is listing time",
+        paragraphs: [
+          "When an owner learns they cannot raise the rent, many start comparing renewing, re-letting and selling. A broker who calls with the numbers for their building at that moment is the one who gets the mandate.",
+          "Our [Dubai Property Owner Database](/products/owner-database) lists 1,000,000+ owners across 200+ communities with building, unit, phone, mobile and email, so you can reach landlords before their renewal window. Read [how to find property owners in Dubai](/guides/how-to-find-property-owners-in-dubai) for the full playbook.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How much can a landlord increase rent in Dubai?",
+        answer:
+          "Between 0% and 20%, depending on how far the current rent is below the average market rent in the official Dubai Rental Index. If it is no more than 10% below the average, no increase is allowed.",
+      },
+      {
+        question: "How much notice does a landlord need to give to increase the rent?",
+        answer:
+          "At least 90 days' written notice before the tenancy contract ends. Without it, the contract renews on the same terms.",
+      },
+      {
+        question: "Is this the official RERA rent calculator?",
+        answer:
+          "No. It applies the same bands from Decree No. 43 of 2013 to the figures you enter. Use the Dubai Land Department's official Rental Index to get the average rent, and confirm before agreeing a renewal.",
+      },
+      {
+        question: "Can the rent go up if my rent is already at the market average?",
+        answer:
+          "Not under the RERA bands. An increase is only allowed when the current rent is more than 10% below the average market rent for a similar unit.",
+      },
+    ],
+  },
+  {
     slug: "dubai-dld-fees-calculator",
     title: "Dubai DLD Fees Calculator",
     seo: {
