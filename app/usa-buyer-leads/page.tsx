@@ -89,6 +89,7 @@ const FAQS = [
 ];
 
 const RESOURCES = [
+  { href: "/guides/real-estate-buyer-lead-email-templates", label: "Email templates for buyer leads" },
   { href: "/guides/miami-real-estate-buyer-leads", label: "How to get buyer leads in Miami" },
   { href: "/guides/miami-luxury-condo-buyers", label: "Miami luxury condo buyers" },
   { href: "/guides/california-real-estate-buyer-leads", label: "How to get buyer leads in California" },
