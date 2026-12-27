@@ -3,12 +3,12 @@ import { Suspense } from "react";
 import { Cinzel, Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
-import { Analytics } from "@vercel/analytics/next";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import FloatingTelegram from "@/components/FloatingTelegram";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { SiteAnalytics } from "@/components/SiteAnalytics";
 import { MetaPixel } from "@/components/MetaPixel";
 import { CONTACT, PRODUCTS, MARKETS, MARKET_ORDER } from "@/lib/constants";
 import { SITE_NAME, SITE_URL, jsonLd } from "@/lib/seo";
@@ -188,7 +188,7 @@ export default function RootLayout({
           </Suspense>
         )}
         <Toaster position="top-center" theme="light" closeButton richColors className="sonner-toast" />
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );

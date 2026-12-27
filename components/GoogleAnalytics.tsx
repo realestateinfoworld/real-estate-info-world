@@ -43,7 +43,9 @@ export function GoogleAnalytics({ gaId }: GoogleAnalyticsProps) {
         id="google-analytics"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
+          // Automated browsers are left out of GA, as in SiteAnalytics.
           __html: `
+            if (navigator.webdriver) window['ga-disable-${gaId}'] = true;
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
