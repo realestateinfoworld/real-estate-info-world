@@ -1,11 +1,11 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { ArrowDown, CreditCard, Wallet } from "lucide-react";
+import { ArrowDown, CreditCard, Mail, Wallet } from "lucide-react";
 import type { Product } from "@/lib/constants";
 import { trackGaEvent } from "@/lib/gtag";
 import { trackMetaEvent } from "@/lib/metaPixel";
-import { purchaseWhatsappUrl } from "@/lib/whatsapp";
+import { purchaseEmailUrl, purchaseWhatsappUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 type Method = "link" | "crypto" | null;
@@ -112,6 +112,13 @@ export function PaymentChooser({ product }: { product: Product }) {
             className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#25D366] text-sm font-semibold text-white transition-opacity hover:opacity-90"
           >
             <WhatsAppIcon className="h-4 w-4" /> Get the payment link on WhatsApp
+          </a>
+          <a
+            href={purchaseEmailUrl(product)}
+            onClick={requestLink}
+            className="mt-2.5 flex h-12 w-full items-center justify-center gap-2 rounded-full border border-line-strong text-sm font-semibold text-ivory transition-colors hover:border-brand/50"
+          >
+            <Mail className="h-4 w-4" /> Get it by email instead
           </a>
           <p className="mt-2.5 text-center text-[11px] leading-relaxed text-stone">
             Send the message and we reply with your secure payment link. File delivered within 10 minutes of payment.

@@ -1,5 +1,12 @@
 import { CONTACT, type Product } from "@/lib/constants";
 
+/** mailto: link asking for the payment link, for buyers who don't use WhatsApp. */
+export function purchaseEmailUrl(product: Product): string {
+  const subject = `Payment link: ${product.name}`;
+  const body = `Hello, I would like to purchase the ${product.name} ($${product.price.toLocaleString("en-US")}). Please send me the payment link.`;
+  return `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 /** wa.me link that opens a chat asking for the payment link for a product. */
 export function purchaseWhatsappUrl(product: Product, name?: string): string {
   const intro = name ? `Hello, this is ${name}.` : "Hello,";

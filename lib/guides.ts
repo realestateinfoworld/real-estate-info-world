@@ -133,6 +133,12 @@ const CORE_GUIDES: readonly Guide[] = [
         ],
       },
       {
+        heading: "Where owner data still helps",
+        paragraphs: [
+          "Knowing who owns what is still useful, as long as you do not cold call from it. Compare an owner file with your past-client list to find documented clients who own other units, and use it to pick the towers for your valuation ads. The [Dubai Property Owner Database](/products/owner-database) lists area, building, unit, rooms and size for 200+ communities, and you can [check a free sample](/free-sample?dataset=owner-database) for your community first.",
+        ],
+      },
+      {
         heading: "The UAE telemarketing rules still apply",
         paragraphs: [
           "Even when you may call someone, the UAE's 2024 telemarketing rules apply on top: call between 9am and 6pm, use a number registered to the company, and never call anyone on the Do Not Call Registry (DNCR).",
@@ -510,7 +516,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "Where Miami agents find buyers who are ready to transact — portals, paid ads, international buyers and buyer lead lists — and how to convert them.",
     productSlug: "miami-buyer-leads",
     published: "2026-10-13",
-    updated: "2026-10-13",
+    updated: "2026-12-27",
     readingMinutes: 7,
     sections: [
       {
@@ -553,14 +559,14 @@ const CORE_GUIDES: readonly Guide[] = [
         heading: "6. Verified buyer lead lists",
         paragraphs: [
           "A buyer lead list gives you a batch of people who are searching for Miami property right now, with the details you need to qualify them before you call. Our [Miami Real Estate Buyer Leads](/products/miami-buyer-leads) file contains 1,500+ buyers sourced this month from Google and social media campaigns, each with a verified email and phone, target neighborhood, property type, bedrooms, estimated budget in USD and purchase timeframe.",
-          "At $1,500 for the whole file, each lead costs about $1 — and you can be calling the \"Immediate (0–30 days)\" buyers within the hour.",
+          "At $1,500 for the whole file, each lead costs about $1 — and you can filter straight to the \"Immediate (0–30 days)\" buyers.",
         ],
       },
       {
         heading: "How to convert Miami buyer leads",
         paragraphs: ["Whatever the source, conversion comes down to process:"],
         bullets: [
-          "Reply the same day — ideally within minutes — by phone and email.",
+          "Reply to anyone who enquires with you the same day, ideally within minutes. For a bought list, start with a personal email.",
           "Qualify on timeframe and budget first; work \"Immediate\" and \"1–3 months\" buyers before browsers.",
           "Match each buyer to listings by neighborhood and property type and send them with a short, personal note.",
           "Put longer-timeframe buyers on a drip campaign of new listings and Miami market updates.",
@@ -612,7 +618,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "How California agents find buyers who are ready to move — from portals and paid ads to relocation and buyer lead lists — and the rules to follow when you reach out.",
     productSlug: "california-buyer-leads",
     published: "2026-10-13",
-    updated: "2026-10-13",
+    updated: "2026-12-27",
     readingMinutes: 7,
     sections: [
       {
@@ -662,7 +668,7 @@ const CORE_GUIDES: readonly Guide[] = [
         heading: "How to convert California buyer leads",
         paragraphs: ["The process that turns leads into closings:"],
         bullets: [
-          "Call new leads the same day and follow up with a personal email that names their target city and property type.",
+          "Email new leads the same day, naming their target city and property type, and call the ones who reply.",
           "Prioritise \"Immediate\" and \"1–3 months\" buyers; nurture the rest with listing alerts and market updates.",
           "Ask early whether they also need to sell — many California buyers are move-up buyers with a home to list.",
           "Have a written buyer agreement ready: since August 2024, NAR rules require one before touring a home with a buyer.",

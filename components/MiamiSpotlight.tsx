@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { ArrowRight, Check, Lock, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, Lock, Mail } from "lucide-react";
 import { SectionHeading } from "@/components/SectionHeading";
 import { buttonVariants } from "@/components/ui/button";
 import { getProduct } from "@/lib/constants";
-import { purchaseWhatsappUrl } from "@/lib/whatsapp";
 
 const miami = getProduct("miami-buyer-leads")!;
 
@@ -52,16 +51,20 @@ export function MiamiSpotlight() {
             <Link href={`/products/${miami.slug}#buy`} className={buttonVariants({ size: "lg" })}>
               Get Miami buyer leads · ${miami.price.toLocaleString()} <ArrowRight className="h-4 w-4" />
             </Link>
-            <a
-              href={purchaseWhatsappUrl(miami)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href={`/usa-buyer-leads?dataset=${miami.slug}#sample`}
               className={buttonVariants({ variant: "secondary", size: "lg" })}
             >
-              <MessageCircle className="h-4 w-4" /> Buy on WhatsApp
-            </a>
+              <Mail className="h-4 w-4" /> Free sample by email
+            </Link>
           </div>
           <p className="mt-6 text-sm text-stone">
+            Selling in California?{" "}
+            <Link href="/usa-buyer-leads" className="text-brand underline-offset-4 hover:text-brand-pale hover:underline">
+              See all US buyer leads
+            </Link>
+          </p>
+          <p className="mt-2 text-sm text-stone">
             Miami guides:{" "}
             {MIAMI_LINKS.map((link, i) => (
               <span key={link.href}>

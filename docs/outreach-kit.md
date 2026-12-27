@@ -16,12 +16,13 @@ https://wa.me/447546084350?text=Hi%2C%20please%20send%20me%20the%20free%20sample
 
 ## 1. How a sample request reaches you
 
-There are two ways:
+There are three ways:
 
-1. **Someone fills in the form on the website.** They enter their WhatsApp number, and you get an email.
+1. **Someone fills in the form with their email** (most US agents). The email you get says **"by EMAIL"** in the subject. Hit reply, attach the sample file and send. Your reply goes straight to them.
+2. **Someone fills in the form with their WhatsApp number.** You get an email.
    - The email has an **"Open the chat with them"** link. Tap it on your phone and WhatsApp opens with their number and the first message already typed.
    - Attach the sample file, send it, and ask: *"Would you like the full file?"*
-2. **Someone replies to your outreach.** They either send their WhatsApp number or tap your WhatsApp link above. Either way, they're already in your WhatsApp.
+3. **Someone replies to your outreach.** They either send their WhatsApp number or tap your WhatsApp link above. Either way, they're already in your WhatsApp.
 
 **Send the sample within 1 hour if you can.** The faster you reply, the more likely they are to buy.
 
@@ -36,6 +37,7 @@ There are two ways:
 - **Agency owners and team leaders** are the best targets, because one sale can mean the whole team uses the data.
 
 ### Miami and California agents (buyer leads, $1,500 each)
+- **Your page for them:** realestate-info.world/usa-buyer-leads. Always send US agents here, not to the homepage, which opens with Dubai.
 - **LinkedIn:** search for "Realtor Miami", "Brickell real estate agent", "Los Angeles realtor" or "Orange County real estate agent".
 - **Zillow and Realtor.com agent directories**, filtered by city.
 - **Brokerage websites** (eXp, Compass, Keller Williams office pages).
@@ -49,7 +51,7 @@ There are two ways:
 ## 3. Rules so you don't get blocked or fined
 
 - **Dubai:** you can WhatsApp agents about our data. But agents may **not** cold call or WhatsApp property owners or investors: DLD Circular 02-2026 (Feb 2026) bans it unless the person has a documented previous transaction with their office. Never tell a broker they can call the owners in our file. For your own messages to agents: Message only between 9am and 6pm, and if someone says "stop", never message them again.
-- **USA:** **never send the first message to a US mobile number on WhatsApp or SMS.** That can break the TCPA, and the fines are large. Make first contact on **LinkedIn or email** and ask for their WhatsApp number. Once **they** send you their number or message you first, WhatsApp is fine.
+- **USA:** **never send the first message to a US mobile number on WhatsApp or SMS.** That can break the TCPA, and the fines are large. Make first contact on **LinkedIn or email** and offer to email the sample. Many US agents do not use WhatsApp, so do not ask for it. If **they** message you on WhatsApp first, that is fine.
 - **UK:** make first contact by LinkedIn or a work email (info@, office@), then move to WhatsApp once they agree.
 - **Everywhere:**
   - Send messages by hand, one at a time.
@@ -76,7 +78,11 @@ There are two ways:
 
 ### Miami or California: LinkedIn connection note
 
-> Hi [name], I help [Miami/California] agents find buyers: verified leads with their target neighborhood, budget and timeframe. Happy to send a free sample on WhatsApp. What's the best number to send it to?
+> Hi [name], I supply [Miami/California] agents with buyer lead files: target neighborhood, budget and timeframe for each buyer. Can I email you a free sample for [area] so you can judge it yourself?
+
+### Miami or California: LinkedIn message after they accept
+
+> Thanks for connecting, [name]. I can filter the sample to buyers looking in [area]. What's the best email to send it to? Or grab it here: https://realestate-info.world/usa-buyer-leads?utm_source=linkedin&utm_medium=outreach&utm_campaign=usa
 
 ### Miami or California: cold email
 
@@ -86,11 +92,9 @@ There are two ways:
 >
 > I noticed your listings in [area]. We supply verified [Miami / California] real estate buyer leads. Each record includes the buyer's target neighborhood, property type, budget and purchase timeframe, sourced fresh this month.
 >
-> Instead of a pitch, I'd rather send you a free sample so you can see our coverage of your area for yourself. Tap the link below and I'll send it to you on WhatsApp right away:
+> Instead of a pitch, I'd rather send you a free sample so you can see our coverage of your area for yourself. Just reply "yes" and I'll email it back, or request it here:
 >
-> https://wa.me/447546084350?text=Hi%2C%20please%20send%20me%20the%20free%20sample.
->
-> Or just reply with your WhatsApp number.
+> https://realestate-info.world/usa-buyer-leads?utm_source=email&utm_medium=outreach&utm_campaign=usa
 >
 > Best,
 > [Your name]
@@ -98,6 +102,12 @@ There are two ways:
 > [Business address]
 >
 > *If you'd rather not hear from me, reply "no thanks" and I won't email again.*
+
+### Miami or California: one follow-up, 3 days later
+
+> Hi [name], should I send the [area] sample, or is it not useful right now? Either answer is fine.
+>
+> *Reply "no thanks" and I won't email again.*
 
 ### UK: cold email
 

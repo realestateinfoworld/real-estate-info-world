@@ -12,7 +12,7 @@ import { clientIp, isRateLimited } from "@/lib/rate-limit";
 import { sampleSchema } from "@/lib/sample-schema";
 import { chatWithVisitorUrl } from "@/lib/whatsapp";
 
-/** Free-sample request: notify the team, who send the sample by hand on WhatsApp. */
+/** Free-sample request: notify the team, who send the sample by hand on WhatsApp or by email. */
 export async function POST(request: NextRequest) {
   try {
     const ip = clientIp(request);
@@ -48,22 +48,28 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const whatsapp = parsed.data.whatsapp;
+    const whatsapp = parsed.data.whatsapp || "";
     const email = parsed.data.email?.toLowerCase() || "";
     // The schema only accepts real product slugs, so this always resolves.
     const product = PRODUCTS.find((p) => p.slug === parsed.data.product)!;
 
     const [notified] = await Promise.all([
       sendNotification({
-        subject: `New SAMPLE request - ${product.shortName} - WhatsApp ${whatsapp}`,
+        subject: `New SAMPLE request - ${product.shortName} - ${whatsapp ? `WhatsApp ${whatsapp}` : "by EMAIL"}`,
         replyTo: email || undefined,
         text: [
-          "Someone asked for a free sample. Send it to them on WhatsApp, and ask whether they want the full file.",
-          "",
-          `Open the chat with them (message ready to send): ${chatWithVisitorUrl(whatsapp, product)}`,
+          ...(whatsapp
+            ? [
+                "Someone asked for a free sample. Send it to them on WhatsApp, and ask whether they want the full file.",
+                "",
+                `Open the chat with them (message ready to send): ${chatWithVisitorUrl(whatsapp, product)}`,
+              ]
+            : [
+                "Someone asked for a free sample BY EMAIL. Reply to this email with the sample file attached (your reply goes straight to them), and ask whether they want the full file.",
+              ]),
           "",
           `Dataset: ${product.name}`,
-          `WhatsApp: ${whatsapp}`,
+          `WhatsApp: ${whatsapp || "-"}`,
           `Email: ${email || "-"}`,
           `Date: ${dubaiTimestamp()}`,
           ...(email
@@ -74,7 +80,7 @@ export async function POST(request: NextRequest) {
             : []),
         ].join("\n"),
       }),
-      email ? sendSampleConfirmation({ to: email, product }) : Promise.resolve(true),
+      email ? sendSampleConfirmation({ to: email, product, byEmail: !whatsapp }) : Promise.resolve(true),
     ]);
 
     // Nobody can send the sample if the team never hears about the request,
@@ -83,7 +89,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          error: "We couldn't register your request. Please ask for your sample on WhatsApp.",
+          error: "We couldn't register your request. Please email us or message us on WhatsApp.",
         },
         { status: 502 }
       );
@@ -91,7 +97,7 @@ export async function POST(request: NextRequest) {
 
     // Only once the team knows about the request: the follow-up asks whether
     // the sample arrived. A failure to schedule it is logged, never shown.
-    if (email) await scheduleSampleFollowUp({ to: email, product });
+    if (email) await scheduleSampleFollowUp({ to: email, product, byEmail: !whatsapp });
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (err) {

@@ -47,7 +47,7 @@ const PRODUCTS_FAQS = [
   {
     question: "Can I see the data before I buy?",
     answer:
-      "Yes. Every dataset page shows sample rows with names masked, and you can ask us any question on WhatsApp before paying. Every purchase is covered by our 7-day refund policy.",
+      "Yes. Every dataset page shows sample rows with names masked, and we send a free sample of real records by email or WhatsApp. Every purchase is covered by our 7-day refund policy.",
   },
 ] as const;
 

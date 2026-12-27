@@ -15,10 +15,10 @@ export function CtaBand() {
         <div className="relative mx-auto max-w-3xl">
           <div className="eyebrow justify-center">Ready when you are</div>
           <h2 className="mt-6 font-display text-4xl leading-[1.05] text-ivory md:text-6xl">
-            Your next listing is <em className="text-brand-gradient">already in the file.</em>
+            Know your market <em className="text-brand-gradient">better than anyone.</em>
           </h2>
           <p className="mx-auto mt-6 max-w-xl text-lg text-sand">
-            Check a free sample today, then start reaching verified owners and serious buyers within the hour.
+            Check a free sample today. If it covers your area, the full file is with you within 10 minutes of payment.
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-sand">
             <span className="flex items-center gap-2"><Zap className="h-4 w-4 text-brand" /> Delivered in 10 minutes</span>

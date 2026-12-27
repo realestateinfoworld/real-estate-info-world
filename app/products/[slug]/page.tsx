@@ -384,7 +384,7 @@ export default async function ProductPage({ params }: Props) {
       {/* How it works */}
       <section className="section border-t border-line bg-ink-2">
         <div className="container">
-          <SectionHeading eyebrow="How it works" title="From order to outreach in three steps." align="center" className="mb-14" />
+          <SectionHeading eyebrow="How it works" title="From order to Excel file in three steps." align="center" className="mb-14" />
           <HowItWorks />
         </div>
       </section>

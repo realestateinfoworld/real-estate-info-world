@@ -1,4 +1,5 @@
 import { DUBAI_OWNER_CONTACT_RULE_PLAIN } from "@/lib/dubai-rules";
+import { US_CONTACT_RULE } from "@/lib/us-rules";
 
 export const CONTACT = {
   phone: "+44 75 46 084350",
@@ -206,9 +207,9 @@ export const PRODUCTS: readonly Product[] = [
     price: 300,
     premium: false,
     shortDescription:
-      "Verified Dubai property owners with direct contacts across prime communities.",
+      "See who owns every unit in the communities you work, building by building, in one Excel file.",
     description:
-      "The most comprehensive Dubai Property Owner Database with 1,000,000+ verified owners and direct mobile numbers. Built specifically for Dubai real estate brokers, property consultants, and agencies sourcing off-market deals and generating owner leads in Dubai.",
+      "The most comprehensive Dubai Property Owner Database with 1,000,000+ verified owners and direct mobile numbers. Built for Dubai brokers, property consultants and agencies who want to know their farm area better than anyone: who owns each unit, which of their past clients own more property, and where to aim their marketing.",
     features: [
       "1,000,000+ verified Dubai property owners",
       "Direct updated mobile numbers",
@@ -264,22 +265,24 @@ export const PRODUCTS: readonly Product[] = [
       {
         heading: "What is the Dubai Property Owner Database?",
         paragraphs: [
-          "The Dubai Property Owner Database is a Dubai real estate database in a single Excel file, listing more than 1,000,000 verified owners of property in Dubai. Every record gives you the owner's name, the area, building and unit, the number of rooms and the size, plus the owner's phone, mobile and email: everything you need to start a listing conversation about a specific unit.",
-          "Records are cross-checked against Dubai Land Department data and the whole file is refreshed every month, so you are calling current owners rather than people who sold two years ago. The release date is shown at the top of this page.",
+          "The Dubai Property Owner Database is a Dubai real estate database in a single Excel file, listing more than 1,000,000 verified owners of property in Dubai. Every record gives you the owner's name, the area, building and unit, the number of rooms and the size, plus the owner's phone, mobile and email.",
+          "Records are cross-checked against Dubai Land Department data and the whole file is refreshed every month, so you are looking at current owners rather than people who sold two years ago. The release date is shown at the top of this page.",
         ],
       },
       {
         heading: "Who uses Dubai property owner data",
         paragraphs: [
-          "Dubai real estate brokers use the database to win exclusive listings and source off-market stock before it reaches Property Finder or Bayut. Leasing teams use it to reach landlords directly, property management companies use it to sign new units, and investment consultants use it to find owners open to a private sale.",
+          "Brokers use it to learn a building before they market in it. Agencies use it to plan which communities to farm and how to split them between agents. Property managers and investment consultants use it to see who holds several units in the same tower or cluster.",
           "If you work one or two communities, filter the file down to your patch — Dubai Marina, JVC, Business Bay or Palm Jumeirah, for example — and you have a complete owner list for your farm area in seconds.",
         ],
       },
       {
-        heading: "Using owner data under Dubai's 2026 contact rules",
+        heading: "Three ways to turn owner data into listings in 2026",
         paragraphs: [
-          "Import the .xlsx into your CRM (HubSpot, Salesforce, Pipedrive or any Dubai real estate CRM) and segment by community and property type. Use it to see how ownership breaks down in the buildings you farm.",
-          `${DUBAI_OWNER_CONTACT_RULE_PLAIN} Buying this file does not change that, so check your position with RERA before contacting anyone in it.`,
+          "1. Find the clients you can already call. Compare the file with your own past-client list to see which of them own other units. A documented past client is the one group a Dubai brokerage can still contact directly, and they already trust you.",
+          "2. Aim your valuation ads. See which towers have the most owners and which owners hold several units, then run a \"What is your apartment worth?\" campaign for those buildings so owners come to you.",
+          "3. Walk into every appointment prepared. When an owner enquires, look up the building, unit, rooms and size before you call back.",
+          `What it is not: a cold calling list. ${DUBAI_OWNER_CONTACT_RULE_PLAIN} Buying this file does not change that.`,
         ],
       },
       {
@@ -291,7 +294,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         heading: "Owner database or buyer leads?",
         paragraphs: [
-          "Choose the owner database when you need supply — listings, landlords and off-market deals. Choose Dubai Property Buyer Leads when you already have stock and need demand: 10,000+ buyers actively searching in Dubai, with budgets and timelines. Many agencies run both, matching new listings from the owner file to buyers from the leads file.",
+          "Choose the owner database when you want to win listings in a community you farm. Choose Dubai Property Buyer Leads when you already have stock and need demand: 10,000+ buyers actively searching in Dubai, with budgets and timelines. Many agencies run both, matching new listings from the owner file to buyers from the leads file.",
         ],
       },
     ],
@@ -329,7 +332,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         question: "Can I use the owner data to find off-market property in Dubai?",
         answer:
-          "Yes. Most owners in the file have not listed their property, so the file shows ownership the portals do not. A Dubai brokerage may only contact owners who have a documented previous transaction with it.",
+          "Yes. Most owners in the file have not listed their property, so the file shows ownership the portals do not. Match it with your past clients, who you can contact directly, and use it to choose which buildings to advertise in.",
       },
     ],
   },
@@ -537,8 +540,8 @@ export const PRODUCTS: readonly Product[] = [
       {
         heading: "How Miami agents convert these buyer leads",
         paragraphs: [
-          "Start with the \"Immediate\" and \"1–3 months\" buyers, then match each one to listings by neighborhood, property type and budget. Speed matters: contact new leads the same day by email and phone, and keep longer-timeframe buyers in a drip campaign so you are the agent they remember when they are ready.",
-          "Before calling or texting, screen numbers against the National Do Not Call Registry and follow TCPA rules for calls and SMS.",
+          "Start with the \"Immediate\" and \"1–3 months\" buyers, then match each one to listings by neighborhood, property type and budget. Speed matters: email new leads the same day with two or three listings that fit, and keep longer-timeframe buyers in a drip campaign so you are the agent they remember when they are ready.",
+          US_CONTACT_RULE,
         ],
       },
       {
@@ -661,8 +664,8 @@ export const PRODUCTS: readonly Product[] = [
       {
         heading: "How California agents convert these buyer leads",
         paragraphs: [
-          "Filter by city and budget to hand each agent the buyers who fit their listings, and call the \"Immediate\" buyers first. Pair a same-day phone call with a personal email that references the buyer's target city and property type, then nurture longer-timeframe buyers with new listings until they are ready.",
-          "Screen phone numbers against the National Do Not Call Registry and follow TCPA rules before calling or texting, and handle the data in line with California privacy law (CCPA/CPRA).",
+          "Filter by city and budget to hand each agent the buyers who fit their listings, and start with the \"Immediate\" buyers. Send a personal email the same day that references the buyer's target city and property type, then nurture longer-timeframe buyers with new listings until they are ready.",
+          `${US_CONTACT_RULE} Handle the data in line with California privacy law (CCPA/CPRA).`,
         ],
       },
       {
@@ -823,6 +826,7 @@ export function getMarketForPath(pathname: string): Market {
     const product = getProduct(pathname.slice(prefix.length).split("/")[0]);
     if (product) return MARKETS[product.market];
   }
+  if (pathname === "/usa-buyer-leads") return MARKETS.miami;
   return MARKETS.dubai;
 }
 
@@ -879,12 +883,12 @@ export function getFaqs(product: Product): Faq[] {
     ...(product.faqs ?? []),
     {
       question: `Can I get a free sample of the ${product.shortName}?`,
-      answer: `Yes. Request a free sample on this page and we send you real records from the current ${product.name} file, in the same Excel layout as the full dataset, on WhatsApp. Contact details come with the full file. No payment or card is needed.`,
+      answer: `Yes. Request a free sample on this page and we send you real records from the current ${product.name} file, in the same Excel layout as the full dataset, by email or on WhatsApp. Contact details come with the full file. No payment or card is needed.`,
     },
     {
       question: "How do I pay?",
       answer:
-        "By credit or debit card, or in USDT. Enter your name and email in the order box and we send you a secure payment link on WhatsApp.",
+        "By credit or debit card, or in USDT. Pick a payment method in the order box. For card payments we send you a secure payment link on WhatsApp or by email.",
     },
     {
       question: "How is the data delivered?",
