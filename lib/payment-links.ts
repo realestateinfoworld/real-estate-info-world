@@ -1,9 +1,9 @@
 /**
- * Payoneer payment link per dataset, keyed by product slug. Kept empty on
- * purpose: Payoneer's terms (6.8.4, November 2026) forbid posting payment links
- * on public websites, so we send each buyer their own link instead. Fill one in
- * only with Payoneer's written approval, for that product's own price. A product
- * without a link shows the "ask for the payment link" buttons.
+ * Whop checkout link per dataset, keyed by product slug (looks like
+ * https://whop.com/checkout/plan_XXXX). One link serves every buyer. Fill one in
+ * only for that product's own price. A product without a link shows the "ask for
+ * the payment link" buttons. Don't put Payoneer links here: Payoneer's terms
+ * (6.8.4, November 2026) forbid posting them on public websites.
  */
 const CARD_PAYMENT_LINKS: Record<string, string> = {
   "owner-database": "",
@@ -13,10 +13,10 @@ const CARD_PAYMENT_LINKS: Record<string, string> = {
   "uk-buyer-leads": "",
 };
 
-const PAYONEER_URL = /^https:\/\/([a-z0-9-]+\.)*payoneer\.com\//i;
+const WHOP_URL = /^https:\/\/(www\.)?whop\.com\//i;
 
-/** The product's card payment link, or null when it is missing or not an https Payoneer address. */
+/** The product's card payment link, or null when it is missing or not an https Whop address. */
 export function cardPaymentLink(slug: string): string | null {
   const link = CARD_PAYMENT_LINKS[slug];
-  return link && PAYONEER_URL.test(link) ? link : null;
+  return link && WHOP_URL.test(link) ? link : null;
 }
