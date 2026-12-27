@@ -917,6 +917,16 @@ export function getFaqs(product: Product): Faq[] {
   ];
 }
 
+/**
+ * Counted from payment confirmations sent to separate customers in 2026 (23 on 27 Dec 2026).
+ * The WhatsApp line is what buyers told the owner directly. Keep both true when editing.
+ */
+export const CUSTOMER_PROOF = [
+  { value: "20+", label: "paying customers in 2026" },
+  { value: "Happy buyers", label: "have messaged us on WhatsApp to say the data is good quality" },
+  { value: "Free sample", label: "so you can judge the data yourself before you pay" },
+];
+
 export const TESTIMONIALS = [
   {
     quote:
