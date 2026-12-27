@@ -1,12 +1,13 @@
 /**
- * Payoneer payment link per dataset, keyed by product slug. Each link must be
- * made for that product's own price. Links expire, and a single-use link stops
- * working after one payment, so replace it here when that happens. A product without a link keeps the
- * "ask for the payment link" buttons.
+ * Payoneer payment link per dataset, keyed by product slug. Kept empty on
+ * purpose: Payoneer's terms (6.8.4, November 2026) forbid posting payment links
+ * on public websites, so we send each buyer their own link instead. Fill one in
+ * only with Payoneer's written approval, for that product's own price. A product
+ * without a link shows the "ask for the payment link" buttons.
  */
 const CARD_PAYMENT_LINKS: Record<string, string> = {
-  "owner-database": "https://link.payoneer.com/Token?t=BD0A189AF4BF49F5A7FE3177D91CDBAD&src=pl",
-  "buyer-leads": "https://link.payoneer.com/Token?t=5782A4C55FF248858331994A59BD900F&src=pl",
+  "owner-database": "",
+  "buyer-leads": "",
   "miami-buyer-leads": "",
   "california-buyer-leads": "",
   "uk-buyer-leads": "",
