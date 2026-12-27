@@ -38,7 +38,8 @@ export function GET() {
 > one-time CRM-ready Excel downloads. Datasets cover Dubai, Miami, California
 > and the United Kingdom, and are delivered within 10 minutes of payment.
 
-Real Estate Info World sells datasets, not a subscription service or a CRM.
+Real Estate Info World sells datasets, not a CRM. Separately, it runs ads for
+real estate agents as a monthly service.
 Brokers and agents buy a file once and own the records. Owner datasets list
 people who hold title to property and are used to win listings. Buyer datasets
 list people who enquired about buying in a market and are used to sell stock.
@@ -64,6 +65,7 @@ ${guides}
 - [Home](${SITE_URL}/)
 - [All datasets](${SITE_URL}/products)
 - [Buyer leads for US agents](${SITE_URL}/usa-buyer-leads): Miami and California buyer files, prices, contact rules and a free sample by email
+- [Ads management for real estate agents](${SITE_URL}/real-estate-ads-management): Facebook, Instagram and Google ads run in the agent's own ad account; leads go only to that agent; $500 a month plus ad budget
 - [Free sample](${SITE_URL}/free-sample): request a free sample of any dataset before buying
 - [All guides](${SITE_URL}/guides)
 - [About](${SITE_URL}/about)

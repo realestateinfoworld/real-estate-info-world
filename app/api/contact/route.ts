@@ -39,12 +39,12 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const { name, email, company, message } = parsed.data;
+    const { name, email, company, message, topic } = parsed.data;
 
     // Unlike a lead, the message itself is the point: report a failed send so
     // the visitor can reach us another way instead of thinking it arrived.
     const sent = await sendNotification({
-      subject: `New Contact Message - ${name}`,
+      subject: `${topic === "ads-management" ? "New ADS SERVICE enquiry" : "New Contact Message"} - ${name}`,
       replyTo: email,
       text: [
         `Name: ${name}`,

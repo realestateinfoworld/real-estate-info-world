@@ -6,13 +6,31 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { contactSchema } from "@/lib/contact-schema";
+import { contactSchema, type ContactTopic } from "@/lib/contact-schema";
 import { trackMetaEvent } from "@/lib/metaPixel";
 import { trackGaEvent } from "@/lib/gtag";
 import { HONEYPOT_FIELD } from "@/lib/honeypot";
 import { HoneypotField } from "@/components/HoneypotField";
+import { cn } from "@/lib/utils";
 
-export function ContactForm() {
+interface ContactFormProps {
+  /** Set on pages about one thing; it goes in the team's email and in analytics. */
+  topic?: ContactTopic;
+  companyLabel?: string;
+  messageLabel?: string;
+  messagePlaceholder?: string;
+  submitLabel?: string;
+  messageRows?: number;
+}
+
+export function ContactForm({
+  topic,
+  companyLabel = "Company / agency",
+  messageLabel = "How can we help?",
+  messagePlaceholder,
+  submitLabel = "Send message",
+  messageRows = 5,
+}: ContactFormProps) {
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -20,9 +38,10 @@ export function ContactForm() {
     const form = e.currentTarget;
     const honeypot = String(new FormData(form).get(HONEYPOT_FIELD) ?? "");
 
-    const validation = contactSchema.safeParse(
-      Object.fromEntries(new FormData(form))
-    );
+    const validation = contactSchema.safeParse({
+      ...Object.fromEntries(new FormData(form)),
+      topic,
+    });
 
     if (!validation.success) {
       const firstError = Object.values(validation.error.flatten().fieldErrors)[0]?.[0];
@@ -50,7 +69,7 @@ export function ContactForm() {
       // Track Contact event
       if (!honeypot) {
         trackMetaEvent("Contact");
-        trackGaEvent("generate_lead", { lead_source: "contact_form" });
+        trackGaEvent("generate_lead", { lead_source: topic ?? "contact_form" });
       }
       form.reset();
     } catch (error) {
@@ -79,18 +98,19 @@ export function ContactForm() {
         </div>
       </div>
       <div className="space-y-2">
-        <Label htmlFor="company">Company / agency <span className="text-stone">(optional)</span></Label>
+        <Label htmlFor="company">{companyLabel} <span className="text-stone">(optional)</span></Label>
         <Input id="company" name="company" autoComplete="organization" disabled={loading} />
       </div>
       <div className="space-y-2">
-        <Label htmlFor="message">How can we help?</Label>
+        <Label htmlFor="message">{messageLabel}</Label>
         <textarea
           id="message"
           name="message"
           required
-          rows={5}
+          rows={messageRows}
+          placeholder={messagePlaceholder}
           disabled={loading}
-          className="input min-h-[140px] resize-y"
+          className={cn("input resize-y", messageRows >= 5 && "min-h-[140px]")}
         />
       </div>
       <Button type="submit" size="lg" disabled={loading} className="w-full">
@@ -99,7 +119,7 @@ export function ContactForm() {
             <Loader2 className="h-4 w-4 animate-spin" /> Sending...
           </>
         ) : (
-          "Send message"
+          submitLabel
         )}
       </Button>
     </form>
