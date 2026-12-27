@@ -4,6 +4,7 @@ import {
   SAMPLE_FOLLOW_UP_HOURS,
   dubaiTimestamp,
   scheduleSampleFollowUp,
+  scheduleTeamReminders,
   sendNotification,
   sendSampleConfirmation,
 } from "@/lib/email";
@@ -98,6 +99,7 @@ export async function POST(request: NextRequest) {
     // Only once the team knows about the request: the follow-up asks whether
     // the sample arrived. A failure to schedule it is logged, never shown.
     if (email) await scheduleSampleFollowUp({ to: email, product, byEmail: !whatsapp });
+    if (whatsapp) await scheduleTeamReminders(whatsapp, product);
 
     return NextResponse.json({ success: true }, { status: 200 });
   } catch (err) {

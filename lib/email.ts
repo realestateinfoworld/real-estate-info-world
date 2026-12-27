@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { CONTACT, type Product } from "@/lib/constants";
-import { purchaseWhatsappUrl, sampleWhatsappUrl } from "@/lib/whatsapp";
+import { followUpWithVisitorUrl, purchaseWhatsappUrl, sampleWhatsappUrl } from "@/lib/whatsapp";
 
 const resend = process.env.RESEND_API_KEY
   ? new Resend(process.env.RESEND_API_KEY)
@@ -281,6 +281,38 @@ export function sampleFollowUpEmail(product: Product, byEmail = false): {
           <p style="margin:0;font-size:14px;color:#475467">This is the only follow-up we'll send about this request. If you've already ordered, please ignore it.</p>`);
 
   return { subject: `Did your ${product.shortName} sample arrive?`, text, html };
+}
+
+/** When the team is reminded to follow up a WhatsApp sample, and with what. */
+export const TEAM_REMINDERS = [
+  { days: 2, step: "check" },
+  { days: 5, step: "offer" },
+] as const;
+
+/**
+ * Visitors who leave a WhatsApp number are followed up by hand, so the team
+ * inbox gets a reminder for each step with a link that opens the chat with the
+ * message typed. Scheduled with Resend, one after the other to stay under its
+ * rate limit. A failure is logged by send().
+ */
+export async function scheduleTeamReminders(whatsapp: string, product: Product): Promise<void> {
+  for (const { days, step } of TEAM_REMINDERS) {
+    await send({
+      to: process.env.NOTIFICATION_EMAIL ?? CONTACT.email,
+      scheduledAt: new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString(),
+      subject: `FOLLOW UP today - ${product.shortName} - WhatsApp ${whatsapp}`,
+      text: [
+        `${days} days ago ${whatsapp} asked for a free sample of the ${product.name}.`,
+        "",
+        step === "check"
+          ? "Ask whether it opened and which areas they work in. Tap to open the chat with the message ready:"
+          : "If they have not bought yet, make the offer. Tap to open the chat with the message ready:",
+        followUpWithVisitorUrl(whatsapp, product, step),
+        "",
+        "Skip this if they already bought or asked you not to message them.",
+      ].join("\n"),
+    });
+  }
 }
 
 async function send({
