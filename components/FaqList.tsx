@@ -14,7 +14,7 @@ export function FaqList({ faqs }: { faqs: readonly Faq[] }) {
               <Plus className="h-4 w-4" />
             </span>
           </summary>
-          <p className="-mt-1 pb-6 pr-12 text-[15px] leading-relaxed text-sand">{faq.answer}</p>
+          <p className="-mt-1 pb-6 pr-12 text-[0.9375rem] leading-relaxed text-sand">{faq.answer}</p>
         </details>
       ))}
     </div>

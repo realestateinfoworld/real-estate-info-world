@@ -38,7 +38,7 @@ export default function ToolsPage() {
                 <Calculator className="h-5 w-5 text-brand" />
               </div>
               <h2 className="mt-5 font-display text-2xl leading-tight text-ivory">{tool.title}</h2>
-              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-sand">{tool.excerpt}</p>
+              <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-sand">{tool.excerpt}</p>
               <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-brand group-hover:text-brand-pale">
                 Open the calculator <ArrowUpRight className="h-4 w-4" />
               </span>

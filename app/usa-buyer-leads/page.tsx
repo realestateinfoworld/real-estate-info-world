@@ -126,7 +126,7 @@ export default function UsaBuyerLeadsPage() {
               Files of people looking to buy in your market, with what they want, what they can spend and when.
               ${miami.price.toLocaleString("en-US")} per file, paid once.
             </p>
-            <ul className="mt-8 space-y-3 text-[15px] text-sand">
+            <ul className="mt-8 space-y-3 text-[0.9375rem] text-sand">
               {POINTS.map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
                   <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand/15">
@@ -188,14 +188,14 @@ export default function UsaBuyerLeadsPage() {
                 <span className="stat-number font-display text-3xl leading-none text-brand">{i + 1}</span>
                 <div>
                   <h3 className="font-semibold text-ivory">{step.title}</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-sand">{step.body}</p>
+                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-sand">{step.body}</p>
                 </div>
               </li>
             ))}
           </ol>
           <div className="mt-12 max-w-3xl border-t border-line pt-8">
             <h3 className="font-semibold text-ivory">Before you call or text</h3>
-            <p className="mt-2 text-[15px] leading-relaxed text-sand">{US_CONTACT_RULE}</p>
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-sand">{US_CONTACT_RULE}</p>
           </div>
         </div>
       </section>
@@ -213,7 +213,7 @@ export default function UsaBuyerLeadsPage() {
           <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
             {RESOURCES.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="text-[15px] text-brand underline-offset-4 hover:text-brand-pale hover:underline">
+                <Link href={link.href} className="text-[0.9375rem] text-brand underline-offset-4 hover:text-brand-pale hover:underline">
                   {link.label}
                 </Link>
               </li>

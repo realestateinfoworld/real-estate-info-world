@@ -342,7 +342,7 @@ export function SampleRequestForm({ product: fixedProduct, products = PRODUCTS, 
         )}
       </Button>
 
-      <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-[11px] text-stone">
+      <p className="flex items-center justify-center gap-1.5 pt-1 text-center text-[0.6875rem] text-stone">
         <Lock className="h-3 w-3 flex-shrink-0" />
         No payment, no card. Sent {byEmail ? "by email" : "on WhatsApp"}, usually within a few hours.
       </p>

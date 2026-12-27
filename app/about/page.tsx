@@ -26,7 +26,7 @@ export default function AboutPage() {
 
       <section className="container py-16 md:py-24">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="space-y-6 text-[17px] leading-relaxed text-sand">
+          <div className="space-y-6 text-[1.0625rem] leading-relaxed text-sand">
             <p>
               We built Real Estate Info World because brokers, property consultants and agencies were wasting too much
               time chasing bad data or cold traffic that never converted.

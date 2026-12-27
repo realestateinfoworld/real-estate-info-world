@@ -110,7 +110,7 @@ export function PaymentChooser({ product }: { product: Product }) {
           >
             <o.icon className="h-5 w-5 text-brand" />
             <span className="text-sm font-semibold text-ivory">{o.title}</span>
-            <span className="text-[11px] leading-snug text-stone">{o.note}</span>
+            <span className="text-[0.6875rem] leading-snug text-stone">{o.note}</span>
           </button>
         ))}
       </div>
@@ -126,7 +126,7 @@ export function PaymentChooser({ product }: { product: Product }) {
           >
             <CreditCard className="h-4 w-4" /> Pay ${product.price.toLocaleString("en-US")} by card
           </a>
-          <p className="mt-2.5 text-center text-[11px] leading-relaxed text-stone">
+          <p className="mt-2.5 text-center text-[0.6875rem] leading-relaxed text-stone">
             Opens Whop&apos;s secure payment page in a new tab. Link not working?{" "}
             <a
               href={purchaseWhatsappUrl(product)}
@@ -156,7 +156,7 @@ export function PaymentChooser({ product }: { product: Product }) {
                 <Mail className="h-4 w-4" /> Email
               </a>
             </div>
-            <p className="text-[11px] leading-relaxed text-stone">
+            <p className="text-[0.6875rem] leading-relaxed text-stone">
               Your file is sent within 10 minutes of payment confirmation.
             </p>
           </div>
@@ -181,7 +181,7 @@ export function PaymentChooser({ product }: { product: Product }) {
           >
             <Mail className="h-4 w-4" /> Get it by email instead
           </a>
-          <p className="mt-2.5 text-center text-[11px] leading-relaxed text-stone">
+          <p className="mt-2.5 text-center text-[0.6875rem] leading-relaxed text-stone">
             Send the message and we reply with your secure payment link. File delivered within 10 minutes of payment.
           </p>
         </div>

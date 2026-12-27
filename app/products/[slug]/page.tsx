@@ -158,14 +158,14 @@ export default async function ProductPage({ params }: Props) {
           <div className="min-w-0 space-y-14 lg:col-span-7 xl:col-span-8">
             <div>
               <h2 className="eyebrow">{product.shortName} overview</h2>
-              <p className="mt-5 text-[17px] leading-relaxed text-sand">{product.description}</p>
+              <p className="mt-5 text-[1.0625rem] leading-relaxed text-sand">{product.description}</p>
             </div>
 
             <div>
               <h2 className="eyebrow">What&apos;s included</h2>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {product.features.map((f) => (
-                  <li key={f} className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-[15px] text-sand">
+                  <li key={f} className="flex items-start gap-3 rounded-2xl border border-line bg-surface p-4 text-[0.9375rem] text-sand">
                     <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand/15">
                       <Check className="h-3 w-3 text-brand" strokeWidth={3} />
                     </span>
@@ -187,13 +187,13 @@ export default async function ProductPage({ params }: Props) {
                 className="mt-6 grid scroll-mt-28 gap-8 rounded-3xl border border-brand/25 bg-brand/[0.05] p-7 md:grid-cols-2 md:p-8"
               >
                 <div>
-                  <div className="inline-flex rounded-full bg-brand/10 px-3 py-1 text-[11px] font-bold tracking-[0.14em] text-brand-pale">
+                  <div className="inline-flex rounded-full bg-brand/10 px-3 py-1 text-[0.6875rem] font-bold tracking-[0.14em] text-brand-pale">
                     FREE · NO CARD NEEDED
                   </div>
                   <h3 className="mt-4 font-display text-2xl leading-tight text-ivory">
                     Check real records before you buy
                   </h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-sand">
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-sand">
                     Get a free sample of the {product.name}: real records from the {product.version} file, in
                     the same Excel layout as the full dataset. Contact details come with the full file.
                   </p>
@@ -243,7 +243,7 @@ export default async function ProductPage({ params }: Props) {
             {product.type === "owner" && product.market === "dubai" && (
               <div>
                 <h2 className="eyebrow">Dubai property owners by community</h2>
-                <p className="mt-4 text-[15px] leading-relaxed text-sand">
+                <p className="mt-4 text-[0.9375rem] leading-relaxed text-sand">
                   Who owns in each community and how to win their listings. Start with the{" "}
                   <Link href={`/guides/${FEATURED_COMMUNITY_LINKS[0].slug}`} className="text-brand underline underline-offset-4 hover:text-brand-pale">
                     {FEATURED_COMMUNITY_LINKS[0].name} property owners
@@ -275,7 +275,7 @@ export default async function ProductPage({ params }: Props) {
             {product.market === "miami" && (
               <div>
                 <h2 className="eyebrow">Miami guides &amp; tools</h2>
-                <p className="mt-4 text-[15px] leading-relaxed text-sand">
+                <p className="mt-4 text-[0.9375rem] leading-relaxed text-sand">
                   Where Miami agents find serious buyers, and how to work this file once you have it:
                 </p>
                 <ul className="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">

@@ -37,7 +37,7 @@ export function MiamiSpotlight() {
             }
             description="Real people searching to buy in Miami-Dade right now, from Brickell and Edgewater to Sunny Isles and Bal Harbour. Not a recycled list."
           />
-          <ul className="mt-8 space-y-3 text-[15px] text-sand">
+          <ul className="mt-8 space-y-3 text-[0.9375rem] text-sand">
             {POINTS.map((point) => (
               <li key={point} className="flex items-start gap-2.5">
                 <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand/15">

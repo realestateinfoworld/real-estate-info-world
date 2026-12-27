@@ -92,7 +92,7 @@ export function Hero() {
             Get the owner database · ${ownerDb.price} <ArrowRight className="h-4 w-4" />
           </a>
 
-          <ul className="mt-8 grid max-w-xl gap-x-6 gap-y-3 text-[15px] text-sand sm:grid-cols-2">
+          <ul className="mt-8 grid max-w-xl gap-x-6 gap-y-3 text-[0.9375rem] text-sand sm:grid-cols-2">
             {PROMISES.map((promise) => (
               <li key={promise} className="flex items-center gap-2.5">
                 <span className="flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand/15">
@@ -105,7 +105,7 @@ export function Hero() {
 
           <Link
             href="/products"
-            className="mt-9 inline-flex items-center gap-2 text-[15px] font-semibold text-brand hover:text-brand-pale"
+            className="mt-9 inline-flex items-center gap-2 text-[0.9375rem] font-semibold text-brand hover:text-brand-pale"
           >
             See all datasets &amp; prices <ArrowRight className="h-4 w-4" />
           </Link>
@@ -115,7 +115,7 @@ export function Hero() {
         <div id="hero-buy" className="relative min-w-0 scroll-mt-28">
           <div className="absolute -inset-6 rounded-[2.5rem] bg-brand-deep/15 blur-3xl" aria-hidden="true" />
           <div className="brand-frame relative rounded-3xl bg-surface p-7 shadow-[0_40px_90px_-40px_rgb(10_22_40_/_0.35)] md:p-8">
-            <div className="inline-flex rounded-full bg-brand/10 px-3 py-1 text-[11px] font-bold tracking-[0.14em] text-brand-pale">
+            <div className="inline-flex rounded-full bg-brand/10 px-3 py-1 text-[0.6875rem] font-bold tracking-[0.14em] text-brand-pale">
               BEST SELLER · ONE-TIME PAYMENT
             </div>
             <h2 className="mt-4 font-display text-2xl leading-tight text-ivory">{ownerDb.name}</h2>
@@ -123,7 +123,7 @@ export function Hero() {
               <span className="stat-number font-display text-5xl text-ivory">${ownerDb.price.toLocaleString()}</span>
               <span className="text-sm text-stone">USD · no subscription</span>
             </div>
-            <ul className="mt-6 space-y-3 text-[15px] text-sand">
+            <ul className="mt-6 space-y-3 text-[0.9375rem] text-sand">
               {OWNER_DB_POINTS.map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
                   <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand/15">

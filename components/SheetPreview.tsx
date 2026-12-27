@@ -48,7 +48,7 @@ export function SheetPreview({ products, autoCycle = false, className }: SheetPr
           <FileSpreadsheet className="h-4 w-4 flex-shrink-0" />
           <span className="truncate font-mono text-xs">{fileName(product)}</span>
         </div>
-        <span className="flex-shrink-0 rounded bg-black/25 px-2 py-0.5 text-[10px] font-semibold tracking-wide">
+        <span className="flex-shrink-0 rounded bg-black/25 px-2 py-0.5 text-[0.625rem] font-semibold tracking-wide">
           {product.version.toUpperCase()}
         </span>
       </div>
@@ -134,7 +134,7 @@ export function SheetPreview({ products, autoCycle = false, className }: SheetPr
             {getMarket(product).name} {product.type === "owner" ? "owners" : "buyers"}
           </span>
         )}
-        <span className="hidden flex-shrink-0 text-[11px] text-stone sm:block">
+        <span className="hidden flex-shrink-0 text-[0.6875rem] text-stone sm:block">
           {columns.length} columns · CRM-ready .xlsx
         </span>
       </div>

@@ -153,7 +153,7 @@ export default function Home() {
                 <div className="relative">
                   <ShieldCheck className="h-8 w-8 text-brand" />
                   <h3 className="mt-6 text-2xl font-medium text-ivory">Verified at source</h3>
-                  <p className="mt-3 max-w-md text-[15px] leading-relaxed text-sand">
+                  <p className="mt-3 max-w-md text-[0.9375rem] leading-relaxed text-sand">
                     Owner records are cross-checked against official property records; buyer leads are validated
                     against the campaign they were captured from. Phone and email verified in every market.
                   </p>
@@ -208,7 +208,7 @@ export default function Home() {
             </div>
             <div>
               <h2 className="font-display text-2xl text-ivory md:text-3xl">7-day quality guarantee</h2>
-              <p className="mt-2 max-w-2xl text-[15px] leading-relaxed text-sand">
+              <p className="mt-2 max-w-2xl text-[0.9375rem] leading-relaxed text-sand">
                 If your file doesn&apos;t meet our published data standards, contact us within 7 days of delivery
                 for a full refund. You only pay for data you can actually use.
               </p>
@@ -277,7 +277,7 @@ export default function Home() {
               <Reveal key={t.name} delay={i * 0.08} className="h-full">
                 <figure className="flex h-full flex-col rounded-3xl border border-line bg-surface p-8">
                   <Quote className="h-7 w-7 text-brand/50" aria-hidden="true" />
-                  <blockquote className="mt-2 flex-1 text-[15px] leading-relaxed text-sand">{t.quote}</blockquote>
+                  <blockquote className="mt-2 flex-1 text-[0.9375rem] leading-relaxed text-sand">{t.quote}</blockquote>
                   <figcaption className="mt-8 border-t border-line pt-5 text-sm">
                     <div className="font-medium text-ivory">{t.name}</div>
                     <div className="text-stone">{t.role}</div>

@@ -79,7 +79,7 @@ export function ExitPrompt({ productName, whatsappHref }: { productName: string;
         <h2 id="exit-prompt-title" className="mt-3 font-display text-2xl leading-tight text-ivory">
           Any questions about the {productName}?
         </h2>
-        <p className="mt-3 text-[15px] leading-relaxed text-sand">
+        <p className="mt-3 text-[0.9375rem] leading-relaxed text-sand">
           Ask us on WhatsApp about coverage, the columns in the file or payment. A real person answers, and the
           full file is emailed within 10 minutes of payment.
         </p>
