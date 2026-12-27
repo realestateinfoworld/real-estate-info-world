@@ -105,13 +105,53 @@ export async function sendSampleConfirmation({
   to,
   product,
   byEmail = false,
+  sample = null,
 }: {
   to: string;
   product: Product;
   /** The visitor left no WhatsApp number, so the sample goes to this address. */
   byEmail?: boolean;
+  /** The sample file, when there is one to attach right away. */
+  sample?: { filename: string; content: Buffer } | null;
 }): Promise<boolean> {
-  return send({ to, replyTo: CONTACT.email, ...sampleConfirmationEmail(product, byEmail) });
+  return send({
+    to,
+    replyTo: CONTACT.email,
+    ...(sample ? sampleDeliveryEmail(product) : sampleConfirmationEmail(product, byEmail)),
+    attachments: sample ? [sample] : undefined,
+  });
+}
+
+/** Subject, text and HTML of the email that carries the sample (pure, for testing). */
+export function sampleDeliveryEmail(product: Product): {
+  subject: string;
+  text: string;
+  html: string;
+} {
+  const productUrl = `https://realestate-info.world/products/${product.slug}?utm_source=email&utm_medium=sample&utm_campaign=free_sample#buy`;
+  const price = `$${product.price.toLocaleString("en-US")} USD`;
+
+  const text = [
+    "Hi,",
+    "",
+    `Your free sample of the ${product.name} is attached. Names are masked and contact details are left out; both come with the full file.`,
+    "",
+    "Which areas do you work in? Reply to this email and we'll check what the full file has for you.",
+    "",
+    `Full dataset: ${productUrl} (${price} one-time, 7-day refund policy).`,
+    "",
+    "Real Estate Info World",
+    "https://realestate-info.world",
+  ].join("\n");
+
+  const html = emailShell(`
+          <p style="margin:0 0 16px;font-size:16px">Hi,</p>
+          <p style="margin:0 0 16px;font-size:16px;line-height:1.5">Your free sample of the <strong>${escapeHtml(product.name)}</strong> is attached. Names are masked and contact details are left out; both come with the full file.</p>
+          <p style="margin:0 0 24px;font-size:16px;line-height:1.5"><strong>Which areas do you work in?</strong> Reply to this email and we'll check what the full file has for you.</p>
+          ${emailButton(productUrl, `See the full ${escapeHtml(product.shortName)}`)}
+          <p style="margin:0;font-size:14px;color:#475467">${escapeHtml(price)} one-time. 7-day refund policy.</p>`);
+
+  return { subject: `Your free ${product.shortName} sample`, text, html };
 }
 
 /** Subject, text and HTML of the sample confirmation (pure, for testing). */
