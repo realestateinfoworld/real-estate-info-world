@@ -6,7 +6,7 @@
  * (6.8.4, November 2026) forbid posting them on public websites.
  */
 const CARD_PAYMENT_LINKS: Record<string, string> = {
-  "owner-database": "https://whop.com/checkout/plan_FIWxi3ncug56u",
+  "owner-database": "https://whop.com/checkout/plan_j7pVuAHHh3e1g",
   "buyer-leads": "",
   "miami-buyer-leads": "",
   "california-buyer-leads": "",
