@@ -8,7 +8,7 @@
 const CARD_PAYMENT_LINKS: Record<string, string> = {
   "owner-database": "https://whop.com/checkout/plan_j7pVuAHHh3e1g",
   "buyer-leads": "https://whop.com/checkout/plan_4t4FQR2stNJzu",
-  "miami-buyer-leads": "",
+  "miami-buyer-leads": "https://whop.com/checkout/plan_qJH13IiIMqjKO",
   "california-buyer-leads": "https://whop.com/checkout/plan_uhb2kflkTFCo8",
   "uk-buyer-leads": "",
 };
