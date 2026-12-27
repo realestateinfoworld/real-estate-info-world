@@ -9,6 +9,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { buttonVariants } from "@/components/ui/button";
 import { getProduct } from "@/lib/constants";
 import { GUIDES, getGuide } from "@/lib/guides";
+import { TOOLS } from "@/lib/tools";
 import { SITE_NAME, SITE_URL, faqPageSchema, jsonLd, pageMetadata } from "@/lib/seo";
 
 type Props = {
@@ -43,6 +44,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+const DUBAI_TOOLS = TOOLS.filter((tool) => tool.slug.startsWith("dubai-"));
+
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
 
 export default async function GuidePage({ params }: Props) {
@@ -50,8 +53,8 @@ export default async function GuidePage({ params }: Props) {
   const guide = getGuide(slug);
   if (!guide) notFound();
 
-  const product = getProduct(guide.productSlug);
-  if (!product) notFound();
+  const product = guide.productSlug ? getProduct(guide.productSlug) : undefined;
+  if (guide.productSlug && !product) notFound();
 
   const url = `${SITE_URL}/guides/${guide.slug}`;
   // Guides selling the same dataset first, then the rest; four at most.
@@ -101,32 +104,51 @@ export default async function GuidePage({ params }: Props) {
             ))}
           </article>
 
-          {/* The dataset this guide recommends */}
+          {/* The dataset this guide recommends, or the free tools when it sells none */}
           <aside className="min-w-0 lg:col-span-5 xl:col-span-4">
-            <div className="glass brand-frame sticky top-28 rounded-3xl p-7">
-              <div className="text-xs tracking-[0.18em] text-stone">RECOMMENDED DATASET</div>
-              <div className="mt-3 font-display text-2xl leading-tight text-ivory">{product.name}</div>
-              <ul className="mt-6 space-y-2.5 text-sm">
-                {product.features.slice(0, 4).map((feature) => (
-                  <li key={feature} className="flex items-start gap-2.5 text-sand">
-                    <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" /> {feature}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-6 flex items-baseline gap-2 border-t border-line pt-6">
-                <span className="stat-number font-display text-5xl text-ivory">${product.price.toLocaleString()}</span>
-                <span className="text-sm text-stone">USD · one-time</span>
+            {product ? (
+              <div className="glass brand-frame sticky top-28 rounded-3xl p-7">
+                <div className="text-xs tracking-[0.18em] text-stone">RECOMMENDED DATASET</div>
+                <div className="mt-3 font-display text-2xl leading-tight text-ivory">{product.name}</div>
+                <ul className="mt-6 space-y-2.5 text-sm">
+                  {product.features.slice(0, 4).map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-sand">
+                      <Check className="mt-0.5 h-4 w-4 flex-shrink-0 text-brand" /> {feature}
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-6 flex items-baseline gap-2 border-t border-line pt-6">
+                  <span className="stat-number font-display text-5xl text-ivory">${product.price.toLocaleString()}</span>
+                  <span className="text-sm text-stone">USD · one-time</span>
+                </div>
+                <Link href={`/products/${product.slug}`} className={buttonVariants({ className: "mt-6 w-full" })}>
+                  Get the {product.shortName} <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href={`/free-sample?dataset=${product.slug}`}
+                  className={buttonVariants({ variant: "secondary", className: "mt-3 w-full" })}
+                >
+                  Get a free sample first
+                </Link>
               </div>
-              <Link href={`/products/${product.slug}`} className={buttonVariants({ className: "mt-6 w-full" })}>
-                Get the {product.shortName} <ArrowRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href={`/free-sample?dataset=${product.slug}`}
-                className={buttonVariants({ variant: "secondary", className: "mt-3 w-full" })}
-              >
-                Get a free sample first
-              </Link>
-            </div>
+            ) : (
+              <div className="glass brand-frame sticky top-28 rounded-3xl p-7">
+                <div className="text-xs tracking-[0.18em] text-stone">FREE TOOLS</div>
+                <div className="mt-3 font-display text-2xl leading-tight text-ivory">Give owners a reason to call you</div>
+                <ul className="mt-6 space-y-3 text-sm">
+                  {DUBAI_TOOLS.map((tool) => (
+                    <li key={tool.slug}>
+                      <Link href={`/tools/${tool.slug}`} className="text-brand underline-offset-4 hover:text-brand-pale hover:underline">
+                        {tool.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/tools" className={buttonVariants({ className: "mt-6 w-full" })}>
+                  Open the free tools <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
+            )}
           </aside>
         </div>
       </div>
@@ -179,7 +201,7 @@ export default async function GuidePage({ params }: Props) {
                 inLanguage: "en",
                 author: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
                 publisher: { "@id": `${SITE_URL}/#organization` },
-                about: { "@id": `${SITE_URL}/products/${product.slug}#product` },
+                ...(product && { about: { "@id": `${SITE_URL}/products/${product.slug}#product` } }),
               },
               {
                 "@type": "BreadcrumbList",

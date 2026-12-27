@@ -1,4 +1,5 @@
 import type { Faq } from "@/lib/constants";
+import { DUBAI_OWNER_CONTACT_RULE } from "@/lib/dubai-rules";
 import type { Guide } from "@/lib/guides";
 
 /**
@@ -25,6 +26,8 @@ interface CommunitySpec {
 }
 
 const PUBLISHED = "2026-11-12";
+/** Bump when the shared sections below change. */
+const UPDATED = "2026-12-27";
 
 function communityGuide(spec: CommunitySpec): Guide {
   return {
@@ -34,21 +37,22 @@ function communityGuide(spec: CommunitySpec): Guide {
     excerpt: spec.excerpt,
     productSlug: "owner-database",
     published: PUBLISHED,
-    updated: PUBLISHED,
+    updated: UPDATED,
     readingMinutes: spec.readingMinutes,
     sections: [
       ...spec.sections,
       {
         heading: `Getting ${spec.name} owners' contact details`,
         paragraphs: [
-          "Owner contact details are not public in Dubai, and the Dubai Land Department does not let you look up who owns a unit. A verified list is the practical starting point.",
-          `Our [Dubai Property Owner Database](/products/owner-database) covers ${spec.name} among its 200+ communities, with the building, unit, rooms and size and the owner's phone, mobile and email on every record, so you can filter the Excel file to ${spec.name} ${spec.propertyTypes} building by building and start calling the same day. It is $300 one-time and delivered within 10 minutes; [get a free sample on WhatsApp](/free-sample?dataset=owner-database) first.`,
+          "Owner contact details are not public in Dubai, and the Dubai Land Department does not let you look up who owns a unit. Most listings come from owners who contact you first, and from past clients.",
+          `Our [Dubai Property Owner Database](/products/owner-database) covers ${spec.name} among its 200+ communities, with the building, unit, rooms and size and the owner's phone, mobile and email on every record, so you can filter the Excel file to ${spec.name} ${spec.propertyTypes} building by building. It is $300 one-time and delivered within 10 minutes; [get a free sample on WhatsApp](/free-sample?dataset=owner-database) first.`,
           `For the wider playbook, read [how to find property owners in Dubai](/guides/how-to-find-property-owners-in-dubai). Nearby guides: ${spec.related}.`,
         ],
       },
       {
         heading: "Rules to follow",
         paragraphs: [
+          DUBAI_OWNER_CONTACT_RULE,
           "Hold a valid RERA broker licence, sign Form A before you market a unit, get a Trakheesi permit for every advert and register every letting on Ejari. Marketing calls are limited to 9am–6pm from company-registered numbers; never call anyone on the Do Not Call Registry, and log every opt-out.",
         ],
       },
@@ -353,7 +357,7 @@ export const COMMUNITY_GUIDES: readonly Guide[] = [
         heading: "What works on a Creek Harbour owner",
         paragraphs: [],
         bullets: [
-          "Track handover dates by tower and contact owners in the weeks before keys are released.",
+          "Track handover dates by tower and time your valuation ads for the weeks before keys are released.",
           "Show the numbers side by side: likely rent, service charges, net yield and today's resale price.",
           "For owners abroad, offer a complete service: snagging, furnishing, letting and management.",
           "Know what is coming next. New towers completing nearby affect rents, and owners trust a broker who says so.",
@@ -658,7 +662,7 @@ export const COMMUNITY_GUIDES: readonly Guide[] = [
         paragraphs: [],
         bullets: [
           "Be specific about the sub-community. Sobha Hartland, District One and Meydan buyers are different, and owners expect you to know which they are in.",
-          "Follow handover dates by building or phase, and contact owners before keys are released.",
+          "Follow handover dates by building or phase, and time your valuation ads for the weeks before keys are released.",
           "For investors abroad, offer snagging, furnishing, letting and management in one package.",
           "For villa owners, a named buyer and an off-market option work better than a general valuation.",
         ],

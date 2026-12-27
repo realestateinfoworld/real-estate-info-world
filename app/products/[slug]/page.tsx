@@ -244,8 +244,7 @@ export default async function ProductPage({ params }: Props) {
               <div>
                 <h2 className="eyebrow">Dubai property owners by community</h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-sand">
-                  How to reach owners and win listings in each community, with the owner data filtered to it. Start
-                  with the{" "}
+                  Who owns in each community and how to win their listings. Start with the{" "}
                   <Link href={`/guides/${FEATURED_COMMUNITY_LINKS[0].slug}`} className="text-brand underline underline-offset-4 hover:text-brand-pale">
                     {FEATURED_COMMUNITY_LINKS[0].name} property owners
                   </Link>{" "}

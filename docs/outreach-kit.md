@@ -48,7 +48,7 @@ There are two ways:
 
 ## 3. Rules so you don't get blocked or fined
 
-- **Dubai:** you can WhatsApp agents directly. Message only between 9am and 6pm, and if someone says "stop", never message them again.
+- **Dubai:** you can WhatsApp agents about our data. But agents may **not** cold call or WhatsApp property owners or investors: DLD Circular 02-2026 (Feb 2026) bans it unless the person has a documented previous transaction with their office. Never tell a broker they can call the owners in our file. For your own messages to agents: Message only between 9am and 6pm, and if someone says "stop", never message them again.
 - **USA:** **never send the first message to a US mobile number on WhatsApp or SMS.** That can break the TCPA, and the fines are large. Make first contact on **LinkedIn or email** and ask for their WhatsApp number. Once **they** send you their number or message you first, WhatsApp is fine.
 - **UK:** make first contact by LinkedIn or a work email (info@, office@), then move to WhatsApp once they agree.
 - **Everywhere:**
@@ -122,7 +122,7 @@ There are two ways:
 > Did the file open OK? Is [area] the main area you work, or should I check other areas for you too?
 
 **After 2 days:**
-> Hi [name], did you get a chance to call any of the sample contacts? How did they respond?
+> Hi [name], did you get a chance to look through the sample? Does it cover the buildings you work?
 
 **When they're interested:**
 > The full [file name] is $[price], a one-time payment with no subscription. It's delivered in 10 minutes, and you can pay by card or USDT. There's also a 7-day refund policy. Shall I send you the payment link?
@@ -140,7 +140,7 @@ There are two ways:
 > $[price], one-time, no subscription. It's delivered as an Excel file within 10 minutes, and you can pay by card or USDT. Want to see the free sample first?
 
 **"Is this legal / where is the data from?"**
-> Owner records are cross-checked against Dubai Land Department data and refreshed monthly. Buyer leads come from our own Google and social media campaigns. You're responsible for contacting people in line with local rules, such as calling hours and do-not-call opt-outs.
+> Owner records are cross-checked against Dubai Land Department data and refreshed monthly. Buyer leads come from our own Google and social media campaigns. You're responsible for following local rules. In Dubai, brokerages can't cold call or message owners or investors without a previous transaction, so please read this first: realestate-info.world/guides/dubai-real-estate-cold-calling-rules
 
 (Change the first sentence to match the file you're selling.)
 

@@ -153,7 +153,7 @@ export default function ProductsPage() {
             <h2>Buyer leads or an owner database?</h2>
             <p>
               Buyer leads help you sell: you match buyers to listings you already have. An owner database helps you
-              list: you contact owners before they choose an agent. In Dubai, the{" "}
+              list: it shows who owns what, community by community. In Dubai, the{" "}
               <Link href="/products/owner-database">Dubai Property Owner Database</Link> is a Dubai real estate
               database of 1,000,000+ owners across 200+ communities, cross-checked against Dubai Land Department data
               and refreshed monthly.
@@ -162,8 +162,8 @@ export default function ProductsPage() {
             <p>
               Look at sample rows, check which fields every record has, ask how recent the data is and whether there
               is a refund policy. Before calling or texting, follow the rules where you work: in the US, screen
-              numbers against the National Do Not Call Registry and follow TCPA rules; in the UAE, call between 9am
-              and 6pm from a company-registered number. For every other way to build a pipeline, read{" "}
+              numbers against the National Do Not Call Registry and follow TCPA rules; in Dubai,
+              brokerages may not <Link href="/guides/dubai-real-estate-cold-calling-rules">cold call owners or investors</Link>. For every other way to build a pipeline, read{" "}
               <Link href="/guides/how-to-get-real-estate-leads">how to get real estate leads</Link>.
             </p>
           </article>

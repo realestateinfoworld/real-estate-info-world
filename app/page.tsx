@@ -109,7 +109,7 @@ export default function Home() {
               eyebrow="The datasets"
               title={
                 <>
-                  Choose your market. <em className="text-brand-gradient">Start calling today.</em>
+                  Choose your market. <em className="text-brand-gradient">In your CRM today.</em>
                 </>
               }
               description={`Owner databases and buyer leads across ${formatMarketList()}, each one verified and delivered as a CRM-ready Excel file.`}
@@ -173,8 +173,8 @@ export default function Home() {
               },
               {
                 icon: MessageCircle,
-                title: "WhatsApp & call ready",
-                body: "Direct mobile numbers, ready for WhatsApp outreach and cold calling from day one.",
+                title: "Contact fields included",
+                body: "Phone and email in their own columns. Check the contact rules in your market before any outreach.",
               },
               {
                 icon: Zap,

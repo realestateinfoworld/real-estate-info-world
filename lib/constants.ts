@@ -1,3 +1,5 @@
+import { DUBAI_OWNER_CONTACT_RULE_PLAIN } from "@/lib/dubai-rules";
+
 export const CONTACT = {
   phone: "+44 75 46 084350",
   phoneRaw: "+447546084350",
@@ -212,7 +214,7 @@ export const PRODUCTS: readonly Product[] = [
       "Direct updated mobile numbers",
       "200+ premium Dubai communities",
       "CRM-ready Excel format",
-      "Optimized for WhatsApp & cold calling in Dubai",
+      "Filter by community, building and unit",
       "10 Minutes (Instant Processing Available)",
     ],
     stats: [
@@ -223,7 +225,7 @@ export const PRODUCTS: readonly Product[] = [
     ],
     comparison: {
       market: "Dubai, UAE",
-      bestFor: "Dubai owner outreach & off-market listings",
+      bestFor: "Dubai ownership research by community & building",
       records: "1,000,000+",
       accuracy: "99%",
       coverage: "200+ communities",
@@ -274,10 +276,10 @@ export const PRODUCTS: readonly Product[] = [
         ],
       },
       {
-        heading: "How brokers turn owner data into listings",
+        heading: "Using owner data under Dubai's 2026 contact rules",
         paragraphs: [
-          "Import the .xlsx into your CRM (HubSpot, Salesforce, Pipedrive or any Dubai real estate CRM) and segment by community and property type. Owners of the same building or villa cluster respond well to a specific message: a recent sale price in their community, a buyer you are holding for their unit type, or a rental valuation.",
-          "Most teams open with a short WhatsApp introduction, follow up by phone and log every outcome in the CRM so no owner is contacted twice by different agents. Follow the UAE's telemarketing rules on permitted calling hours and honour any Do Not Call opt-outs.",
+          "Import the .xlsx into your CRM (HubSpot, Salesforce, Pipedrive or any Dubai real estate CRM) and segment by community and property type. Use it to see how ownership breaks down in the buildings you farm.",
+          `${DUBAI_OWNER_CONTACT_RULE_PLAIN} Buying this file does not change that, so check your position with RERA before contacting anyone in it.`,
         ],
       },
       {
@@ -327,7 +329,7 @@ export const PRODUCTS: readonly Product[] = [
       {
         question: "Can I use the owner data to find off-market property in Dubai?",
         answer:
-          "Yes. Most owners in the file have not listed their property, so you can reach them before they go to a portal, with a buyer you are holding or a valuation for their community.",
+          "Yes. Most owners in the file have not listed their property, so the file shows ownership the portals do not. A Dubai brokerage may only contact owners who have a documented previous transaction with it.",
       },
     ],
   },
@@ -898,7 +900,10 @@ export function getFaqs(product: Product): Faq[] {
     },
     {
       question: "Can I use this for marketing?",
-      answer: `The data is provided for legitimate ${market.name} real estate business use including direct outreach, WhatsApp campaigns, cold calling, and property marketing. Redistribution or resale of the raw data is not permitted.`,
+      answer:
+        product.market === "dubai"
+          ? `It depends on who you contact. ${DUBAI_OWNER_CONTACT_RULE_PLAIN} UAE telemarketing and data protection rules also apply. Redistribution or resale of the raw data is not permitted.`
+          : `The data is provided for legitimate ${market.name} real estate business use. You are responsible for following the calling, messaging and privacy rules in your market. Redistribution or resale of the raw data is not permitted.`,
     },
     {
       question: "What if I'm not satisfied?",

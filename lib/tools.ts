@@ -169,8 +169,8 @@ export const TOOLS: readonly Tool[] = [
       {
         heading: "For brokers: renewal time is listing time",
         paragraphs: [
-          "When an owner learns they cannot raise the rent, many start comparing renewing, re-letting and selling. A broker who calls with the numbers for their building at that moment is the one who gets the mandate.",
-          "Our [Dubai Property Owner Database](/products/owner-database) lists 1,000,000+ owners across 200+ communities with building, unit, phone, mobile and email, so you can reach landlords before their renewal window. Read [how to find property owners in Dubai](/guides/how-to-find-property-owners-in-dubai) for the full playbook.",
+          "When an owner learns they cannot raise the rent, many start comparing renewing, re-letting and selling. The broker they already know, with the numbers for their building, is the one who gets the mandate.",
+          "Our [Dubai Property Owner Database](/products/owner-database) lists 1,000,000+ owners across 200+ communities with building, unit, phone, mobile and email, filterable to a single building. Brokerages may not cold call Dubai owners, so read [the Dubai cold calling rules](/guides/dubai-real-estate-cold-calling-rules) first. See also [how to find property owners in Dubai](/guides/how-to-find-property-owners-in-dubai) for the full playbook.",
         ],
       },
     ],

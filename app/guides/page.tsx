@@ -9,7 +9,7 @@ import { SITE_URL, jsonLd, pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Real Estate Lead Generation Guides for Brokers | 2026",
   description:
-    "Practical guides for brokers: finding property owners in Dubai's communities, what real estate leads cost, where to buy them, and cold calling scripts that work.",
+    "Practical guides for brokers: Dubai's 2026 cold calling ban, finding property owners, what real estate leads cost, and where to buy them.",
   path: "/guides",
 });
 
