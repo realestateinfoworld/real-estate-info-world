@@ -27,6 +27,23 @@ export function chatWithVisitorUrl(number: string, product: Product): string {
   )}`;
 }
 
+/**
+ * wa.me link from the team to a visitor who had a sample, message ready to
+ * send: "check" asks whether it opened, "offer" gives the price of the file.
+ */
+export function followUpWithVisitorUrl(
+  number: string,
+  product: Product,
+  step: "check" | "offer"
+): string {
+  const digits = number.replace(/\D/g, "").replace(/^00/, "");
+  const message =
+    step === "check"
+      ? `Hello, this is Real Estate Info World. Did the ${product.shortName} sample open OK? Which areas do you work in? I can check what the full file has for you.`
+      : `Hello, Real Estate Info World here. The full ${product.name} is $${product.price.toLocaleString("en-US")}, paid once, and delivered within 10 minutes of payment, with a 7-day refund policy. Shall I send you the payment link? If it is not for you, no problem.`;
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
 /** wa.me link that opens a chat asking for the free sample of a product. */
 export function sampleWhatsappUrl(product: Product): string {
   return `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComponent(
