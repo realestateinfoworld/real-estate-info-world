@@ -7,12 +7,13 @@ import { SITE_NAME, SITE_URL, faqPageSchema, jsonLd, pageMetadata } from "@/lib/
 
 const PATH = "/real-estate-ads-management";
 /** Our monthly fee. Ad spend is separate and paid by the client to the platform. */
-const MONTHLY_FEE = 500;
+const MONTHLY_FEE = 1000;
+const FEE = `$${MONTHLY_FEE.toLocaleString("en-US")}`;
 
 export const metadata: Metadata = pageMetadata({
-  title: "Real Estate Ads Management for Agents | $500 a Month",
+  title: `Real Estate Ads Management for Agents | ${FEE} a Month`,
   description:
-    "Facebook, Instagram and Google ads for real estate agents, run in your own ad account. Every lead goes to you and is never resold. $500 a month, no contract.",
+    `Facebook, Instagram and Google ads for real estate agents, run in your own ad account. Every lead goes to you and is never resold. ${FEE} a month, no contract.`,
   path: PATH,
   keywords: [
     "real estate ads management",
@@ -27,7 +28,7 @@ export const metadata: Metadata = pageMetadata({
 const POINTS = [
   "Ads run in your own ad account, under your name",
   "Leads go straight to you and are never sold or shared",
-  `$${MONTHLY_FEE} a month, plus the ad budget you choose`,
+  `${FEE} a month, plus the ad budget you choose`,
   "No contract: stop before any new month",
 ];
 
@@ -72,14 +73,14 @@ const STEPS = [
 const COMPARE = [
   { label: "Who gets the lead", ads: "Only you", list: "Every agent who buys the list" },
   { label: "Whose ad they saw", ads: "Yours, with your name on it", list: "Someone else's" },
-  { label: "What you pay", ads: `$${MONTHLY_FEE} a month plus ad budget`, list: "Per lead or per file" },
+  { label: "What you pay", ads: `${FEE} a month plus ad budget`, list: "Per lead or per file" },
   { label: "Who owns the account and data", ads: "You", list: "The seller" },
 ];
 
 const FAQS = [
   {
     question: "How much does it cost?",
-    answer: `Our fee is $${MONTHLY_FEE} USD a month for one campaign in one market. The ad budget is separate: you decide how much, and you pay it directly to Meta or Google from your own account. We take no percentage of the budget and no referral fee when you close.`,
+    answer: `Our fee is ${FEE} USD a month for one campaign in one market. The ad budget is separate: you decide how much, and you pay it directly to Meta or Google from your own account. We take no percentage of the budget and no referral fee when you close.`,
   },
   {
     question: "How many leads will I get?",
@@ -166,7 +167,7 @@ export default function AdsManagementPage() {
         <div className="container">
           <SectionHeading
             eyebrow="What you get"
-            title={`One campaign, looked after every week, for $${MONTHLY_FEE} a month.`}
+            title={`One campaign, looked after every week, for ${FEE} a month.`}
             className="mb-12"
           />
           <dl className="grid gap-x-12 gap-y-9 md:grid-cols-2">
