@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Download } from "lucide-react";
 import { FaqList } from "@/components/FaqList";
 import { RichText } from "@/components/RichText";
 import { SectionHeading } from "@/components/SectionHeading";
@@ -13,6 +13,7 @@ import { DldFeesCalculator } from "@/components/tools/DldFeesCalculator";
 import { FloridaDocStampsCalculator } from "@/components/tools/FloridaDocStampsCalculator";
 import { LeadRoiCalculator } from "@/components/tools/LeadRoiCalculator";
 import { RealEstateCommissionCalculator } from "@/components/tools/RealEstateCommissionCalculator";
+import { ReferralFeeCalculator } from "@/components/tools/ReferralFeeCalculator";
 import { RentIncreaseCalculator } from "@/components/tools/RentIncreaseCalculator";
 import { buttonVariants } from "@/components/ui/button";
 import { getProduct } from "@/lib/constants";
@@ -32,6 +33,7 @@ const CALCULATORS: Record<string, React.ComponentType> = {
   "florida-documentary-stamp-tax-calculator": FloridaDocStampsCalculator,
   "california-transfer-tax-calculator": CaliforniaTransferTaxCalculator,
   "real-estate-commission-split-calculator": CommissionSplitCalculator,
+  "real-estate-referral-fee-calculator": ReferralFeeCalculator,
   "real-estate-lead-roi-calculator": LeadRoiCalculator,
 };
 
@@ -82,6 +84,17 @@ export default async function ToolPage({ params }: Props) {
 
       <section className="container py-12 md:py-16">
         <Calculator />
+        {tool.download && (
+          <div className="mt-6 flex flex-col gap-5 rounded-3xl border border-line bg-surface p-7 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-2xl leading-tight text-ivory">{tool.download.heading}</h2>
+              <p className="mt-2 text-[0.9375rem] leading-relaxed text-sand">{tool.download.text}</p>
+            </div>
+            <a href={tool.download.href} download className={buttonVariants({ className: "shrink-0" })}>
+              <Download className="h-4 w-4" /> {tool.download.label}
+            </a>
+          </div>
+        )}
       </section>
 
       <div className="container pb-14 md:pb-20">

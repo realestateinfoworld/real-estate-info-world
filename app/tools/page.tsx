@@ -9,7 +9,7 @@ import { TOOLS } from "@/lib/tools";
 export const metadata: Metadata = pageMetadata({
   title: "Free Real Estate Calculators for Brokers & Agents | 2026",
   description:
-    "Free calculators for brokers and agents: Dubai DLD fees and commission, Florida doc stamps, California transfer tax, commission split and lead ROI.",
+    "Free calculators for brokers and agents: Dubai DLD fees and commission, Florida doc stamps, California transfer tax, commission split, referral fees and lead ROI.",
   path: "/tools",
 });
 
