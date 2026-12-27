@@ -63,6 +63,7 @@ ${guides}
 
 - [Home](${SITE_URL}/)
 - [All datasets](${SITE_URL}/products)
+- [Buyer leads for US agents](${SITE_URL}/usa-buyer-leads): Miami and California buyer files, prices, contact rules and a free sample by email
 - [Free sample](${SITE_URL}/free-sample): request a free sample of any dataset before buying
 - [All guides](${SITE_URL}/guides)
 - [About](${SITE_URL}/about)
@@ -85,8 +86,10 @@ ${guides}
   Department systems, which no provider can sell.
 - Buyers of any dataset remain responsible for lawful outreach in their own
   jurisdiction, including TCPA and do-not-call rules in the United States,
-  GDPR and PECR in the United Kingdom and EU, and the UAE telemarketing rules
-  and Do Not Call Registry in Dubai.
+  GDPR and PECR in the United Kingdom and EU, and the UAE telemarketing rules.
+- In Dubai, DLD Circular 02-2026 (26 February 2026) bars brokerage offices from
+  contacting owners or investors by phone or other channels without a documented
+  previous transaction. Buying a dataset does not create an exception.
 `;
 
   return new Response(body, {

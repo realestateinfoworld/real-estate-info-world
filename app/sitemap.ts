@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: product.type === "owner" ? 0.95 : 0.9,
     })),
+    { url: `${base}/usa-buyer-leads`, lastModified, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/free-sample`, lastModified, changeFrequency: "monthly", priority: 0.9 },
     { url: `${base}/tools`, lastModified, changeFrequency: "monthly", priority: 0.8 },
     ...TOOLS.map((tool) => ({

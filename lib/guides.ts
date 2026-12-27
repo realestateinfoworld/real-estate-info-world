@@ -1,11 +1,16 @@
 import type { Faq } from "@/lib/constants";
 import { COMMUNITY_GUIDES } from "@/lib/community-guides";
+import {
+  DLD_CIRCULAR_URL,
+  DUBAI_OWNER_CONTACT_RULE,
+  DUBAI_OWNER_CONTACT_RULE_PLAIN,
+} from "@/lib/dubai-rules";
 
 /**
  * Long-form guides under /guides. Each one targets an informational search
  * ("how to find…") and links to the dataset that answers it.
  *
- * Paragraphs and bullets support inline links as [text](/path).
+ * Paragraphs and bullets support inline links as [text](/path) or [text](https://…).
  */
 export interface Guide {
   /** URL segment under /guides — never change once indexed. */
@@ -21,8 +26,8 @@ export interface Guide {
   };
   /** Short summary for cards on /guides and the page header. */
   excerpt: string;
-  /** Product the guide sells, by slug. */
-  productSlug: string;
+  /** Product the guide sells, by slug. Left out, the page shows the free Dubai tools instead. */
+  productSlug?: string;
   /** ISO dates for Article schema and the byline. */
   published: string;
   updated: string;
@@ -36,6 +41,133 @@ export interface Guide {
 }
 
 const CORE_GUIDES: readonly Guide[] = [
+  {
+    slug: "dubai-real-estate-cold-calling-rules",
+    title: "Dubai Real Estate Cold Calling Rules: What Circular 02-2026 Bans",
+    seo: {
+      title: "Dubai Real Estate Cold Calling Ban 2026: Circular 02-2026",
+      description:
+        "Can Dubai brokers still cold call property owners? What DLD Circular 02-2026 bans, the one exception, WhatsApp, bought lists, fines and what still works.",
+      keywords: [
+        "Dubai real estate cold calling ban",
+        "DLD Circular 02-2026",
+        "RERA cold calling rules",
+        "is cold calling legal in Dubai",
+        "can brokers contact property owners Dubai",
+        "RERA cold calling fine",
+      ],
+    },
+    excerpt:
+      "Dubai brokers can no longer cold call or message property owners. Here is what Circular 02-2026 bans, the one exception, the penalties, and how to win listings without it.",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingMinutes: 6,
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "No, a Dubai brokerage cannot cold call property owners any more. On 26 February 2026 the Dubai Land Department (DLD) issued Circular 02-2026 through its regulator, RERA. It bars brokerage offices from contacting owners or investors directly, by phone or other communication channels, to offer, market or buy property.",
+          "There is one exception: people with a documented previous transaction with your office.",
+          `This guide is a plain-English summary, not legal advice. Published summaries of the circular agree on the points below, but read [the official circular (PDF)](${DLD_CIRCULAR_URL}) and ask RERA about anything specific to your office.`,
+        ],
+      },
+      {
+        heading: "What the circular bans",
+        paragraphs: ["Two separate things:"],
+        bullets: [
+          "Contacting owners or investors directly, by phone or other channels, to offer, market or buy property.",
+          "Obtaining owner or investor data by unlawful means, whatever the source.",
+        ],
+      },
+      {
+        heading: "Does the ban cover WhatsApp and SMS?",
+        paragraphs: [
+          "Treat it as if it does. The wording reaches past phone calls to \"other communication channels\", and industry commentary reads that as including WhatsApp and SMS. Switching from a call to a WhatsApp message does not get you around it.",
+        ],
+      },
+      {
+        heading: "The one exception: documented past clients",
+        paragraphs: [
+          "You can contact an owner or investor who has already done a transaction with your office, if you hold an approved record of it and can show that record to RERA on request. In practice:",
+        ],
+        bullets: [
+          "Tag past clients in your CRM and attach the proof: Form A, Form B, Form F, the title deed or the Ejari contract.",
+          "The transaction must be with your office. A deal an agent closed at a previous brokerage may not count.",
+          "Consent is not listed as an exception. Do not assume an old opt-in is enough; ask RERA first.",
+        ],
+      },
+      {
+        heading: "Can I use a bought owner list?",
+        paragraphs: [
+          "Not for cold outreach in Dubai. Buying a list, including [ours](/products/owner-database), does not create a previous transaction with the owner, so it does not make a call or a message allowed.",
+          "Data is also judged by how it was obtained. Before you buy or use any file with personal data, ask the seller for the source in writing and check your position under the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021), which generally requires consent or another legal basis.",
+        ],
+      },
+      {
+        heading: "The penalties",
+        paragraphs: ["Published summaries of the circular list the same penalties, which can reach both the office and the broker:"],
+        bullets: [
+          "A fine of AED 50,000.",
+          "A three-month suspension.",
+          "Cancellation of registration for repeat violations.",
+        ],
+      },
+      {
+        heading: "What is still unclear",
+        paragraphs: ["Get an answer from RERA before you rely on any of these:"],
+        bullets: [
+          "Owners who enquire first. The circular does not mention inbound enquiries. Commentators generally treat replying as fine, so keep proof that the owner started the conversation.",
+          "The DLD's earlier Green List of owners open to contact. The circular does not say whether it still applies.",
+          "Owners who advertise their own unit on a portal. No exception is spelled out for calling them.",
+        ],
+      },
+      {
+        heading: "How to win Dubai listings without cold calls",
+        paragraphs: ["The brokers who gain from this rule are the ones owners contact first:"],
+        bullets: [
+          "Work your past clients. They are the one group you can still call, and every past buyer is now an owner. Send each a yearly valuation.",
+          "Run valuation ads for one community (\"What is your JVC apartment worth?\") and let owners fill in the form. Every property advert needs a Trakheesi permit.",
+          "Give owners something useful. Share the [Dubai rent increase calculator](/tools/dubai-rent-increase-calculator) before renewal season and the [DLD fees calculator](/tools/dubai-dld-fees-calculator) with anyone buying or selling.",
+          "Ask for referrals from past clients, building managers and mortgage brokers, and let the owner make first contact.",
+          "Publish real prices for one community every month. Owners call the broker who already knows their building.",
+        ],
+      },
+      {
+        heading: "Where owner data still helps",
+        paragraphs: [
+          "Knowing who owns what is still useful, as long as you do not cold call from it. Compare an owner file with your past-client list to find documented clients who own other units, and use it to pick the towers for your valuation ads. The [Dubai Property Owner Database](/products/owner-database) lists area, building, unit, rooms and size for 200+ communities, and you can [check a free sample](/free-sample?dataset=owner-database) for your community first.",
+        ],
+      },
+      {
+        heading: "The UAE telemarketing rules still apply",
+        paragraphs: [
+          "Even when you may call someone, the UAE's 2024 telemarketing rules apply on top: call between 9am and 6pm, use a number registered to the company, and never call anyone on the Do Not Call Registry (DNCR).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Is cold calling property owners legal in Dubai?",
+        answer:
+          "Not for brokerages. DLD Circular 02-2026, issued on 26 February 2026, bars brokerage offices from contacting owners or investors by phone or other channels to offer, market or buy property, except people with a documented previous transaction with that office.",
+      },
+      {
+        question: "Can I WhatsApp a property owner in Dubai?",
+        answer:
+          "Treat an unsolicited WhatsApp message like a cold call. The circular covers phone and other communication channels, and commentators read that as including WhatsApp and SMS.",
+      },
+      {
+        question: "What is the fine for real estate cold calling in Dubai?",
+        answer:
+          "Published summaries of Circular 02-2026 list a fine of AED 50,000, a three-month suspension, and cancellation of registration for repeat violations.",
+      },
+      {
+        question: "Can I call an owner who contacted me first?",
+        answer:
+          "The circular does not mention inbound enquiries. Commentators generally treat replying as acceptable. Keep a record showing that the owner started the conversation, and check with RERA if you are unsure.",
+      },
+    ],
+  },
   {
     slug: "pay-at-closing-real-estate-leads",
     title: "Pay at Closing Real Estate Leads: What They Really Cost",
@@ -258,7 +390,7 @@ const CORE_GUIDES: readonly Guide[] = [
     seo: {
       title: "How to Find Property Owners in Dubai (2026 Broker Guide)",
       description:
-        "Seven proven ways Dubai brokers find property owners and win listings in 2026 — from community farming to owner databases — plus the rules to follow.",
+        "Seven ways Dubai brokers find property owners and win listings in 2026, from community farming to valuation ads, plus the new ban on cold calling owners.",
       keywords: [
         "how to find property owners in Dubai",
         "find property owner Dubai",
@@ -269,10 +401,10 @@ const CORE_GUIDES: readonly Guide[] = [
       ],
     },
     excerpt:
-      "Seven ways Dubai brokers reach property owners and win listings — from farming a community to working a verified owner database — and the rules to follow when you call.",
+      "Seven ways Dubai brokers find property owners and win listings, from farming a community to valuation ads, and what the 2026 ban on cold calling owners means for each.",
     productSlug: "owner-database",
     published: "2026-10-13",
-    updated: "2026-10-13",
+    updated: "2026-12-27",
     readingMinutes: 8,
     sections: [
       {
@@ -292,7 +424,7 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         heading: "2. Work \"by owner\" portal listings",
         paragraphs: [
-          "Property Finder, Bayut and Dubizzle all carry listings posted directly by owners. These sellers have already decided to sell or let, so a polite call offering a valuation, a buyer you are holding or wider marketing often turns into a Form A listing agreement.",
+          "Property Finder, Bayut and Dubizzle all carry listings posted directly by owners. These sellers have already decided to sell or let. The 2026 circular on contacting owners does not spell out an exception for them, so check with RERA before you make the first call.",
         ],
       },
       {
@@ -320,20 +452,20 @@ const CORE_GUIDES: readonly Guide[] = [
         ],
       },
       {
-        heading: "7. Work a verified owner database",
+        heading: "7. Know who owns in your community",
         paragraphs: [
-          "The fastest way to reach owners at scale is a verified owner database: one file listing owners by community and property type, with direct mobile numbers. Instead of waiting months for farming to pay off, you can filter to your community today and start calling.",
+          "An owner database lists owners by community, building and unit, so you can see how ownership in your farm area breaks down. In Dubai it is not a calling list: a brokerage may only contact owners it has a documented previous transaction with.",
           "Our [Dubai Property Owner Database](/products/owner-database) covers 1,000,000+ verified owners across 200+ communities, cross-checked against Dubai Land Department data and refreshed monthly. It costs $300 as a one-time payment and is delivered as a CRM-ready Excel file within 10 minutes.",
         ],
       },
       {
         heading: "How to approach a Dubai property owner",
         paragraphs: [
-          "Whichever method you use, the first message decides whether the owner talks to you. What works:",
+          "When an owner contacts you, or is a documented past client, the first message decides whether they talk to you. What works:",
         ],
         bullets: [
           "Lead with something specific to their property: a recent sale in their building, a rental valuation or a buyer you are holding for their unit type.",
-          "Open on WhatsApp with a short, personal message, then follow up by phone. Long templated messages get ignored.",
+          "Reply with a short, personal message, then follow up by phone. Long templated messages get ignored.",
           "Log every contact in your CRM so the same owner is not called by three agents from your office.",
           "Once an owner agrees to sell, sign a RERA Form A listing agreement and get a Trakheesi permit before advertising.",
         ],
@@ -341,7 +473,8 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         heading: "Rules to follow when contacting owners",
         paragraphs: [
-          "Brokers contacting owners must hold a valid RERA broker licence. The UAE's 2024 telemarketing rules limit marketing calls to 9am–6pm, require calls from numbers registered to the company and require you to respect the Do Not Call Registry (DNCR). Personal data should be handled in line with the UAE Personal Data Protection Law. Following these rules is not just compliance — owners respond better to agents who call at reasonable hours and stop when asked.",
+          DUBAI_OWNER_CONTACT_RULE,
+          "You also need a valid RERA broker licence. The UAE's 2024 telemarketing rules limit marketing calls to 9am–6pm, require calls from numbers registered to the company and require you to respect the Do Not Call Registry (DNCR). Handle personal data in line with the UAE Personal Data Protection Law.",
         ],
       },
     ],
@@ -349,17 +482,17 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         question: "Can I find out who owns a property in Dubai?",
         answer:
-          "Ownership is recorded by the Dubai Land Department, but owners' contact details are not published. Brokers reach owners through community farming, portal \"by owner\" listings, referrals, building managers and verified owner databases.",
+          "Ownership is recorded by the Dubai Land Department, but owners' contact details are not published. Brokers win owners through community farming, valuation ads, past clients, referrals and building managers.",
       },
       {
-        question: "What is the fastest way to contact Dubai property owners?",
+        question: "What is the fastest way to win Dubai property owners?",
         answer:
-          "A verified owner database. Filter it to your community and property type and you can start calling owners the same day instead of waiting for farming or ads to produce enquiries.",
+          "Start with your documented past clients, the one group a brokerage can still contact directly. Then run valuation ads for one community so new owners contact you.",
       },
       {
         question: "Is it legal to cold call property owners in Dubai?",
         answer:
-          "Licensed brokers can contact owners, but UAE telemarketing rules apply: call between 9am and 6pm from a company-registered number and respect Do Not Call Registry opt-outs.",
+          `No. ${DUBAI_OWNER_CONTACT_RULE_PLAIN}`,
       },
     ],
   },
@@ -383,7 +516,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "Where Miami agents find buyers who are ready to transact — portals, paid ads, international buyers and buyer lead lists — and how to convert them.",
     productSlug: "miami-buyer-leads",
     published: "2026-10-13",
-    updated: "2026-10-13",
+    updated: "2026-12-27",
     readingMinutes: 7,
     sections: [
       {
@@ -426,14 +559,14 @@ const CORE_GUIDES: readonly Guide[] = [
         heading: "6. Verified buyer lead lists",
         paragraphs: [
           "A buyer lead list gives you a batch of people who are searching for Miami property right now, with the details you need to qualify them before you call. Our [Miami Real Estate Buyer Leads](/products/miami-buyer-leads) file contains 1,500+ buyers sourced this month from Google and social media campaigns, each with a verified email and phone, target neighborhood, property type, bedrooms, estimated budget in USD and purchase timeframe.",
-          "At $1,500 for the whole file, each lead costs about $1 — and you can be calling the \"Immediate (0–30 days)\" buyers within the hour.",
+          "At $1,500 for the whole file, each lead costs about $1 — and you can filter straight to the \"Immediate (0–30 days)\" buyers.",
         ],
       },
       {
         heading: "How to convert Miami buyer leads",
         paragraphs: ["Whatever the source, conversion comes down to process:"],
         bullets: [
-          "Reply the same day — ideally within minutes — by phone and email.",
+          "Reply to anyone who enquires with you the same day, ideally within minutes. For a bought list, start with a personal email.",
           "Qualify on timeframe and budget first; work \"Immediate\" and \"1–3 months\" buyers before browsers.",
           "Match each buyer to listings by neighborhood and property type and send them with a short, personal note.",
           "Put longer-timeframe buyers on a drip campaign of new listings and Miami market updates.",
@@ -485,7 +618,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "How California agents find buyers who are ready to move — from portals and paid ads to relocation and buyer lead lists — and the rules to follow when you reach out.",
     productSlug: "california-buyer-leads",
     published: "2026-10-13",
-    updated: "2026-10-13",
+    updated: "2026-12-27",
     readingMinutes: 7,
     sections: [
       {
@@ -535,7 +668,7 @@ const CORE_GUIDES: readonly Guide[] = [
         heading: "How to convert California buyer leads",
         paragraphs: ["The process that turns leads into closings:"],
         bullets: [
-          "Call new leads the same day and follow up with a personal email that names their target city and property type.",
+          "Email new leads the same day, naming their target city and property type, and call the ones who reply.",
           "Prioritise \"Immediate\" and \"1–3 months\" buyers; nurture the rest with listing alerts and market updates.",
           "Ask early whether they also need to sell — many California buyers are move-up buyers with a home to list.",
           "Have a written buyer agreement ready: since August 2024, NAR rules require one before touring a home with a buyer.",
@@ -586,7 +719,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "Where Dubai brokers find buyers who are ready to transact — portals, international investors, off-plan launches and buyer lead lists — and how to turn them into deals.",
     productSlug: "buyer-leads",
     published: "2026-10-13",
-    updated: "2026-10-13",
+    updated: "2026-12-27",
     readingMinutes: 7,
     sections: [
       {
@@ -640,6 +773,7 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         heading: "Rules to follow when contacting buyers",
         paragraphs: [
+          "The 2026 circular on cold calling covers investors as well as owners, so check with RERA before you contact an investor who has no documented previous transaction with your office. See [the Dubai cold calling rules](/guides/dubai-real-estate-cold-calling-rules).",
           "Brokers must hold a valid RERA licence and advertise only with a Trakheesi permit. The UAE's 2024 telemarketing rules limit marketing calls to 9am–6pm, require calls from numbers registered to the company and require you to respect the Do Not Call Registry (DNCR). For buyers outside the UAE, follow the marketing and privacy rules of the country they live in.",
         ],
       },
@@ -762,7 +896,7 @@ const CORE_GUIDES: readonly Guide[] = [
     seo: {
       title: "Dubai Marina Property Owners: How to Win Listings (2026)",
       description:
-        "How brokers find and contact Dubai Marina property owners in 2026 — tower farming, landlord outreach, holiday-home owners and owner databases — plus the rules.",
+        "How brokers win Dubai Marina property owners in 2026: tower farming, landlords, holiday-home owners and what to offer each, plus the ban on cold calling.",
       keywords: [
         "Dubai Marina property owners",
         "Dubai Marina landlords",
@@ -775,7 +909,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "Dubai Marina is one of the busiest apartment markets in the city. Here's how brokers reach its owners — tower by tower — and turn them into listings.",
     productSlug: "owner-database",
     published: "2026-10-13",
-    updated: "2026-10-13",
+    updated: "2026-12-27",
     readingMinutes: 6,
     sections: [
       {
@@ -811,12 +945,13 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         heading: "Get Dubai Marina owners' contact details",
         paragraphs: [
-          "Owner contact details aren't public, so most brokers combine tower farming with a verified owner database. Our [Dubai Property Owner Database](/products/owner-database) covers 1,000,000+ owners across 200+ communities, including Dubai Marina, with direct mobile numbers. Filter the Excel file to Dubai Marina and you have your farm list in seconds. It costs $300, one-time, delivered within 10 minutes.",
+          "Owner contact details aren't public, so most brokers combine tower farming with a verified owner database. Our [Dubai Property Owner Database](/products/owner-database) covers 1,000,000+ owners across 200+ communities, including Dubai Marina, with direct mobile numbers. Filter the Excel file to Dubai Marina to see who owns in each tower. It costs $300, one-time, delivered within 10 minutes.",
         ],
       },
       {
         heading: "Rules to follow",
         paragraphs: [
+          DUBAI_OWNER_CONTACT_RULE,
           "Hold a valid RERA broker licence, sign a Form A before marketing a unit and get a Trakheesi permit for every advert. The UAE's 2024 telemarketing rules limit marketing calls to 9am–6pm from company-registered numbers and require you to respect the Do Not Call Registry.",
         ],
       },
@@ -1117,7 +1252,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "Portals, lead brokers, ad agencies and raw datasets all sell real estate leads differently. Here's how each model works, who it suits, and the checks to run before you pay.",
     productSlug: "buyer-leads",
     published: "2026-10-25",
-    updated: "2026-10-25",
+    updated: "2026-12-27",
     readingMinutes: 8,
     sections: [
       {
@@ -1184,7 +1319,7 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         heading: "Contacting what you buy, lawfully",
         paragraphs: [
-          "Wherever you buy, you remain responsible for how you make contact. US calls to mobiles fall under the TCPA and state do-not-call lists; UK and EU marketing is governed by GDPR and PECR; UAE telemarketing rules restrict marketing calls to daytime hours from company-registered numbers and require you to respect the Do Not Call Registry.",
+          "Wherever you buy, you remain responsible for how you make contact. US calls to mobiles fall under the TCPA and state do-not-call lists; UK and EU marketing is governed by GDPR and PECR; in Dubai, brokerages may not cold call or message owners or investors at all without a documented previous transaction (see [the Dubai cold calling rules](/guides/dubai-real-estate-cold-calling-rules)).",
           "Screen before you dial, log every opt-out, and identify yourself and your brokerage on the first call. Providers can supply data; only you can make the contact compliant.",
         ],
       },
@@ -1198,7 +1333,7 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         question: "Is buying real estate leads legal?",
         answer:
-          "Buying contact data is legal in most markets, but contacting people is regulated. In the US that means the TCPA and do-not-call rules; in the UK and EU, GDPR and PECR; in the UAE, telemarketing rules limiting call hours and requiring you to honour the Do Not Call Registry. Screen lists against the relevant registers and honour every opt-out.",
+          "Buying contact data is legal in most markets, but contacting people is regulated. In the US that means the TCPA and do-not-call rules; in the UK and EU, GDPR and PECR; in Dubai, a 2026 circular that bars brokerages from cold calling owners and investors. Ask how the data was collected, screen lists against the relevant registers and honour every opt-out.",
       },
       {
         question: "What should I ask a lead provider before buying?",
@@ -1232,7 +1367,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "The DLD does hold Dubai's ownership records — but it is not a public lookup tool. Here's exactly what you can get from it, what you cannot, and what brokers use instead.",
     productSlug: "owner-database",
     published: "2026-10-25",
-    updated: "2026-10-25",
+    updated: "2026-12-27",
     readingMinutes: 7,
     sections: [
       {
@@ -1284,15 +1419,16 @@ const CORE_GUIDES: readonly Guide[] = [
         heading: "How brokers actually build owner lists",
         paragraphs: [
           "Since the registry will not give you a prospecting list, brokers build one from the methods in our guide on [how to find property owners in Dubai](/guides/how-to-find-property-owners-in-dubai) — farming a community, working \"by owner\" portal listings, building relationships with building managers, and running valuation-led ads that get owners to come to them.",
-          "The fastest route at scale is a commercial owner database. Ours — the [Dubai Property Owner Database](/products/owner-database) — covers 1,000,000+ verified owners across 200+ communities with direct mobile numbers, cross-checked against DLD records and refreshed monthly. It is $300 one-time and arrives as a CRM-ready Excel file within 10 minutes, filterable by community and property type.",
+          "Commercial owner databases also exist. Ours — the [Dubai Property Owner Database](/products/owner-database) — covers 1,000,000+ verified owners across 200+ communities with direct mobile numbers, cross-checked against DLD records and refreshed monthly. It is $300 one-time and arrives as a CRM-ready Excel file within 10 minutes, filterable by community and property type.",
           "To be clear about what that is: it is a commercial dataset cross-referenced against public DLD transaction records, not access to the DLD's internal systems. Nobody can sell you that.",
         ],
       },
       {
         heading: "Before you call anyone",
         paragraphs: [
+          DUBAI_OWNER_CONTACT_RULE,
           "Dubai regulates both brokerage and outreach. Hold a valid RERA licence, sign a Form A before you market a unit, and get a Trakheesi permit for every advert. The UAE's telemarketing rules restrict marketing calls to 9am–6pm from company-registered numbers and require you to respect the Do Not Call Registry.",
-          "Keep a record of every opt-out and identify yourself and your brokerage on first contact. Brokers lose licences over outreach, not over data.",
+          "Keep a record of every opt-out and identify yourself and your brokerage on first contact. The circular covers how owner data was obtained as well as how it is used.",
         ],
       },
     ],
@@ -1339,7 +1475,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "Palm Jumeirah is Dubai's highest-value freehold address. Reaching its owners takes a different approach to farming a tower — here's what works, frond by frond.",
     productSlug: "owner-database",
     published: "2026-10-25",
-    updated: "2026-10-25",
+    updated: "2026-12-27",
     readingMinutes: 7,
     sections: [
       {
@@ -1385,14 +1521,15 @@ const CORE_GUIDES: readonly Guide[] = [
         paragraphs: [
           "Owner contact details are not public in Dubai, and the Dubai Land Department's verification service works from an identified person to their property, not from a villa to its owner — see our guide to the [Dubai Land Department owner search](/guides/dubai-land-department-owner-search) for what it can and cannot do.",
           "Most brokers working the Palm combine three things: a verified owner list to start from, relentless attention to who is transacting, and relationships with the concierge and property management teams who hear first when an owner is unhappy or relocating.",
-          "Our [Dubai Property Owner Database](/products/owner-database) includes Palm Jumeirah among its 200+ communities, with direct mobile numbers and the community and property type on every record — so you can filter to Palm villas or Shoreline apartments specifically rather than calling the whole island. $300 one-time, delivered as a CRM-ready Excel file within 10 minutes.",
+          "Our [Dubai Property Owner Database](/products/owner-database) includes Palm Jumeirah among its 200+ communities, with direct mobile numbers and the community and property type on every record — so you can filter to Palm villas or Shoreline apartments specifically. $300 one-time, delivered as a CRM-ready Excel file within 10 minutes.",
         ],
       },
       {
         heading: "Rules that apply on the Palm",
         paragraphs: [
           "The regulatory position is the same as anywhere in Dubai, and it is enforced: a valid RERA broker licence, a signed Form A before you market a unit, and a Trakheesi permit for every advert, including social posts. Short-let units need a holiday-home permit from Dubai's Department of Economy and Tourism, which matters because so many Palm apartments operate that way.",
-          "On outreach, UAE telemarketing rules limit marketing calls to 9am–6pm from company-registered numbers and require you to respect the Do Not Call Registry. With non-resident owners, remember that 9am–6pm means Dubai time.",
+          DUBAI_OWNER_CONTACT_RULE,
+          "Where you may call, UAE telemarketing rules limit marketing calls to 9am–6pm from company-registered numbers and require you to respect the Do Not Call Registry. With non-resident owners, remember that 9am–6pm means Dubai time.",
         ],
       },
     ],
@@ -1439,7 +1576,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "Business Bay is a dense, fast-turning investor market right beside Downtown. Here's who owns there, what they want from a broker, and how to reach them.",
     productSlug: "owner-database",
     published: "2026-10-25",
-    updated: "2026-10-25",
+    updated: "2026-12-27",
     readingMinutes: 6,
     sections: [
       {
@@ -1479,7 +1616,7 @@ const CORE_GUIDES: readonly Guide[] = [
         heading: "Getting Business Bay owners' contact details",
         paragraphs: [
           "Dubai does not publish owner contact details, and the Dubai Land Department's verification service cannot be used to look up who owns a given unit. So most brokers pair tower farming with a verified owner list.",
-          "Our [Dubai Property Owner Database](/products/owner-database) covers Business Bay among its 200+ communities, with direct mobile numbers and the community and property type on every record. Filter the Excel file to Business Bay studios and one-beds and you have a farm list sized for a calling week. $300 one-time, delivered within 10 minutes.",
+          "Our [Dubai Property Owner Database](/products/owner-database) covers Business Bay among its 200+ communities, with direct mobile numbers and the community and property type on every record. Filter the Excel file to Business Bay to see who owns in each tower. $300 one-time, delivered within 10 minutes.",
           "For the wider playbook, see [how to find property owners in Dubai](/guides/how-to-find-property-owners-in-dubai).",
         ],
       },
@@ -1487,7 +1624,8 @@ const CORE_GUIDES: readonly Guide[] = [
         heading: "Rules to follow",
         paragraphs: [
           "Hold a valid RERA broker licence, sign a Form A before marketing any unit, and get a Trakheesi permit for every advert. Units let short-term need a holiday-home permit from Dubai's Department of Economy and Tourism — relevant in Business Bay, where a meaningful share of stock runs that way.",
-          "UAE telemarketing rules limit marketing calls to 9am–6pm from company-registered numbers and require you to honour the Do Not Call Registry. With a high-volume market like this one, log every opt-out properly — the volume that makes Business Bay attractive also makes sloppy calling expensive.",
+          DUBAI_OWNER_CONTACT_RULE,
+          "Where you may call, UAE telemarketing rules limit marketing calls to 9am–6pm from company-registered numbers and require you to honour the Do Not Call Registry. Log every opt-out.",
         ],
       },
     ],
@@ -1518,7 +1656,7 @@ const CORE_GUIDES: readonly Guide[] = [
     slug: "jvc-property-owners",
     title: "How to Reach JVC Property Owners",
     seo: {
-      title: "JVC Property Owners: Winning Listings in Dubai's Busiest Community",
+      title: "JVC Property Owners: How to Win Listings (2026)",
       description:
         "How brokers reach Jumeirah Village Circle property owners in 2026 — the yield investors, first-time landlords and handover-stage owners behind JVC's volume.",
       keywords: [
@@ -1534,14 +1672,14 @@ const CORE_GUIDES: readonly Guide[] = [
       "JVC is one of Dubai's highest-volume communities — hundreds of buildings and a constantly churning investor owner base. Here's how to farm it properly.",
     productSlug: "owner-database",
     published: "2026-10-25",
-    updated: "2026-10-25",
+    updated: "2026-12-27",
     readingMinutes: 6,
     sections: [
       {
         heading: "Why JVC is the volume play",
         paragraphs: [
           "Jumeirah Village Circle is a large mid-market freehold community in central Dubai, built around a ring road layout and made up of low- and mid-rise apartment buildings, townhouses and villas. It is consistently among the emirate's busiest communities for transactions, largely because entry prices are low relative to prime districts and rental yields are attractive.",
-          "For a broker, that means the opposite of a trophy market: smaller tickets, but a very deep owner base and constant movement. JVC rewards systems — a list, a script, a CRM and the discipline to work them — rather than relationship-building with a handful of owners.",
+          "For a broker, that means the opposite of a trophy market: smaller tickets, but a very deep owner base and constant movement. JVC rewards systems — a CRM, monthly price updates and the discipline to keep them going — rather than relationship-building with a handful of owners.",
         ],
       },
       {
@@ -1576,16 +1714,17 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         heading: "Getting JVC owners' contact details",
         paragraphs: [
-          "Owner contact details are not public in Dubai, and the Dubai Land Department cannot be searched by unit to find an owner. For a community with this many owners, that makes a verified list the only practical starting point.",
-          "Our [Dubai Property Owner Database](/products/owner-database) covers JVC among its 200+ communities, with direct mobile numbers and the community and property type on each record — so you can filter to JVC apartments or JVC townhouses and build a calling list by building type. $300 one-time, CRM-ready Excel, delivered within 10 minutes.",
-          "Pair it with the broader methods in [how to find property owners in Dubai](/guides/how-to-find-property-owners-in-dubai), and with a script — see our [real estate cold calling scripts](/guides/real-estate-cold-calling-scripts) guide — because JVC is won on call volume done well.",
+          "Owner contact details are not public in Dubai, and the Dubai Land Department cannot be searched by unit to find an owner. Most listings come from owners who already know you: past clients, referrals and people who answer your valuation ads.",
+          "Our [Dubai Property Owner Database](/products/owner-database) covers JVC among its 200+ communities, with direct mobile numbers and the community and property type on each record — so you can filter to JVC apartments or JVC townhouses. $300 one-time, CRM-ready Excel, delivered within 10 minutes.",
+          "Pair it with the broader methods in [how to find property owners in Dubai](/guides/how-to-find-property-owners-in-dubai).",
         ],
       },
       {
         heading: "Rules to follow",
         paragraphs: [
           "A valid RERA broker licence, a signed Form A before marketing any unit, and a Trakheesi permit for every advert. Rentals need Ejari registration, and any unit let short-term needs a holiday-home permit from Dubai's Department of Economy and Tourism.",
-          "UAE telemarketing rules limit marketing calls to 9am–6pm from company-registered numbers and require you to respect the Do Not Call Registry. In a high-volume community this is the rule most often broken and the one most likely to cost you — keep a clean opt-out log from day one.",
+          DUBAI_OWNER_CONTACT_RULE,
+          "Where you may call, UAE telemarketing rules limit marketing calls to 9am–6pm from company-registered numbers and require you to respect the Do Not Call Registry. Keep a clean opt-out log from day one.",
         ],
       },
     ],
@@ -1632,7 +1771,7 @@ const CORE_GUIDES: readonly Guide[] = [
       "Downtown Dubai is the city's most recognisable address and one of its most competitive broker markets. Here's who owns there and how to earn a conversation.",
     productSlug: "owner-database",
     published: "2026-10-25",
-    updated: "2026-10-25",
+    updated: "2026-12-27",
     readingMinutes: 6,
     sections: [
       {
@@ -1675,14 +1814,15 @@ const CORE_GUIDES: readonly Guide[] = [
         heading: "Getting Downtown Dubai owners' contact details",
         paragraphs: [
           "Owner details are not published in Dubai, and the Dubai Land Department's verification service runs from an identified person to their property rather than from a unit to its owner — our guide to the [Dubai Land Department owner search](/guides/dubai-land-department-owner-search) sets out what it will and will not tell you.",
-          "Brokers working Downtown generally combine a verified owner list with close transaction tracking and relationships with building management and concierge teams. Our [Dubai Property Owner Database](/products/owner-database) includes Downtown Dubai among its 200+ communities, with direct mobile numbers and the community and property type on every record, so you can filter to Downtown apartments and build a tower-by-tower list. $300 one-time, delivered as a CRM-ready Excel file within 10 minutes.",
+          "Brokers working Downtown generally combine a verified owner list with close transaction tracking and relationships with building management and concierge teams. Our [Dubai Property Owner Database](/products/owner-database) includes Downtown Dubai among its 200+ communities, with direct mobile numbers and the community and property type on every record, so you can filter to Downtown apartments tower by tower. $300 one-time, delivered as a CRM-ready Excel file within 10 minutes.",
         ],
       },
       {
         heading: "Rules to follow",
         paragraphs: [
           "Hold a valid RERA broker licence, sign a Form A before you market a unit, and obtain a Trakheesi permit for every advert — including social posts, which is where brokers in view-led markets most often slip. Short-let units need a holiday-home permit from Dubai's Department of Economy and Tourism, and Downtown has a lot of them.",
-          "UAE telemarketing rules restrict marketing calls to 9am–6pm from company-registered numbers and require you to respect the Do Not Call Registry. With a largely non-resident owner base, note that those hours are Dubai time, not the owner's.",
+          DUBAI_OWNER_CONTACT_RULE,
+          "Where you may call, UAE telemarketing rules restrict marketing calls to 9am–6pm from company-registered numbers and require you to respect the Do Not Call Registry. With a largely non-resident owner base, note that those hours are Dubai time, not the owner's.",
         ],
       },
     ],
@@ -1727,14 +1867,15 @@ const CORE_GUIDES: readonly Guide[] = [
     },
     excerpt:
       "Scripts for calling owners, landlords and buyers — plus the objection handling that keeps the call alive and the calling rules you cannot afford to ignore.",
-    productSlug: "owner-database",
+    productSlug: "miami-buyer-leads",
     published: "2026-10-25",
-    updated: "2026-10-25",
+    updated: "2026-12-27",
     readingMinutes: 10,
     sections: [
       {
         heading: "What makes a cold call work",
         paragraphs: [
+          "Working in Dubai? Stop here first: brokerages there may not cold call or message owners or investors. These scripts are for markets where cold calling is allowed. See [the Dubai cold calling rules](/guides/dubai-real-estate-cold-calling-rules).",
           "Almost every bad real estate cold call fails in the first ten seconds, for the same reason: it is about the agent. \"I'm calling to see if you've considered selling\" asks the owner to do the work of finding a reason to care.",
           "Calls that work invert this. You open with something specific and verifiable about their property or their street, you ask permission to continue, and you aim for a small next step rather than a listing. A script is not a monologue to read — it is the first three lines plus a plan for the four replies you will actually get.",
         ],
@@ -1788,7 +1929,7 @@ const CORE_GUIDES: readonly Guide[] = [
         ],
         bullets: [
           "\"I'm not interested.\" — \"Completely fair, and I'm not asking you to do anything. Can I just send you the last three sales in your building so you've got it? If it's not useful, delete it.\"",
-          "\"How did you get my number?\" — Answer honestly and immediately. Say you work from a licensed commercial property dataset for your market, offer to remove them on the spot, and do it. Hesitating here ends the call and earns a complaint.",
+          "\"How did you get my number?\" — Answer honestly and immediately. Say exactly where the number came from, offer to remove them on the spot, and do it. Hesitating here ends the call and earns a complaint.",
           "\"I already have an agent.\" — \"That's good to hear. I won't get in the way of that. Would it be alright if I sent you my market update once a month, so you've got a second opinion when you need one?\"",
           "\"Send me an email.\" — \"Of course. So I send something useful rather than a brochure — are you more interested in what it's worth to sell, or what it'd rent for?\"",
         ],
@@ -1807,8 +1948,7 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         heading: "Where to get numbers to call",
         paragraphs: [
-          "A script needs a list. For owner prospecting in Dubai, contact details are not public and the Dubai Land Department cannot be searched by unit — see [Dubai Land Department owner search](/guides/dubai-land-department-owner-search).",
-          "Our [Dubai Property Owner Database](/products/owner-database) gives you 1,000,000+ verified owners across 200+ communities with direct mobile numbers, filterable by community and property type — so you can build a calling list for one building type in one community and work Script 1 or 2 against it. $300 one-time, CRM-ready Excel, delivered within 10 minutes. On the buyer side we publish [buyer datasets](/products) for Dubai, Miami, California and the UK for Script 4.",
+          "Start with people who already know you: past clients, open house visitors and enquiries that went quiet. For Script 4 we publish [buyer datasets](/products) for Miami, California and the UK. Screen every number against the do-not-call registers below before you dial.",
         ],
       },
       {
@@ -1819,7 +1959,7 @@ const CORE_GUIDES: readonly Guide[] = [
         bullets: [
           "United States: the TCPA and federal and state do-not-call registries govern calls to mobiles. Scrub your list before dialling and keep records.",
           "United Kingdom and EU: UK GDPR and PECR require a lawful basis for marketing contact, screening against the TPS/CTPS, and a working opt-out on every channel.",
-          "UAE: telemarketing rules limit marketing calls to 9am–6pm from company-registered numbers, require you to identify your company, and require you to respect the Do Not Call Registry. Brokers also need a valid RERA licence, a Form A before marketing a unit and a Trakheesi permit for adverts.",
+          "Dubai: DLD Circular 02-2026 bars brokerages from contacting owners or investors without a documented previous transaction. Across the UAE, telemarketing rules limit marketing calls to 9am–6pm from company-registered numbers, require you to identify your company, and require you to respect the Do Not Call Registry. Brokers also need a valid RERA licence, a Form A before marketing a unit and a Trakheesi permit for adverts.",
           "Everywhere: honour removal requests immediately and keep a suppression list. One properly handled opt-out costs you nothing; one ignored one can cost your licence.",
         ],
       },
@@ -1833,7 +1973,7 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         question: "How do I answer \"how did you get my number?\"",
         answer:
-          "Honestly and immediately. Say you work from a licensed commercial property dataset for your market, offer to remove them from your list there and then, and actually do it. Any hesitation ends the call and invites a complaint.",
+          "Honestly and immediately. Say exactly where the number came from, offer to remove them from your list there and then, and actually do it. Any hesitation ends the call and invites a complaint.",
       },
       {
         question: "How many times should I follow up after a cold call?",
@@ -1843,7 +1983,7 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         question: "Is real estate cold calling legal?",
         answer:
-          "Yes, but it is regulated. The US has the TCPA and do-not-call registries, the UK and EU have GDPR and PECR plus TPS/CTPS screening, and the UAE restricts marketing calls to 9am–6pm from company-registered numbers with a Do Not Call Registry to respect. Screen before dialling and honour every opt-out.",
+          "In many markets, yes, but it is regulated. The US has the TCPA and do-not-call registries, the UK and EU have GDPR and PECR plus TPS/CTPS screening, and Dubai bars brokerages from cold calling owners and investors altogether. Screen before dialling and honour every opt-out.",
       },
     ],
   },

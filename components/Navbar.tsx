@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 const navLinks = [
   { href: "/", label: "Home" },
   { href: "/products", label: "Datasets" },
+  { href: "/usa-buyer-leads", label: "USA leads" },
   { href: "/guides", label: "Guides" },
   { href: "/tools", label: "Free tools" },
   { href: "/about", label: "About" },

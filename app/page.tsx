@@ -40,12 +40,12 @@ const HOME_FAQS = [
   {
     question: "Can I see the data before I buy?",
     answer:
-      "Yes. Request a free sample of any dataset and we send you real records from the current file, in the same Excel layout as the full dataset, on WhatsApp. Contact details come with the full file. No payment or card is needed.",
+      "Yes. Request a free sample of any dataset and we send you real records from the current file, in the same Excel layout as the full dataset, by email or on WhatsApp. Contact details come with the full file. No payment or card is needed.",
   },
   {
     question: "How do I pay?",
     answer:
-      "By credit or debit card, or in USDT. Enter your name and email on the dataset page and we send you a secure payment link on WhatsApp. Once payment is confirmed, your file is on its way.",
+      "By credit or debit card, or in USDT. Pick a payment method on the dataset page. For card payments we send you a secure payment link on WhatsApp or by email. Once payment is confirmed, your file is on its way.",
   },
   {
     question: "How fast is delivery?",
@@ -109,7 +109,7 @@ export default function Home() {
               eyebrow="The datasets"
               title={
                 <>
-                  Choose your market. <em className="text-brand-gradient">Start calling today.</em>
+                  Choose your market. <em className="text-brand-gradient">In your CRM today.</em>
                 </>
               }
               description={`Owner databases and buyer leads across ${formatMarketList()}, each one verified and delivered as a CRM-ready Excel file.`}
@@ -127,7 +127,7 @@ export default function Home() {
         <div className="container">
           <SectionHeading
             eyebrow="How it works"
-            title="From order to outreach in three steps."
+            title="From order to Excel file in three steps."
             align="center"
             className="mb-14"
           />
@@ -173,8 +173,8 @@ export default function Home() {
               },
               {
                 icon: MessageCircle,
-                title: "WhatsApp & call ready",
-                body: "Direct mobile numbers, ready for WhatsApp outreach and cold calling from day one.",
+                title: "Contact fields included",
+                body: "Phone and email in their own columns. Check the contact rules in your market before any outreach.",
               },
               {
                 icon: Zap,

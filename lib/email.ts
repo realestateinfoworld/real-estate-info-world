@@ -104,15 +104,18 @@ export function leadConfirmationEmail(
 export async function sendSampleConfirmation({
   to,
   product,
+  byEmail = false,
 }: {
   to: string;
   product: Product;
+  /** The visitor left no WhatsApp number, so the sample goes to this address. */
+  byEmail?: boolean;
 }): Promise<boolean> {
-  return send({ to, replyTo: CONTACT.email, ...sampleConfirmationEmail(product) });
+  return send({ to, replyTo: CONTACT.email, ...sampleConfirmationEmail(product, byEmail) });
 }
 
 /** Subject, text and HTML of the sample confirmation (pure, for testing). */
-export function sampleConfirmationEmail(product: Product): {
+export function sampleConfirmationEmail(product: Product, byEmail = false): {
   subject: string;
   text: string;
   html: string;
@@ -120,13 +123,14 @@ export function sampleConfirmationEmail(product: Product): {
   const whatsappUrl = sampleWhatsappUrl(product);
   const productUrl = `https://realestate-info.world/products/${product.slug}`;
   const price = `$${product.price.toLocaleString()} USD`;
+  const destination = byEmail ? "this email address" : "your WhatsApp number";
 
   const text = [
     "Hi,",
     "",
     `We received your request for a free sample of the ${product.name}.`,
     "",
-    "We'll send the sample to your WhatsApp number, usually within a few hours. It contains real records from the current file, in the same Excel layout as the full dataset. Contact details come with the full file.",
+    `We'll send the sample to ${destination}, usually within a few hours. It contains real records from the current file, in the same Excel layout as the full dataset. Contact details come with the full file.`,
     "",
     `Want it right now? Message us on WhatsApp: ${whatsappUrl}`,
     "",
@@ -141,7 +145,7 @@ export function sampleConfirmationEmail(product: Product): {
   const html = emailShell(`
           <p style="margin:0 0 16px;font-size:16px">Hi,</p>
           <p style="margin:0 0 16px;font-size:16px;line-height:1.5">We received your request for a <strong>free sample</strong> of the <strong>${escapeHtml(product.name)}</strong>.</p>
-          <p style="margin:0 0 24px;font-size:16px;line-height:1.5">We'll send the sample to your WhatsApp number, usually within a few hours. It contains real records from the current file, in the same Excel layout as the full dataset. Contact details come with the full file.</p>
+          <p style="margin:0 0 24px;font-size:16px;line-height:1.5">We'll send the sample to ${destination}, usually within a few hours. It contains real records from the current file, in the same Excel layout as the full dataset. Contact details come with the full file.</p>
           ${emailButton(whatsappUrl, "Message us on WhatsApp")}
           <p style="margin:0 0 8px;font-size:14px;color:#475467">Full dataset: <a href="${productUrl}" style="color:#047857">${escapeHtml(product.name)}</a>, ${escapeHtml(price)} one-time. Pay by card or USDT. 7-day quality guarantee.</p>
           <p style="margin:0;font-size:14px;color:#475467">Questions? Just reply to this email.</p>`);
@@ -223,16 +227,18 @@ export const SAMPLE_FOLLOW_UP_HOURS = 48;
 export async function scheduleSampleFollowUp({
   to,
   product,
+  byEmail = false,
 }: {
   to: string;
   product: Product;
+  byEmail?: boolean;
 }): Promise<boolean> {
   const scheduledAt = new Date(Date.now() + SAMPLE_FOLLOW_UP_HOURS * 60 * 60 * 1000).toISOString();
-  return send({ to, replyTo: CONTACT.email, scheduledAt, ...sampleFollowUpEmail(product) });
+  return send({ to, replyTo: CONTACT.email, scheduledAt, ...sampleFollowUpEmail(product, byEmail) });
 }
 
 /** Subject, text and HTML of the sample follow-up (pure, for testing). */
-export function sampleFollowUpEmail(product: Product): {
+export function sampleFollowUpEmail(product: Product, byEmail = false): {
   subject: string;
   text: string;
   html: string;
@@ -248,7 +254,9 @@ export function sampleFollowUpEmail(product: Product): {
     "",
     `A couple of days ago you asked for a free sample of the ${product.name}.`,
     "",
-    `If it hasn't reached you on WhatsApp, message us there and we'll send it again: ${whatsappUrl}`,
+    byEmail
+      ? "If it hasn't reached you, reply to this email and we'll send it again."
+      : `If it hasn't reached you on WhatsApp, message us there and we'll send it again: ${whatsappUrl}`,
     "",
     `If the data looks right, the full file has ${size} for ${price} one-time. Pay by card or USDT; it's delivered within 10 minutes of payment confirmation and covered by a 7-day quality guarantee.`,
     "",
@@ -263,7 +271,11 @@ export function sampleFollowUpEmail(product: Product): {
   const html = emailShell(`
           <p style="margin:0 0 16px;font-size:16px">Hi,</p>
           <p style="margin:0 0 16px;font-size:16px;line-height:1.5">A couple of days ago you asked for a free sample of the <strong>${escapeHtml(product.name)}</strong>.</p>
-          <p style="margin:0 0 16px;font-size:16px;line-height:1.5">If it hasn't reached you on WhatsApp, <a href="${whatsappUrl}" style="color:#047857">message us there</a> and we'll send it again.</p>
+          <p style="margin:0 0 16px;font-size:16px;line-height:1.5">${
+            byEmail
+              ? "If it hasn't reached you, reply to this email and we'll send it again."
+              : `If it hasn't reached you on WhatsApp, <a href="${whatsappUrl}" style="color:#047857">message us there</a> and we'll send it again.`
+          }</p>
           <p style="margin:0 0 24px;font-size:16px;line-height:1.5">If the data looks right, the full file has <strong>${escapeHtml(size)}</strong> for <strong>${escapeHtml(price)}</strong> one-time. Pay by card or USDT; it's delivered within 10 minutes of payment confirmation and covered by a 7-day quality guarantee.</p>
           ${emailButton(productUrl, `Get the full ${escapeHtml(product.shortName)}`)}
           <p style="margin:0;font-size:14px;color:#475467">This is the only follow-up we'll send about this request. If you've already ordered, please ignore it.</p>`);

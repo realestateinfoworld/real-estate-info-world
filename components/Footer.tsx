@@ -39,6 +39,9 @@ export function Footer() {
                   {product.name}
                 </Link>
               ))}
+              <Link href="/usa-buyer-leads" className={linkClass}>
+                Buyer leads for US agents
+              </Link>
               <Link href="/products" className="block text-brand hover:text-brand-pale">
                 Compare all →
               </Link>

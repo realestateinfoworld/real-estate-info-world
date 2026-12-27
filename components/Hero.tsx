@@ -17,6 +17,12 @@ const OWNER_DB_POINTS = [
   "Card or USDT · 7-day refund policy",
 ];
 
+const MARKET_LINKS = [
+  { href: "/usa-buyer-leads", label: "USA" },
+  { href: "/products/owner-database", label: "Dubai" },
+  { href: "/products/uk-buyer-leads", label: "UK" },
+];
+
 const PROMISES = [
   "1M+ verified Dubai owners",
   "Pay by card or USDT",
@@ -58,14 +64,28 @@ export function Hero() {
             <span className="mb-5 block font-sans text-sm font-medium tracking-normal text-stone sm:text-base">
               Dubai Property Owner Database &amp; Miami, California Buyer Leads
             </span>
-            Verified owners &amp; buyers.{" "}
-            <em className="text-brand-gradient">Reach them before they list.</em>
+            Know who owns.{" "}
+            <em className="text-brand-gradient">Know who is buying.</em>
           </h1>
 
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-sand">
             Property owner databases and high-intent buyer leads for brokers and agencies in{" "}
             {formatMarketList()}. Get the full CRM-ready Excel file today, from ${lowestPrice}.
           </p>
+
+          {/* Send each visitor to their own market: the buy card beside this is Dubai only */}
+          <nav aria-label="Choose your market" className="mt-7 flex flex-wrap items-center gap-2 text-sm">
+            <span className="mr-1 text-stone">I work in</span>
+            {MARKET_LINKS.map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="rounded-full border border-line-strong bg-surface px-4 py-2 font-semibold text-ivory transition-colors hover:border-brand hover:text-brand"
+              >
+                {link.label}
+              </Link>
+            ))}
+          </nav>
 
           {/* Phones: the buy card is a scroll away, so offer the jump straight after the pitch */}
           <a href="#hero-buy" className={buttonVariants({ size: "lg", className: "mt-8 w-full lg:hidden" })}>
