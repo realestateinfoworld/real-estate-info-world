@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { PRODUCTS } from "@/lib/constants";
-import { isPossibleInternational } from "@/lib/phone";
+import { isValidInternational } from "@/lib/phone";
 
 // Free-sample request: where to send the sample (a WhatsApp number, an email
 // address or both) and which dataset. No free text, so nothing arbitrary
@@ -11,7 +11,7 @@ export const sampleSchema = z.object({
     .string()
     .trim()
     .regex(/^\+\d{7,15}$/, "Please enter a valid WhatsApp number")
-    .refine(isPossibleInternational, "Please enter a valid WhatsApp number")
+    .refine(isValidInternational, "Please enter a valid WhatsApp number")
     .optional()
     .or(z.literal("")),
   email: z

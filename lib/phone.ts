@@ -39,7 +39,7 @@ export function countryOptions(): { code: CountryCode; label: string }[] {
 }
 
 /**
- * The number in international form ("+971501234567"), or null if it can't be
+ * The number in international form ("+971501234567"), or null if it isn't
  * a phone number in that country. A national number is read in the selected
  * country, leading 0 included ("050 123 4567" in AE); one typed or pasted
  * with + or 00 keeps its own country code.
@@ -47,12 +47,16 @@ export function countryOptions(): { code: CountryCode; label: string }[] {
 export function toInternational(input: string, country: CountryCode): string | null {
   const trimmed = input.trim().replace(/^00/, "+");
   const parsed = parsePhoneNumberFromString(trimmed, country);
-  return parsed?.isPossible() ? parsed.number : null;
+  return parsed?.isValid() ? parsed.number : null;
 }
 
-/** Whether an international number ("+971…") has a possible length for its country. */
-export function isPossibleInternational(value: string): boolean {
-  return parsePhoneNumberFromString(value)?.isPossible() ?? false;
+/**
+ * Whether an international number ("+971…") fits its country's numbering plan.
+ * A length check alone lets through a UAE mobile that is one digit short,
+ * because UAE landlines are that long.
+ */
+export function isValidInternational(value: string): boolean {
+  return parsePhoneNumberFromString(value)?.isValid() ?? false;
 }
 
 /** "+971501234567" → "+971 50 123 4567", for showing back to the visitor. */
