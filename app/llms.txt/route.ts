@@ -65,7 +65,7 @@ ${guides}
 - [Home](${SITE_URL}/)
 - [All datasets](${SITE_URL}/products)
 - [Buyer leads for US agents](${SITE_URL}/usa-buyer-leads): Miami and California buyer files, prices, contact rules and a free sample by email
-- [Ads management for real estate agents](${SITE_URL}/real-estate-ads-management): Facebook, Instagram and Google ads run in the agent's own ad account; leads go only to that agent; $500 a month plus ad budget
+- [Ads management for real estate agents](${SITE_URL}/real-estate-ads-management): Facebook, Instagram and Google ads run in the agent's own ad account; leads go only to that agent; $1,000 a month plus ad budget
 - [Free sample](${SITE_URL}/free-sample): request a free sample of any dataset before buying
 - [All guides](${SITE_URL}/guides)
 - [About](${SITE_URL}/about)
