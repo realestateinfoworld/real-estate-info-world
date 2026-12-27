@@ -64,6 +64,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Wide screens: pages fill the window, so type and spacing (all in rem) grow
+   with it instead of leaving thin text in very wide columns. */
+@media (min-width: 1441px) {
+  html {
+    font-size: clamp(100%, calc(100% + (100vw - 1440px) * 0.006), 150%);
+  }
+}
+
 body {
   font-family: var(--font-geist-sans);
   background-color: var(--color-ink);
@@ -99,15 +107,15 @@ h1 em, h2 em, h3 em {
 /* === LAYOUT === */
 @utility container {
   width: 100%;
-  max-width: 1240px;
+  max-width: none;
   margin-left: auto;
   margin-right: auto;
   padding-left: 1.25rem;
   padding-right: 1.25rem;
 
   @media (min-width: 768px) {
-    padding-left: 2rem;
-    padding-right: 2rem;
+    padding-left: clamp(2rem, 4vw, 6rem);
+    padding-right: clamp(2rem, 4vw, 6rem);
   }
 }
 

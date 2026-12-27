@@ -109,7 +109,7 @@ export function CryptoCheckout({ product, wallets }: CryptoCheckoutProps) {
           <Check className="h-6 w-6 text-brand" strokeWidth={3} />
         </div>
         <h3 className="mt-4 font-display text-2xl text-ivory">Payment proof received</h3>
-        <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-sand">
+        <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-relaxed text-sand">
           Thank you, {fullName.trim().split(/\s+/)[0]}. As soon as your payment shows on the blockchain we send the{" "}
           {product.name} to <strong className="text-ivory">{email.trim()}</strong>, usually within 10 minutes.
         </p>
@@ -154,7 +154,7 @@ export function CryptoCheckout({ product, wallets }: CryptoCheckoutProps) {
             <div className="text-xs text-stone">Amount</div>
             <div className="mt-1 font-display text-2xl text-ivory">{amountLabel(wallet, product.price)}</div>
             <div className="mt-4 text-xs text-stone">Network</div>
-            <div className="mt-1 text-[15px] font-semibold text-ivory">{wallet.network}</div>
+            <div className="mt-1 text-[0.9375rem] font-semibold text-ivory">{wallet.network}</div>
           </div>
         </div>
 

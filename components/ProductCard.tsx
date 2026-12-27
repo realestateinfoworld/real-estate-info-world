@@ -20,21 +20,21 @@ export function ProductCard({ product, featured = false }: ProductCardProps) {
       )}
     >
       {featured && (
-        <span className="absolute top-0 right-7 rounded-b-xl bg-gradient-to-b from-brand-from to-brand-to px-3 py-1.5 text-[10px] font-bold tracking-[0.14em] text-on-brand md:right-8">
+        <span className="absolute top-0 right-7 rounded-b-xl bg-gradient-to-b from-brand-from to-brand-to px-3 py-1.5 text-[0.625rem] font-bold tracking-[0.14em] text-on-brand md:right-8">
           BEST VALUE
         </span>
       )}
 
       <div className="flex items-center gap-2">
-        <span className="text-[11px] font-bold tracking-[0.18em] text-brand">{market.label.toUpperCase()}</span>
+        <span className="text-[0.6875rem] font-bold tracking-[0.18em] text-brand">{market.label.toUpperCase()}</span>
         <span className="text-line-strong">·</span>
-        <span className="text-[11px] font-medium tracking-wide text-stone">
+        <span className="text-[0.6875rem] font-medium tracking-wide text-stone">
           {product.type === "owner" ? "Owner database" : "Buyer leads"}
         </span>
       </div>
 
       <h3 className="mt-4 font-display text-2xl leading-tight text-ivory">{product.name}</h3>
-      <p className="mt-3 text-[15px] leading-relaxed text-sand">{product.shortDescription}</p>
+      <p className="mt-3 text-[0.9375rem] leading-relaxed text-sand">{product.shortDescription}</p>
 
       <ul className="mt-6 mb-8 space-y-2.5 text-sm">
         {product.features.slice(0, 4).map((feature) => (

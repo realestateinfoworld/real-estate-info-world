@@ -12,7 +12,7 @@ export function HowItWorks() {
                 {i + 1}
               </div>
               <h3 className="mt-6 text-xl font-semibold text-ivory">{step.title}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-sand">{step.body}</p>
+              <p className="mt-3 text-[0.9375rem] leading-relaxed text-sand">{step.body}</p>
               {i < PURCHASE_STEPS.length - 1 && (
                 <div
                   className="absolute top-14 right-8 hidden h-px w-16 bg-gradient-to-r from-brand/50 to-transparent md:block"

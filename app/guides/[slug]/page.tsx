@@ -172,7 +172,7 @@ export default async function GuidePage({ params }: Props) {
                   className="group rounded-3xl border border-line bg-surface p-7 transition-colors hover:border-brand/40"
                 >
                   <h3 className="font-display text-2xl leading-tight text-ivory">{g.title}</h3>
-                  <p className="mt-3 text-[15px] leading-relaxed text-sand">{g.excerpt}</p>
+                  <p className="mt-3 text-[0.9375rem] leading-relaxed text-sand">{g.excerpt}</p>
                 </Link>
               ))}
             </div>

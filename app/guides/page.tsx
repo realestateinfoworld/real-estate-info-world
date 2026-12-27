@@ -37,7 +37,7 @@ export default function GuidesPage() {
             >
               <div className="text-xs text-stone">{guide.readingMinutes} min read</div>
               <h2 className="mt-4 font-display text-2xl leading-tight text-ivory">{guide.title}</h2>
-              <p className="mt-3 flex-1 text-[15px] leading-relaxed text-sand">{guide.excerpt}</p>
+              <p className="mt-3 flex-1 text-[0.9375rem] leading-relaxed text-sand">{guide.excerpt}</p>
               <span className="mt-6 inline-flex items-center gap-1.5 text-sm text-brand group-hover:text-brand-pale">
                 Read the guide <ArrowUpRight className="h-4 w-4" />
               </span>
@@ -48,7 +48,7 @@ export default function GuidesPage() {
 
       <section className="container pb-16 md:pb-20">
         <h2 className="font-display text-3xl text-ivory">The data behind the guides</h2>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-sand">
+        <p className="mt-3 max-w-2xl text-[0.9375rem] leading-relaxed text-sand">
           One-time purchase, no subscription. US agents can compare both files on the{" "}
           <Link href="/usa-buyer-leads" className="text-brand underline-offset-4 hover:text-brand-pale hover:underline">
             USA buyer leads
@@ -79,7 +79,7 @@ export default function GuidesPage() {
         >
           <div>
             <h2 className="font-display text-2xl text-ivory">Free calculators for brokers</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-sand">
+            <p className="mt-2 text-[0.9375rem] leading-relaxed text-sand">
               Dubai DLD fees, Florida doc stamps, California transfer tax, commission and lead ROI. No sign-up
               needed.
             </p>

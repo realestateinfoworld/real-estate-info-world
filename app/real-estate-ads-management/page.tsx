@@ -136,7 +136,7 @@ export default function AdsManagementPage() {
               We run Facebook, Instagram and Google ads for you, in your own ad account. People see your name, fill in
               your form and come to you.
             </p>
-            <ul className="mt-8 space-y-3 text-[15px] text-sand">
+            <ul className="mt-8 space-y-3 text-[0.9375rem] text-sand">
               {POINTS.map((point) => (
                 <li key={point} className="flex items-start gap-2.5">
                   <span className="mt-0.5 flex h-5 w-5 flex-shrink-0 items-center justify-center rounded-full bg-brand/15">
@@ -179,7 +179,7 @@ export default function AdsManagementPage() {
             {INCLUDED.map((item) => (
               <div key={item.title} className="border-t border-line pt-5">
                 <dt className="font-semibold text-ivory">{item.title}</dt>
-                <dd className="mt-1.5 text-[15px] leading-relaxed text-sand">{item.body}</dd>
+                <dd className="mt-1.5 text-[0.9375rem] leading-relaxed text-sand">{item.body}</dd>
               </div>
             ))}
           </dl>
@@ -190,7 +190,7 @@ export default function AdsManagementPage() {
         <div className="container">
           <SectionHeading eyebrow="Compare" title="Your own ads or a bought list?" className="mb-10" />
           <div className="overflow-hidden rounded-2xl border border-line bg-surface">
-            <table className="w-full table-fixed text-left text-sm md:text-[15px]">
+            <table className="w-full table-fixed text-left text-sm md:text-[0.9375rem]">
               <thead>
                 <tr className="border-b border-line text-ivory">
                   <td className="p-4 md:p-5" />
@@ -227,7 +227,7 @@ export default function AdsManagementPage() {
                 <span className="stat-number font-display text-3xl leading-none text-brand">{i + 1}</span>
                 <div>
                   <h3 className="font-semibold text-ivory">{step.title}</h3>
-                  <p className="mt-1.5 text-[15px] leading-relaxed text-sand">{step.body}</p>
+                  <p className="mt-1.5 text-[0.9375rem] leading-relaxed text-sand">{step.body}</p>
                 </div>
               </li>
             ))}
