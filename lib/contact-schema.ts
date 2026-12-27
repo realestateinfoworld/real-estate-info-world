@@ -1,7 +1,12 @@
 import { z } from "zod";
 
+/** Pages other than /contact that use the form, so the team sees what it is about. */
+export const CONTACT_TOPICS = ["ads-management"] as const;
+export type ContactTopic = (typeof CONTACT_TOPICS)[number];
+
 // Contact page message (shared client/server)
 export const contactSchema = z.object({
+  topic: z.enum(CONTACT_TOPICS).optional(),
   name: z
     .string()
     .trim()

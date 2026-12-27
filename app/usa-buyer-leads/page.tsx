@@ -70,7 +70,7 @@ const FAQS = [
   {
     question: "Are these leads exclusive to me?",
     answer:
-      "No. This is a data file that other agents can buy too, which is why it costs a fraction of an exclusive lead. If you need leads that only you receive, use an exclusive lead service instead.",
+      "No. This is a data file that other agents can buy too, which is why it costs a fraction of an exclusive lead. If you need leads that only you receive, our ads management service runs ads in your own account and every lead goes to you alone.",
   },
   {
     question: "Can I see the leads before I pay?",
@@ -89,6 +89,7 @@ const FAQS = [
 ];
 
 const RESOURCES = [
+  { href: "/real-estate-ads-management", label: "Ads management: leads only you receive" },
   { href: "/guides/real-estate-buyer-lead-email-templates", label: "Email templates for buyer leads" },
   { href: "/guides/real-estate-cold-calling-laws", label: "Cold calling laws: TCPA and Do Not Call" },
   { href: "/guides/zillow-alternatives-for-real-estate-agents", label: "Zillow alternatives and what they cost" },
