@@ -22,6 +22,8 @@ export interface Tool {
   excerpt: string;
   /** Dataset offered beside the calculator, by slug. */
   productSlug: string;
+  /** Free file offered under the calculator, served from /public. */
+  download?: { href: string; heading: string; text: string; label: string };
   /** ISO date, for the sitemap. */
   updated: string;
   sections: readonly {
@@ -37,9 +39,9 @@ export const TOOLS: readonly Tool[] = [
     slug: "real-estate-commission-calculator",
     title: "Real Estate Commission Calculator",
     seo: {
-      title: "Real Estate Commission Calculator 2026 | Seller Net Sheet",
+      title: "Real Estate Commission Calculator 2026 | Free Template",
       description:
-        "Real estate agent commission calculator: what the listing and buyer's agents are paid on any sale price, the total commission and the seller's net proceeds.",
+        "Free real estate commission calculator and Excel template: what each agent is paid on any sale price, the total commission and the seller's net proceeds.",
       keywords: [
         "real estate commission calculator",
         "real estate agent commission calculator",
@@ -49,12 +51,20 @@ export const TOOLS: readonly Tool[] = [
         "commission on a $500,000 house",
         "seller net proceeds calculator",
         "real estate agent fees calculator",
+        "real estate commission calculation template",
+        "realtor commission on 2 million dollar house",
       ],
     },
     excerpt:
       "Enter a sale price and the commission rates to see what each agent is paid, the total commission, and what the seller keeps after closing costs and the mortgage.",
     productSlug: "miami-buyer-leads",
-    updated: "2026-11-11",
+    download: {
+      href: "/downloads/real-estate-commission-template.xlsx",
+      heading: "Free Excel commission template",
+      text: "Work out one deal, or track every closing of the year: sale price, commission, referral fee, brokerage split, fees and your take-home. No sign-up, and it opens in Google Sheets too.",
+      label: "Download the template",
+    },
+    updated: "2026-12-27",
     sections: [
       {
         heading: "How real estate commission is calculated",
@@ -74,6 +84,10 @@ export const TOOLS: readonly Tool[] = [
           "$500,000 home: $25,000 at 5%, $30,000 at 6%.",
           "$750,000 home: $37,500 at 5%, $45,000 at 6%.",
           "$1,000,000 home: $50,000 at 5%, $60,000 at 6%.",
+          "$2,000,000 home: $100,000 at 5%, $120,000 at 6%.",
+          "$5,000,000 home: $250,000 at 5%, $300,000 at 6%.",
+          "$10,000,000 home: $500,000 at 5%, $600,000 at 6%.",
+          "$20,000,000 home: $1,000,000 at 5%, $1,200,000 at 6%.",
         ],
       },
       {
@@ -91,7 +105,7 @@ export const TOOLS: readonly Tool[] = [
       {
         heading: "For agents: what the commission means for you",
         paragraphs: [
-          "The commission on the settlement statement is not what an agent takes home. Referral fees, the brokerage split and per-deal fees come out first; the [commission split calculator](/tools/real-estate-commission-split-calculator) works out your share and how many closings your income goal takes.",
+          "The commission on the settlement statement is not what an agent takes home. Referral fees, the brokerage split and per-deal fees come out first; the [commission split calculator](/tools/real-estate-commission-split-calculator) works out your share and how many closings your income goal takes. If another agent sent you the client, use the [referral fee calculator](/tools/real-estate-referral-fee-calculator).",
           "Every closing starts with a buyer. Our [Miami](/products/miami-buyer-leads) and [California](/products/california-buyer-leads) buyer leads list buyers with their target area, budget and timeframe, and you can [check a free sample](/free-sample) before you buy. For more ways to fill the pipeline, read [how to get real estate leads](/guides/how-to-get-real-estate-leads).",
         ],
       },
@@ -523,7 +537,7 @@ export const TOOLS: readonly Tool[] = [
         "agent take home calculator",
         "commission split with broker",
         "how many deals do I need real estate",
-        "real estate referral fee calculator",
+        "GCI calculator real estate",
       ],
     },
     excerpt:
@@ -569,6 +583,97 @@ export const TOOLS: readonly Tool[] = [
       {
         question: "Does a referral fee come out before the brokerage split?",
         answer: "Usually, yes: the referral fee is taken off the gross commission first. Check your brokerage's policy.",
+      },
+      {
+        question: "What is GCI in real estate?",
+        answer:
+          "GCI stands for gross commission income: the commission on your side of a sale before the referral fee, the brokerage split and other costs come out. It is the first line in the results above.",
+      },
+    ],
+  },
+  {
+    slug: "real-estate-referral-fee-calculator",
+    title: "Real Estate Referral Fee Calculator",
+    seo: {
+      title: "Real Estate Referral Fee Calculator | Agent to Agent",
+      description:
+        "Free real estate referral fee calculator: enter the sale price, commission and referral percentage to see what the referring and receiving agents each keep.",
+      keywords: [
+        "real estate referral fee calculator",
+        "realtor referral fee calculator",
+        "25% referral fee real estate",
+        "agent to agent referral fee",
+        "how to calculate a referral fee in real estate",
+        "real estate referral commission",
+      ],
+    },
+    excerpt:
+      "Sending a client to another agent, or receiving one? See the referral fee in dollars and what each agent takes home after their brokerage split.",
+    productSlug: "miami-buyer-leads",
+    updated: "2026-12-27",
+    sections: [
+      {
+        heading: "How a real estate referral fee is calculated",
+        paragraphs: [
+          "A referral fee is a percentage of the commission earned by the receiving agent's side. It is not a percentage of the sale price, and it does not touch the other side's commission.",
+          "Take a $500,000 sale with 2.5% on the buyer's side and a 25% referral fee. The commission on that side is $12,500, so the fee is $3,125. The receiving brokerage keeps $9,375, and each agent is then paid through their own brokerage split.",
+        ],
+      },
+      {
+        heading: "The referral fee at common sale prices",
+        paragraphs: ["With 2.5% commission on the side that received the client and a 25% referral fee:"],
+        bullets: [
+          "$300,000 home: $7,500 commission, $1,875 referral fee.",
+          "$500,000 home: $12,500 commission, $3,125 referral fee.",
+          "$750,000 home: $18,750 commission, $4,687.50 referral fee.",
+          "$1,000,000 home: $25,000 commission, $6,250 referral fee.",
+          "$2,000,000 home: $50,000 commission, $12,500 referral fee.",
+        ],
+      },
+      {
+        heading: "What percentage is normal?",
+        paragraphs: [
+          "A quarter of the receiving side's commission is the rate most often called standard, according to a [Consumer Federation of America report](https://consumerfed.org/wp-content/uploads/2020/09/Real-Estate-Referral-Fees-Report-9-21-20.pdf). No rule sets it. The two sides negotiate, so enter whatever your agreement says.",
+        ],
+      },
+      {
+        heading: "Who can be paid a referral fee",
+        paragraphs: [
+          "The fee normally goes from one brokerage to the other, and each brokerage then pays its own agent. Federal law (RESPA) bans many kinds of referral payment in home sales, with an exception for [referral arrangements between real estate agents and brokers](https://www.nar.realtor/RESPA). State license law also matters: paying someone without a license is often not allowed. Ask your broker before you agree to a fee.",
+        ],
+      },
+      {
+        heading: "Before you send the client",
+        paragraphs: ["Put the referral in writing first. A short agreement signed by both brokerages should cover:"],
+        bullets: [
+          "The client's name and whether they are buying, selling or both.",
+          "The percentage, and that it applies to the commission on that side only.",
+          "How long the agreement lasts, and whether it covers later deals with the same client.",
+          "When the fee is paid, usually at or soon after closing.",
+        ],
+      },
+      {
+        heading: "Referral fee or your own leads?",
+        paragraphs: [
+          "A referred client is usually a warm introduction, and you pay only when the deal closes. The price is a slice of every closing. With a lead list you pay once, do the outreach yourself and owe no referral fee. Our [Miami](/products/miami-buyer-leads) and [California](/products/california-buyer-leads) buyer files work that way, and other agents can buy the same file. The [lead ROI calculator](/tools/real-estate-lead-roi-calculator) helps you compare the two, and our guide to [pay at closing leads](/guides/pay-at-closing-real-estate-leads) covers companies that charge a referral fee.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "How do you calculate a 25% referral fee in real estate?",
+        answer:
+          "Multiply the sale price by the commission rate on the receiving agent's side, then multiply that by 25%. On a $400,000 sale at 2.5%, the commission is $10,000 and the referral fee is $2,500.",
+      },
+      {
+        question: "Is a referral fee based on the sale price or the commission?",
+        answer:
+          "On the commission, and only on the side that received the referred client. The other side's commission is not affected.",
+      },
+      {
+        question: "Does the referral fee come out before the brokerage split?",
+        answer:
+          "Usually, yes. The fee is taken off the gross commission first and the receiving agent's split is applied to what is left. Check your brokerage's policy.",
       },
     ],
   },
