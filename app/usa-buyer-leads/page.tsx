@@ -90,10 +90,16 @@ const FAQS = [
 
 const RESOURCES = [
   { href: "/guides/real-estate-buyer-lead-email-templates", label: "Email templates for buyer leads" },
+  { href: "/guides/real-estate-cold-calling-laws", label: "Cold calling laws: TCPA and Do Not Call" },
+  { href: "/guides/zillow-alternatives-for-real-estate-agents", label: "Zillow alternatives and what they cost" },
+  { href: "/guides/real-estate-lead-conversion-rate", label: "Realistic lead conversion rates" },
   { href: "/guides/miami-real-estate-buyer-leads", label: "How to get buyer leads in Miami" },
   { href: "/guides/miami-luxury-condo-buyers", label: "Miami luxury condo buyers" },
+  { href: "/guides/foreign-buyers-miami-real-estate", label: "Finding foreign buyers for Miami" },
   { href: "/guides/california-real-estate-buyer-leads", label: "How to get buyer leads in California" },
   { href: "/guides/los-angeles-buyer-leads", label: "Los Angeles buyer leads" },
+  { href: "/guides/orange-county-real-estate-leads", label: "Orange County buyer leads" },
+  { href: "/guides/san-diego-real-estate-leads", label: "San Diego buyer leads" },
   { href: "/guides/pay-at-closing-real-estate-leads", label: "Pay-at-closing leads compared" },
   { href: "/guides/how-much-do-real-estate-leads-cost", label: "What real estate leads cost" },
   { href: "/tools/real-estate-lead-roi-calculator", label: "Lead ROI calculator" },

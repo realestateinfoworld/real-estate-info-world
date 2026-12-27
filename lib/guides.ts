@@ -270,7 +270,7 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         heading: "Email first, then the phone",
         paragraphs: [
-          "Calls and texts carry stricter rules than email. Check numbers against the National Do Not Call Registry, and do not send marketing texts without the person's prior written consent. When a buyer replies and asks you to call, you have a warm conversation instead of a cold one.",
+          "Calls and texts carry [stricter rules](/guides/real-estate-cold-calling-laws) than email. Check numbers against the National Do Not Call Registry, and do not send marketing texts without the person's prior written consent. When a buyer replies and asks you to call, you have a warm conversation instead of a cold one.",
           "If you need buyers to write to, our files for [Miami and California](/usa-buyer-leads) list each buyer's target area, property type, budget and timeframe, which are the four things these templates use. You can get a free sample by email first. To check whether a file pays for itself, use the [lead ROI calculator](/tools/real-estate-lead-roi-calculator).",
         ],
       },
@@ -701,7 +701,7 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         heading: "Calling and texting rules in Florida",
         paragraphs: [
-          "Before calling or texting, scrub numbers against the federal National Do Not Call Registry and follow the TCPA. Florida adds its own rules on top: the Florida Telephone Solicitation Act and a state Do Not Call list. Email outreach must follow the CAN-SPAM Act, including a working unsubscribe link.",
+          "Read our [cold calling rules for agents](/guides/real-estate-cold-calling-laws) first. Before calling or texting, scrub numbers against the federal National Do Not Call Registry and follow the TCPA. Florida adds its own rules on top: the Florida Telephone Solicitation Act and a state Do Not Call list. Email outreach must follow the CAN-SPAM Act, including a working unsubscribe link.",
         ],
       },
     ],
@@ -1195,13 +1195,13 @@ const CORE_GUIDES: readonly Guide[] = [
       "Where LA agents find buyers ready to move in Beverly Hills, Santa Monica, Malibu and Pasadena — and what high-end LA buyers need to know before they offer.",
     productSlug: "california-buyer-leads",
     published: "2026-10-13",
-    updated: "2026-10-13",
+    updated: "2026-12-27",
     readingMinutes: 6,
     sections: [
       {
         heading: "The Los Angeles buyer market",
         paragraphs: [
-          "Greater Los Angeles is a patchwork of separate cities and neighborhoods, each with its own buyers: Beverly Hills for estates and prestige, Santa Monica for coastal city living, Malibu for oceanfront homes, Pasadena for character homes and families. Buyers include entertainment and tech professionals, relocating families, international buyers and investors. Prices are high, so every serious buyer is contested by several agents.",
+          "Greater Los Angeles is a patchwork of separate cities and neighborhoods, each with its own buyers: Beverly Hills for estates and prestige, Santa Monica for coastal city living, Malibu for oceanfront homes, Pasadena for character homes and families. Buyers include entertainment and tech professionals, relocating families, international buyers and investors. Prices are high, so every serious buyer is contested by several agents. Buyers priced out of LA often look south, so see our [Orange County](/guides/orange-county-real-estate-leads) and [San Diego](/guides/san-diego-real-estate-leads) guides too.",
         ],
       },
       {
@@ -1222,7 +1222,7 @@ const CORE_GUIDES: readonly Guide[] = [
       {
         heading: "Rules for contacting LA buyers",
         paragraphs: [
-          "Scrub numbers against the National Do Not Call Registry and follow the TCPA for calls and texts. California requires your name and DRE licence number on first-point-of-contact marketing, personal data must be handled under the CCPA/CPRA, and since August 2024 NAR rules require a written buyer agreement before touring a home with a buyer.",
+          "Scrub numbers against the National Do Not Call Registry and follow the TCPA for calls and texts ([full rules](/guides/real-estate-cold-calling-laws)). California requires your name and DRE licence number on first-point-of-contact marketing, personal data must be handled under the CCPA/CPRA, and since August 2024 NAR rules require a written buyer agreement before touring a home with a buyer.",
         ],
       },
     ],
@@ -1245,12 +1245,651 @@ const CORE_GUIDES: readonly Guide[] = [
     ],
   },
   {
+    slug: "real-estate-cold-calling-laws",
+    title: "Cold Calling Laws for Real Estate Agents: TCPA and Do Not Call",
+    seo: {
+      title: "Real Estate Cold Calling Laws 2026: TCPA & Do Not Call",
+      description:
+        "Can US agents cold call or text buyer leads in 2026? Do Not Call checks, TCPA consent, Florida hours and call limits, bought lists and a pre-call checklist.",
+      keywords: [
+        "real estate cold calling laws",
+        "TCPA real estate agents",
+        "Do Not Call list real estate agents",
+        "is cold calling legal in real estate",
+        "can realtors text leads",
+        "Florida telemarketing law real estate",
+      ],
+    },
+    excerpt:
+      "What US agents must check before they call, text or email a lead: the Do Not Call Registry, TCPA consent, Florida's extra limits and what changes when the list is bought.",
+    productSlug: "miami-buyer-leads",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingMinutes: 4,
+    sections: [
+      {
+        heading: "The short answer",
+        paragraphs: [
+          "Yes, a US agent can cold call by hand, but not a number on the National Do Not Call Registry unless an exception applies. Automated dialing, recorded or AI voices and marketing texts need the person's written consent first. Email has the lightest rules.",
+          "This page is general information for agents, not legal advice. Your broker's policy and your state's law come first.",
+        ],
+      },
+      {
+        heading: "The National Do Not Call Registry",
+        paragraphs: [
+          "The registry is run by the Federal Trade Commission. Its [guidance for telemarketers](https://www.ftc.gov/business-guidance/resources/qa-telemarketers-sellers-about-dnc-provisions-tsr) covers the points agents ask about most:",
+        ],
+        bullets: [
+          "Check your list against the registry at least every 31 days, not once when you get it.",
+          "Access to five or fewer area codes is free, which covers most local agents. More area codes cost a yearly fee.",
+          "Someone who bought from your company can be called for up to 18 months, and someone who made an inquiry to your company for three months.",
+          "Anyone who asks you to stop goes on your own do-not-call list, even inside those periods.",
+          "A violation can bring a fine of up to $53,088.",
+        ],
+      },
+      {
+        heading: "What a bought list changes",
+        paragraphs: [
+          "The three-month inquiry window belongs to the company the person contacted. If you buy a list, that person asked someone else, so do not assume the window covers you. Treat every bought number as a cold number: check it against the registry and leave it alone if it is listed.",
+          "Ask the seller one question before you pay: does the file show written consent that names my brokerage? Ours does not. Our [Miami and California files](/usa-buyer-leads) have no consent column, which is why we tell agents to start with email.",
+        ],
+      },
+      {
+        heading: "Texts, autodialers and AI voices",
+        paragraphs: [
+          "The Telephone Consumer Protection Act (TCPA) sets the rules here. The National Association of REALTORS® [one-page guide](https://www.nar.realtor/sites/default/files/2025-03/TCPA-Best-Practices-NAR-One-Sheet-2025-03-17.pdf) says agents can telemarket without written consent only if they avoid random or sequential autodialers and artificial voices and follow the Do Not Call rules. It calls prior written consent the \"gold standard\" for calls and texts.",
+          "Our advice is stricter and simpler: no marketing text to anyone who has not agreed to it in writing. When a person tells you to stop, act the same day. Federal rules allow no more than ten business days.",
+          "You may still read about the \"one-to-one consent\" rule that was due in January 2025. A federal appeals court struck it down before it started. The rest of the TCPA still applies.",
+        ],
+      },
+      {
+        heading: "Florida's extra limits",
+        paragraphs: [
+          "Florida exempts licensed real estate agents from most of its telemarketing licensing law, but [the exemption](https://www.flsenate.gov/Laws/Statutes/2026/501.604) leaves the calling limits in place. Under [section 501.616](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.616.html):",
+        ],
+        bullets: [
+          "No sales calls before 8 a.m. or after 8 p.m. in the called person's time zone. The federal cut-off is 9 p.m.",
+          "No more than three calls to one person in 24 hours about the same subject.",
+          "Automated or recorded sales calls need prior written consent under [section 501.059](https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0500-0599/0501/Sections/0501.059.html), and a person can sue for $500 or more per violation.",
+        ],
+      },
+      {
+        heading: "California: who you are and what you hold",
+        paragraphs: [
+          "California expects your name and DRE license number on first-contact marketing. Its privacy law, the CCPA, can also give people the right to ask what data a business holds on them and to have it deleted. Whether it covers your brokerage depends on its size and how it uses data, so ask your broker.",
+        ],
+      },
+      {
+        heading: "Before you call: a checklist",
+        paragraphs: ["Run every new list through these steps:"],
+        bullets: [
+          "Email first, with your postal address and a clear way to opt out. Our [buyer lead email templates](/guides/real-estate-buyer-lead-email-templates) are free to copy.",
+          "Check every number against the national registry, your state list if there is one, and your brokerage's own list.",
+          "Dial by hand. No autodialer, no recorded voice, no AI voice without written consent.",
+          "Call between 8 a.m. and 8 p.m. in the person's time zone, not yours.",
+          "Say your name, your brokerage and why you are calling in the first sentence.",
+          "Write down every opt-out with the date.",
+          "Repeat the registry check every 31 days.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Can real estate agents call people on the Do Not Call list?",
+        answer:
+          "Not for sales calls, unless an exception applies: the person gave you written permission, bought from your company in the last 18 months, or made an inquiry to your company in the last three months. If they ask you to stop, you must stop.",
+      },
+      {
+        question: "Can realtors text leads without consent?",
+        answer:
+          "Do not send marketing texts without the person's prior written consent. Email is the safer first contact, because CAN-SPAM allows it as long as you identify yourself, include a postal address and honor opt-outs.",
+      },
+      {
+        question: "Do I have to pay to check the Do Not Call Registry?",
+        answer:
+          "The FTC says there is no fee for five or fewer area codes. Beyond that there is a yearly fee for each area code.",
+      },
+      {
+        question: "What time can I cold call in Florida?",
+        answer:
+          "Between 8 a.m. and 8 p.m. in the called person's time zone, and no more than three calls to one person in 24 hours about the same subject.",
+      },
+    ],
+  },
+  {
+    slug: "zillow-alternatives-for-real-estate-agents",
+    title: "Zillow Alternatives for Real Estate Agents",
+    seo: {
+      title: "Zillow Alternatives for Real Estate Agents: 2026 Costs",
+      description:
+        "Seven alternatives to Zillow leads for US agents in 2026: portals, pay-at-closing networks, your own ads, SEO, referrals and lists, with fees and trade-offs.",
+      keywords: [
+        "Zillow alternatives for real estate agents",
+        "Zillow Premier Agent alternatives",
+        "alternatives to Zillow leads",
+        "Zillow Preferred referral fee",
+        "real estate leads without Zillow",
+        "Zillow Flex alternatives",
+      ],
+    },
+    excerpt:
+      "What Zillow leads cost, what each alternative costs instead, and which one fits an agent with more time than money, or the other way round.",
+    productSlug: "miami-buyer-leads",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingMinutes: 4,
+    sections: [
+      {
+        heading: "What you are paying Zillow for",
+        paragraphs: [
+          "Zillow sells agents two things. Premier Agent is advertising: you pay up front for exposure in the ZIP codes you choose. Zillow Preferred, the program that used to be called Flex, has no advertising bill. You pay a share of your commission when a connection closes. [Zillow's FAQ](https://www.zillow.com/preferred/faq/) puts that share at 15% to 40%, depending on the market.",
+          "Both give you people who are already looking at homes, and that is hard to replace. The usual complaints are cost, competition for the same buyer and having nothing left when you stop paying. Each alternative below fixes some of those and brings its own problem.",
+        ],
+      },
+      {
+        heading: "1. Other portals: Realtor.com and Homes.com",
+        paragraphs: [
+          "Realtor.com is the closest match to Zillow. It sells leads by area and also runs a pay-at-closing program, ReadyConnect Concierge. Homes.com sends inquiries on a listing to that listing's agent, so it helps most if you have listings.",
+          "Neither publishes a full price list. Ask for the price in your ZIP codes, the contract length and the cancellation date in writing before you sign.",
+        ],
+      },
+      {
+        heading: "2. Pay-at-closing networks",
+        paragraphs: [
+          "You pay nothing until a deal closes. [The Close's 2026 comparison](https://theclose.com/real-estate-leads-pay-at-closing) lists HomeLight at around 33% of the commission, UpNest at about 30% and Agent Pronto at 25% to 35%.",
+          "This suits a new agent with no budget. It is expensive once you close regularly: on a $15,000 commission, a 33% fee is $4,950 for one client. Our [pay-at-closing guide](/guides/pay-at-closing-real-estate-leads) works through the numbers.",
+        ],
+      },
+      {
+        heading: "3. Your own Google and social ads",
+        paragraphs: [
+          "The person contacts you, not a portal, and nobody else gets the lead. You also keep the page, the audience and what you learned. Expect to spend for a few weeks before you know what works, and to need a page that offers something useful, such as a list of homes in one neighborhood under one price.",
+        ],
+      },
+      {
+        heading: "4. Neighborhood pages and video",
+        paragraphs: [
+          "Portals win searches like \"homes for sale in Miami\". They are weaker on specific questions: what the HOA fee covers in one building, which streets flood, what a buyer pays at closing. Answer those on your own site or on YouTube. It costs time instead of money and usually takes months to bring inquiries.",
+        ],
+      },
+      {
+        heading: "5. Past clients and referrals",
+        paragraphs: [
+          "In NAR's 2025 buyer survey, [43% of buyers](https://virginiarealtors.org/2025/12/08/key-takeaways-from-nars-2025-profile-of-home-buyers-and-sellers/) found their agent through a referral and 18% went back to an agent they had used before. No portal comes close. If you have closed even ten deals, two useful messages a year to each client is the cheapest channel on this page.",
+        ],
+      },
+      {
+        heading: "6. Open houses for other agents' listings",
+        paragraphs: [
+          "Offer to host for a busy listing agent. You meet buyers in person and can ask about timing and budget on the spot. The cost is a Sunday afternoon.",
+        ],
+      },
+      {
+        heading: "7. Buyer lead lists",
+        paragraphs: [
+          "You buy a file once and contact people yourself. This is what we sell, so weigh our view accordingly. Our [Miami and California buyer files](/usa-buyer-leads) are $1,500 each, with no fee when you close. That is about $1 per lead in Miami and 50 cents in California.",
+          "The low price has a reason. These buyers have not asked for you by name, and other agents can buy the same file. You have to write to them, check numbers before calling and accept that most will not answer. If you will not follow up for at least a month, do not buy a list from us or anyone else. The [free sample](/usa-buyer-leads#sample) lets you judge the records first.",
+        ],
+      },
+      {
+        heading: "Which one should you pick?",
+        paragraphs: ["Start from what you have more of:"],
+        bullets: [
+          "No budget: open houses, past clients and one pay-at-closing network.",
+          "Some budget and time to follow up: a buyer list or a small ad campaign in one neighborhood.",
+          "Budget but no time: portals, as long as someone answers within minutes.",
+          "Planning years ahead: neighborhood pages, plus any one of the above for income now.",
+          "Whatever you choose, run two channels at most for 90 days and compare cost per closing, not cost per lead. The [lead ROI calculator](/tools/real-estate-lead-roi-calculator) does the sums.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the best alternative to Zillow leads?",
+        answer:
+          "For most agents it is past clients and referrals, because more buyers find their agent that way than any other. If you need new contacts now, pay-at-closing networks need no budget, while your own ads or a buyer list cost money up front but take no share of your commission.",
+      },
+      {
+        question: "How much does Zillow take from agents at closing?",
+        answer:
+          "Under Zillow Preferred, Zillow says the fee ranges from 15% to 40% of the agent's commission, depending on the market. Premier Agent advertising is paid up front instead.",
+      },
+      {
+        question: "Is Zillow Flex the same as Zillow Preferred?",
+        answer:
+          "Zillow Preferred replaced the Flex program. Both work the same way at heart: no advertising bill, and a success fee when a connection closes.",
+      },
+      {
+        question: "Can I get real estate leads without paying a referral fee?",
+        answer:
+          "Yes. Past clients, open houses, your own ads, your own website and buyer lead lists take no share of your commission. You pay in time, ad spend or a one-time price.",
+      },
+    ],
+  },
+  {
+    slug: "foreign-buyers-miami-real-estate",
+    title: "How to Find Foreign Buyers for Miami Real Estate",
+    seo: {
+      title: "Foreign Buyers in Miami Real Estate: 2026 Agent Guide",
+      description:
+        "Who buys Miami homes from abroad, what they pay and why deals fall through, from the MIAMI REALTORS® survey, plus how agents find and serve foreign buyers.",
+      keywords: [
+        "foreign buyers Miami real estate",
+        "international buyers Miami",
+        "how to find foreign real estate buyers",
+        "Latin American buyers Miami",
+        "international real estate leads",
+        "foreign national home buyers Florida",
+      ],
+    },
+    excerpt:
+      "Which countries buy in Miami, what they spend, why some walk away, and how agents reach them, using the latest MIAMI REALTORS® survey.",
+    productSlug: "miami-buyer-leads",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingMinutes: 4,
+    sections: [
+      {
+        heading: "The numbers for Miami",
+        paragraphs: [
+          "The figures here come from the [2025 MIAMI REALTORS® international report](https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2026/01/2025-MIAMI-International-Report.pdf), a survey of its members covering August 2024 to July 2025:",
+        ],
+        bullets: [
+          "Foreign buyers bought about 5,300 homes worth $4.4 billion, 15% of existing-home sales, against 2% nationally.",
+          "Miami-Dade took $3.2 billion of that.",
+          "The median price was $558,700, and 51% paid all cash.",
+          "51% bought a condo.",
+          "71% bought for vacation use, to rent out, or both.",
+          "69% lived outside the US when they bought.",
+        ],
+      },
+      {
+        heading: "The market has cooled since",
+        paragraphs: [
+          "Plan on fewer foreign buyers than those figures suggest. Nationally, foreign purchases [fell 14% to 67,100 homes](https://www.nar.realtor/newsroom/foreign-buyers-purchased-45-3-billion-worth-of-u-s-homes-from-april-25-to-march-26) in the year to March 2026. Florida Realtors' [2026 profile](https://floridarealtors.org/tools-research/reports/international-home-buyers-sellers-profile-florida) reports an 18% drop across the state in the year to July 2026. Florida still draws more of them than any other state, with 20% of the national total.",
+        ],
+      },
+      {
+        heading: "Where they come from",
+        paragraphs: [
+          "Shares are of MIAMI REALTORS® members' foreign sales, with the median price paid. The differences matter more than the ranking:",
+        ],
+        bullets: [
+          "Colombia: 15% of buyers, $583,000. 47% paid cash.",
+          "Argentina: 12%, $458,100. 60% paid cash and 84% lived abroad.",
+          "Mexico: 7%, $934,000, the highest median. 90% bought in Miami-Dade.",
+          "Brazil: 7%, $777,400. 63% bought condos.",
+          "Venezuela: 5%, $450,000. About half already lived in the US.",
+          "Canada: 5%, $500,000. 77% paid cash, and more bought in Broward than in Miami-Dade.",
+        ],
+      },
+      {
+        heading: "Why deals fall through",
+        paragraphs: [
+          "Three out of four agents surveyed had a foreign client who decided not to buy. The top reason was condo fees (18%), followed by insurance costs and property taxes (11% each), then politics and restrictions (10%). Financing was only 3%.",
+          "So lead with the monthly cost. Send the HOA fee, insurance estimate and property tax with the first listing, before the photos make the sale and the fees undo it. For condos, add any special assessment and the state of the building's reserves.",
+        ],
+      },
+      {
+        heading: "How agents find them",
+        paragraphs: [
+          "In the same survey, 79% of foreign buyer leads came from contacts: 41% from past clients and their referrals and 35% from friends and family. Website searches brought 6% and paid ads 4%. That tells you where to spend your effort:",
+        ],
+        bullets: [
+          "Ask every foreign client who else at home is thinking about Miami. Ask at closing and again after their first season.",
+          "Build two or three referral partners abroad: brokers, private bankers, immigration lawyers. Agree the referral fee in writing, through your brokerage.",
+          "Look after local connectors such as accountants, property managers and lenders who handle foreign nationals.",
+          "Use the international programs at your REALTOR® association, including the CIPS designation.",
+          "Add names with a buyer list. Our [Miami buyer leads](/products/miami-buyer-leads) show each buyer's country, target area, budget and timeframe. Treat it as a way to start conversations, not a replacement for the network above.",
+        ],
+      },
+      {
+        heading: "Working with a buyer who is far away",
+        paragraphs: [
+          "Two in three foreign buyers had visited Florida twice or less before buying, and 11% bought without visiting. Your video tour is the showing. Film the hallway, the view at street level, the parking space and the noise with the windows open.",
+          "Write in the buyer's language if you can, and in short, plain English if you can't. Give prices in dollars and sizes in both square feet and square meters. Put call times in their time zone.",
+        ],
+      },
+      {
+        heading: "Rules to know before you start",
+        paragraphs: [
+          "You do not need to be the expert, but you need to know when to bring one in:",
+        ],
+        bullets: [
+          "Florida restricts property purchases by certain people and entities tied to China, Russia, Iran, North Korea, Cuba, Syria and the Maduro regime in Venezuela, with some exemptions. Buyers sign an affidavit. Read [Holland & Knight's 2026 summary](https://www.hklaw.com/en/insights/publications/2026/06/florida-enhances-regulation-of-foreign-countries) and send any question to a Florida real estate attorney.",
+          "Do not guess at someone's status from a name or accent, and do not treat buyers differently by national origin. Fair Housing law covers it. Ask every buyer the same questions.",
+          "When a foreign owner later sells, [FIRPTA](https://www.irs.gov/individuals/international-taxpayers/firpta-withholding) generally requires 15% of the price to be withheld for tax. Tell buyers early and point them to a tax adviser.",
+          "Other countries have their own marketing laws. Canada, the UK and the EU are stricter than the US on cold email, so check before you write.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "Which country buys the most real estate in Miami?",
+        answer:
+          "Colombia, with 15% of foreign purchases in the 2025 MIAMI REALTORS® survey, followed by Argentina with 12%. Mexico and Brazil were next at about 7% each.",
+      },
+      {
+        question: "Can foreigners buy property in Florida?",
+        answer:
+          "Yes, most can. Florida restricts purchases by certain people and entities tied to a short list of countries, including China, Russia, Iran, North Korea, Cuba and Syria, and buyers sign an affidavit. A Florida attorney should confirm any case that might be affected.",
+      },
+      {
+        question: "Do foreign buyers in Miami pay cash?",
+        answer:
+          "About half do: 51% paid all cash in the 2025 survey. It varies by country, from 38% of Venezuelan buyers to 77% of Canadian buyers.",
+      },
+      {
+        question: "How do agents get international buyer leads?",
+        answer:
+          "Mostly through people. In the 2025 survey 79% of foreign buyer leads came from past clients, referrals and personal contacts, and about 10% from websites and ads.",
+      },
+    ],
+  },
+  {
+    slug: "real-estate-lead-conversion-rate",
+    title: "Real Estate Lead Conversion Rate: What to Expect",
+    seo: {
+      title: "Real Estate Lead Conversion Rate: What Is Realistic?",
+      description:
+        "What is a good real estate lead conversion rate? Why published averages disagree, how to work out yours, how many leads one closing takes and how to raise it.",
+      keywords: [
+        "real estate lead conversion rate",
+        "average real estate lead conversion rate",
+        "how many leads to close a deal real estate",
+        "internet lead conversion rate real estate",
+        "how to convert real estate leads",
+        "real estate lead follow up",
+      ],
+    },
+    excerpt:
+      "Published averages run from 1% to 20% because they count different things. Here is how to work out your own rate, and what a lead source must do to pay for itself.",
+    productSlug: "california-buyer-leads",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingMinutes: 3,
+    sections: [
+      {
+        heading: "Why the averages disagree",
+        paragraphs: [
+          "Search for an average and you will find anything from 1% to 20%. We looked for a current figure from an independent study and did not find one. Most numbers come from companies that sell leads or software.",
+          "They also count different things. A referral who asked for you, a portal inquiry on one listing, and a name on a bought list are all called leads. A 15% rate on the first can be ordinary, and a fraction of 1% on the last can be profitable.",
+        ],
+      },
+      {
+        heading: "How to work out your own rate",
+        paragraphs: [
+          "Conversion rate = closings ÷ leads × 100, for one source, over at least six months. Buyers often take months to close, so a rate measured after 30 days is always too low.",
+          "Track the steps in between, because they show where you lose people:",
+        ],
+        bullets: [
+          "Leads received",
+          "Leads you reached: they replied or picked up",
+          "Conversations about budget and timing",
+          "Appointments or tours",
+          "Signed buyer agreements",
+          "Closings",
+        ],
+      },
+      {
+        heading: "How many leads does one closing take?",
+        paragraphs: [
+          "Divide 100 by the rate. These are sums, not predictions:",
+        ],
+        bullets: [
+          "5% rate: 20 leads per closing.",
+          "2%: 50 leads.",
+          "1%: 100 leads.",
+          "0.5%: 200 leads.",
+          "0.1%: 1,000 leads.",
+        ],
+      },
+      {
+        heading: "The rate you need, not the rate you hope for",
+        paragraphs: [
+          "Turn the question round. Take what the leads cost and divide by what you keep from one average commission after your broker's split. That is the number of closings you need to break even.",
+          "Example: a $1,500 file and $9,000 kept per closing. One closing pays for it six times over, and none loses the full $1,500. In a file of 3,000 buyers, one closing is a rate of 0.03%. The low rate needed is the case for a list. The case against is the work: someone has to write to those 3,000 people properly.",
+          "The [lead ROI calculator](/tools/real-estate-lead-roi-calculator) does this with your own numbers, and the [commission split calculator](/tools/real-estate-commission-split-calculator) shows what you keep.",
+        ],
+      },
+      {
+        heading: "What raises the rate",
+        paragraphs: ["In rough order of effect for a small team:"],
+        bullets: [
+          "Answer inquiries within minutes. A [vendor study of 10,000 US leads](https://www.luxurypresence.com/?p=53210) by Pinova found nearly four times the contact rate when the first attempt came within five minutes instead of after 30. That is contact, not closings, but you cannot close someone you never reach.",
+          "Sort by timeframe first. Buyers moving within 30 days get personal messages today. The rest get a monthly update.",
+          "Ask one question per message. \"Is that still right?\" gets more answers than three paragraphs about you.",
+          "Keep going politely. Plan at least five or six useful contacts over six weeks, then stop. Our [email templates](/guides/real-estate-buyer-lead-email-templates) follow that schedule.",
+          "Work fewer leads better. Two hundred followed up beats two thousand sent once.",
+        ],
+      },
+      {
+        heading: "Bought lists need a different yardstick",
+        paragraphs: [
+          "People on a list did not contact you, so speed matters less and relevance matters more. Judge the first two weeks on replies, not closings. Send 50 personal emails to the buyers who best match your area. If nobody answers, change the message before you send more. If addresses bounce, go back to the seller.",
+          "Our [California](/products/california-buyer-leads) and [Miami](/products/miami-buyer-leads) files show budget and timeframe for each buyer, so you can pick those 50 in a few minutes. Before you call anyone, read the [cold calling rules](/guides/real-estate-cold-calling-laws).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is a good conversion rate for real estate leads?",
+        answer:
+          "It depends on the source. Published figures run from about 1% to 20%, and most come from vendors. A better test is whether the closings you get cost less than the commission you keep, measured over at least six months.",
+      },
+      {
+        question: "How many leads do I need to sell one house?",
+        answer:
+          "Divide 100 by your conversion rate. At 1% you need about 100 leads per closing, at 2% about 50. Referrals usually need far fewer and bought lists far more.",
+      },
+      {
+        question: "How fast should I respond to a real estate lead?",
+        answer:
+          "Within five minutes if the person has just contacted you. For a bought list, speed matters less than a relevant first email.",
+      },
+    ],
+  },
+  {
+    slug: "orange-county-real-estate-leads",
+    title: "How to Get Real Estate Buyer Leads in Orange County",
+    seo: {
+      title: "Orange County Real Estate Leads: 2026 Agent Guide (CA)",
+      description:
+        "How Orange County agents find buyers in 2026: Newport Beach, Laguna Beach and Irvine, the latest prices, Mello-Roos questions and where to get buyer leads.",
+      keywords: [
+        "Orange County real estate leads",
+        "Orange County buyer leads",
+        "Newport Beach real estate leads",
+        "Irvine real estate leads",
+        "Laguna Beach buyers",
+        "Orange County realtor leads",
+      ],
+    },
+    excerpt:
+      "A $1.4 million median and fewer sales mean every Orange County buyer counts. Where to find them, what they ask, and how to win them in a slow month.",
+    productSlug: "california-buyer-leads",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingMinutes: 3,
+    sections: [
+      {
+        heading: "The Orange County market right now",
+        paragraphs: [
+          "The California Association of REALTORS® [report for November 2026](https://www.car.org/en/news-events/mediacenter/newsreleases/2026releases/November2026Sales) shows prices holding and sales falling:",
+        ],
+        bullets: [
+          "Median price of an existing single-family home: $1,400,000, the same as a year before.",
+          "Sales: down 17.1% from November 2025.",
+          "Median time on the market: 33.5 days.",
+          "Unsold inventory: 3.7 months, up from 2.9.",
+        ],
+      },
+      {
+        heading: "What that means for agents",
+        paragraphs: [
+          "Fewer sales are shared between the same number of agents, but buyers have more homes to choose from and a little more time. An agent who can say \"you now have room to ask for repairs\" has a reason to call an old lead. Go back through everyone who stopped looking last year before you pay for anyone new.",
+        ],
+      },
+      {
+        heading: "Buyers by area",
+        paragraphs: ["The county is several markets, and buyers rarely want all of them:"],
+        bullets: [
+          "Newport Beach and Laguna Beach: high budgets, second homes and downsizers with equity. They ask about views, insurance and rebuilding rules.",
+          "Irvine: families and professionals who choose by school and commute, and many who want newer homes.",
+          "Huntington Beach and Costa Mesa: buyers who want to be near the coast for less than Newport.",
+          "Anaheim, Fullerton and Orange: first-time and move-up buyers, for whom the monthly payment decides everything.",
+        ],
+      },
+      {
+        heading: "Answer the monthly cost question first",
+        paragraphs: [
+          "Many newer Orange County neighborhoods carry Mello-Roos: special taxes that pay for roads, schools and services, on top of the basic property tax of about 1%. Add an HOA fee and two homes at the same price can differ by hundreds of dollars a month.",
+          "Put the full monthly figure in your first message: loan, property tax, Mello-Roos, HOA and insurance. Buyers will find out anyway. Let them find out from you.",
+        ],
+      },
+      {
+        heading: "Where to find Orange County buyers",
+        paragraphs: ["In the order most agents should try them:"],
+        bullets: [
+          "Your own database and past clients, especially anyone who paused.",
+          "Open houses in the neighborhood you want to be known for.",
+          "Agents in Los Angeles whose clients are moving south. Agree a referral fee between brokerages.",
+          "A page or video for one community that explains its Mello-Roos and HOA costs. Few agents do this well.",
+          "Portals, if you can answer within minutes. See [what they cost and the alternatives](/guides/zillow-alternatives-for-real-estate-agents).",
+          "Our [California buyer leads](/products/california-buyer-leads): 3,000+ buyers across the state, including Newport Beach and Laguna Beach, with target city, budget and timeframe. The file is statewide, so ask for a [free sample](/usa-buyer-leads#sample) and check that it covers your cities.",
+        ],
+      },
+      {
+        heading: "First contact",
+        paragraphs: [
+          "Start with a short email that repeats the city, home type and budget and asks if it is still right. Our [email templates](/guides/real-estate-buyer-lead-email-templates) have the wording. Include your name and DRE license number, and check the [calling and texting rules](/guides/real-estate-cold-calling-laws) before you pick up the phone.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the median home price in Orange County, California?",
+        answer:
+          "$1,400,000 for an existing single-family home in November 2026, unchanged from a year earlier, according to the California Association of REALTORS®.",
+      },
+      {
+        question: "How do Orange County agents get buyer leads?",
+        answer:
+          "From past clients, open houses, referrals from Los Angeles agents, community pages and videos, portals and buyer lead lists. In a slow market the old database is usually the best place to start.",
+      },
+      {
+        question: "What is Mello-Roos in Orange County?",
+        answer:
+          "A special tax in certain districts, common in newer neighborhoods, that pays for local roads, schools and services. It is charged on top of the basic property tax, and the amount and end date differ by district.",
+      },
+    ],
+  },
+  {
+    slug: "san-diego-real-estate-leads",
+    title: "How to Get Real Estate Buyer Leads in San Diego",
+    seo: {
+      title: "San Diego Real Estate Leads: 2026 Buyer Lead Guide",
+      description:
+        "How San Diego agents find buyers in 2026: military and VA buyers, La Jolla and Del Mar, the latest county prices, referral sources and buyer lead lists.",
+      keywords: [
+        "San Diego real estate leads",
+        "San Diego buyer leads",
+        "San Diego realtor leads",
+        "La Jolla real estate buyers",
+        "VA buyers San Diego",
+        "military relocation real estate leads",
+      ],
+    },
+    excerpt:
+      "San Diego homes still sell faster than most of California. How to find military, coastal and relocating buyers, and what each group needs from an agent.",
+    productSlug: "california-buyer-leads",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingMinutes: 3,
+    sections: [
+      {
+        heading: "The San Diego market right now",
+        paragraphs: [
+          "From the California Association of REALTORS® [November 2026 report](https://www.car.org/en/news-events/mediacenter/newsreleases/2026releases/November2026Sales):",
+        ],
+        bullets: [
+          "Median price of an existing single-family home in the county: $1,020,000, up 3% in a year.",
+          "Sales: down 13.9% from November 2025.",
+          "Median time on the market: 24 days, against 31 for the state.",
+          "Unsold inventory: 3.8 months, up from 3.2.",
+        ],
+      },
+      {
+        heading: "Military and VA buyers",
+        paragraphs: [
+          "The Navy and Marine Corps move people in and out of San Diego all year, through Naval Base San Diego, Camp Pendleton, Miramar and Coronado. Many arrive with a move date and a housing allowance, and some buy before they have seen the city.",
+          "Learn the VA loan properly and you will stand out:",
+        ],
+        bullets: [
+          "Eligible buyers can often buy with no down payment and no monthly mortgage insurance.",
+          "A condo usually needs VA approval, for the project or for the single unit. Ask the lender to check before you book the tour.",
+          "Some sellers still think VA offers are weak. Have a lender ready to call the listing agent.",
+          "Orders set the calendar. Ask for the report date in your first message.",
+        ],
+      },
+      {
+        heading: "Coastal buyers: La Jolla, Del Mar and North County",
+        paragraphs: [
+          "La Jolla is part of the City of San Diego, while Del Mar, Encinitas and Carlsbad are separate cities with their own rules. Buyers here ask about coastal permits, bluff erosion, short-term rental limits and insurance. Know who to call for each answer.",
+          "Buyers often look for months at this level. A short monthly note with what sold and for how much keeps you in the picture without pushing.",
+        ],
+      },
+      {
+        heading: "Where to find San Diego buyers",
+        paragraphs: ["Start with the sources that cost time rather than money:"],
+        bullets: [
+          "Agents near other bases. A family leaving Norfolk or Jacksonville for San Diego already has an agent there who can refer them.",
+          "Lenders who close many VA loans.",
+          "Relocation contacts at hospitals, universities and biotech companies.",
+          "Open houses, with a sheet that shows the full monthly payment.",
+          "One page on your site for each base: commute times, neighborhoods by price, how the VA loan works.",
+          "Our [California buyer leads](/products/california-buyer-leads): 3,000+ buyers statewide, including people looking in La Jolla and Del Mar, with budget and timeframe. It does not show military status. Ask for a [free sample](/usa-buyer-leads#sample) to check coverage of your area.",
+        ],
+      },
+      {
+        heading: "Win the buyer in the first week",
+        paragraphs: [
+          "With a median of 24 days on the market, a good home can be gone before a slow agent replies. Ask three things early: the date they must move, how they are paying and which two areas they would accept. Then send three homes, not thirty.",
+          "Begin by email with our [buyer lead templates](/guides/real-estate-buyer-lead-email-templates), include your DRE license number, and read the [rules on calls and texts](/guides/real-estate-cold-calling-laws) before you dial. To see how many conversations you need for one closing, use our [conversion rate guide](/guides/real-estate-lead-conversion-rate).",
+        ],
+      },
+      {
+        heading: "Say it the same way to everyone",
+        paragraphs: [
+          "California protects veterans and military status from housing discrimination, along with race, national origin, family status and more. Offering VA knowledge is fine. Steering people toward or away from a neighborhood because of who they are is not. Describe the home, the commute and the price, and let the buyer choose.",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What is the median home price in San Diego County?",
+        answer:
+          "$1,020,000 for an existing single-family home in November 2026, up 3% from a year earlier, according to the California Association of REALTORS®.",
+      },
+      {
+        question: "How do I get military buyer leads in San Diego?",
+        answer:
+          "Build referral relationships with agents near other bases and with lenders who close VA loans, and publish a useful page for each San Diego base. Ask every lead for their report date, because it sets the timeline.",
+      },
+      {
+        question: "Do your California leads include San Diego?",
+        answer:
+          "The file is statewide and includes buyers looking in La Jolla and Del Mar. Ask for a free sample first to check the coverage of your area.",
+      },
+    ],
+  },
+  {
     slug: "how-much-do-real-estate-leads-cost",
     title: "How Much Do Real Estate Leads Cost?",
     seo: {
       title: "How Much Do Real Estate Leads Cost? (2026 Price Guide)",
       description:
-        "What real estate leads actually cost in 2026 — portal pricing, Google and Meta ad costs, referral splits and bought lists — and how to work out your real cost per deal.",
+        "What real estate leads cost in 2026: portal prices, Google and Meta ads, referral splits and bought lists, plus how to work out your real cost per deal.",
       keywords: [
         "how much do real estate leads cost",
         "real estate lead cost",
