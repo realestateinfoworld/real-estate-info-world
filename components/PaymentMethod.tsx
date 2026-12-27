@@ -127,7 +127,7 @@ export function PaymentChooser({ product }: { product: Product }) {
             <CreditCard className="h-4 w-4" /> Pay ${product.price.toLocaleString("en-US")} by card
           </a>
           <p className="mt-2.5 text-center text-[11px] leading-relaxed text-stone">
-            Opens Payoneer&apos;s secure payment page in a new tab. Link not working?{" "}
+            Opens Whop&apos;s secure payment page in a new tab. Link not working?{" "}
             <a
               href={purchaseWhatsappUrl(product)}
               target="_blank"
@@ -135,7 +135,7 @@ export function PaymentChooser({ product }: { product: Product }) {
               onClick={requestLink}
               className="font-semibold text-brand underline underline-offset-2 hover:text-brand-pale"
             >
-              Ask us for a new one
+              Ask us for help
             </a>
           </p>
           <div className="mt-4 rounded-2xl border border-line bg-ink-2 p-4 text-center">
