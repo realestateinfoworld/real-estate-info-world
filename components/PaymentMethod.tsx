@@ -5,7 +5,8 @@ import { ArrowDown, CreditCard, Mail, Wallet } from "lucide-react";
 import type { Product } from "@/lib/constants";
 import { trackGaEvent } from "@/lib/gtag";
 import { trackMetaEvent } from "@/lib/metaPixel";
-import { purchaseEmailUrl, purchaseWhatsappUrl } from "@/lib/whatsapp";
+import { cardPaymentLink } from "@/lib/payment-links";
+import { paidEmailUrl, paidWhatsappUrl, purchaseEmailUrl, purchaseWhatsappUrl } from "@/lib/whatsapp";
 import { cn } from "@/lib/utils";
 
 type Method = "link" | "crypto" | null;
@@ -48,6 +49,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
 /** Purchase card: the buyer first picks how to pay, then gets that method's next step. */
 export function PaymentChooser({ product }: { product: Product }) {
   const { method, setMethod } = useContext(PaymentMethodContext);
+  const cardLink = cardPaymentLink(product.slug);
 
   const choose = (m: Exclude<Method, null>) => {
     setMethod(m);
@@ -72,8 +74,19 @@ export function PaymentChooser({ product }: { product: Product }) {
     });
   };
 
+  const openCardLink = () => {
+    trackMetaEvent("InitiateCheckout", { content_name: product.name, value: product.price, currency: "USD" });
+    trackGaEvent("begin_checkout", {
+      currency: "USD",
+      value: product.price,
+      payment_type: "card",
+      item_id: product.slug,
+      item_name: product.name,
+    });
+  };
+
   const options = [
-    { id: "link" as const, icon: CreditCard, title: "Payment link", note: "Debit or credit card, secure link" },
+    { id: "link" as const, icon: CreditCard, title: cardLink ? "Card" : "Payment link", note: "Debit or credit card, secure link" },
     { id: "crypto" as const, icon: Wallet, title: "Crypto", note: "USDT · BTC · ETH · SOL" },
   ];
 
@@ -102,7 +115,46 @@ export function PaymentChooser({ product }: { product: Product }) {
         ))}
       </div>
 
-      {method === "link" && (
+      {method === "link" && cardLink && (
+        <div className="mt-4">
+          <a
+            href={cardLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={openCardLink}
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-b from-brand-from to-brand-to text-sm font-semibold text-on-brand"
+          >
+            <CreditCard className="h-4 w-4" /> Pay ${product.price.toLocaleString("en-US")} by card
+          </a>
+          <p className="mt-2.5 text-center text-[11px] leading-relaxed text-stone">
+            Opens Payoneer&apos;s secure payment page in a new tab.
+          </p>
+          <div className="mt-4 rounded-2xl border border-line bg-ink-2 p-4 text-center">
+            <p className="text-sm font-semibold text-ivory">Paid? Tell us where to send your file</p>
+            <div className="mt-2 flex justify-center gap-6 text-sm font-semibold">
+              <a
+                href={paidWhatsappUrl(product)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 py-2 text-brand hover:text-brand-pale"
+              >
+                <WhatsAppIcon className="h-4 w-4" /> WhatsApp
+              </a>
+              <a
+                href={paidEmailUrl(product)}
+                className="inline-flex items-center gap-1.5 py-2 text-brand hover:text-brand-pale"
+              >
+                <Mail className="h-4 w-4" /> Email
+              </a>
+            </div>
+            <p className="text-[11px] leading-relaxed text-stone">
+              Your file is sent within 10 minutes of payment confirmation.
+            </p>
+          </div>
+        </div>
+      )}
+
+      {method === "link" && !cardLink && (
         <div className="mt-4">
           <a
             href={purchaseWhatsappUrl(product)}

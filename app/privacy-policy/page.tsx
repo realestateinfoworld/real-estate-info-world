@@ -24,7 +24,7 @@ export default function PrivacyPolicy() {
             complete a purchase, we also receive the phone number or account you message us from.
           </p>
           <p>
-            Payments are completed through a secure payment link we send you. Your card and banking details are handled
+            Payments are completed through a secure payment link. Your card and banking details are handled
             by the payment provider and are never seen or stored by us.
           </p>
 
