@@ -169,6 +169,131 @@ const CORE_GUIDES: readonly Guide[] = [
     ],
   },
   {
+    slug: "real-estate-buyer-lead-email-templates",
+    title: "Real Estate Email Templates for Buyer Leads",
+    seo: {
+      title: "Real Estate Email Templates for Buyer Leads (2026)",
+      description:
+        "Six short email templates US agents can send to home buyer leads: first contact, listings, follow-up, financing, market update and break-up. Copy and edit.",
+      keywords: [
+        "real estate email templates for buyers",
+        "buyer lead email templates",
+        "real estate lead follow up email",
+        "real estate drip campaign emails",
+        "email script for home buyer leads",
+        "first email to buyer lead",
+      ],
+    },
+    excerpt:
+      "Six short emails for home buyer leads, from first contact to the last follow-up, with a sending schedule and the CAN-SPAM basics every US agent needs.",
+    productSlug: "miami-buyer-leads",
+    published: "2026-12-27",
+    updated: "2026-12-27",
+    readingMinutes: 6,
+    sections: [
+      {
+        heading: "What a good first email does",
+        paragraphs: [
+          "It proves you read what the buyer asked for, and it asks one question they can answer in a few words. That is all. Leave out your awards, your brokerage history and the calendar link. They can wait until the buyer replies.",
+          "Every template below uses four things you should already have for each lead: name, target area, property type and budget. Change the words in [brackets] every time. An email that still says [area] is worse than no email.",
+        ],
+      },
+      {
+        heading: "Template 1: first contact",
+        paragraphs: [
+          "Subject: [Property type] in [area]",
+          "\"Hi [name], I'm [your name], an agent with [brokerage] in [city]. I have you down as looking for a [property type] in [area] at around [budget]. Is that still right, or has it changed? If it's right, I'll send you the three listings closest to it today.\"",
+          "Why it works: the buyer can answer with \"yes\" or a correction, and both start a conversation. If the person did not contact you directly, say how you got their details. It is honest, and it answers the first thing they will wonder.",
+        ],
+      },
+      {
+        heading: "Template 2: three listings",
+        paragraphs: [
+          "Subject: 3 [property type] options in [area]",
+          "\"Hi [name], here are three that fit. 1) [address], [price]: closest to your budget. 2) [address], [price]: more space, further from [landmark]. 3) [address], [price]: needs work, priced for it. Which one is nearest to what you want? Tell me the number and why, and I'll narrow the next set.\"",
+          "Give each home one honest trade-off. A list with no downsides reads like an ad. Describe the property, never the kind of people who live nearby: Fair Housing rules apply to emails too.",
+        ],
+      },
+      {
+        heading: "Template 3: no reply after three days",
+        paragraphs: [
+          "Subject: Still looking in [area]?",
+          "\"Hi [name], quick check: are you still looking in [area], or have your plans moved? Either answer helps. If it's later in the year, I'll only write when something close to [budget] comes up.\"",
+        ],
+      },
+      {
+        heading: "Template 4: the financing question",
+        paragraphs: [
+          "Subject: Before you tour in [area]",
+          "\"Hi [name], sellers in [area] will ask how you're paying before they take an offer seriously. Are you buying with cash or a loan? If it's a loan and you don't have a pre-approval yet, I can send you the names of a few lenders to compare.\"",
+          "Send this once the buyer has reacted to a listing, not before. For buyers abroad, ask whether they have already spoken to a lender who works with foreign nationals.",
+        ],
+      },
+      {
+        heading: "Template 5: monthly market update",
+        paragraphs: [
+          "Subject: [Area], [month]: what sold",
+          "\"Hi [name], last month [number] [property type]s sold in [area]. The middle price was [price], and they took about [days] days to sell. At [budget], that means [one plain sentence]. Want the list of what sold?\"",
+          "Take the numbers from your MLS. One area and one sentence of meaning beats a page of charts.",
+        ],
+      },
+      {
+        heading: "Template 6: the last email",
+        paragraphs: [
+          "Subject: Should I close your search?",
+          "\"Hi [name], I haven't heard back, so I'll stop sending listings for [area]. If you want to pick it up again, reply to this email any time and I'll start from where we left off.\"",
+          "Then actually stop. People who are ready later will remember that you did.",
+        ],
+      },
+      {
+        heading: "When to send each one",
+        paragraphs: ["A simple schedule that one agent can keep up with:"],
+        bullets: [
+          "Day 0: template 1, starting with buyers whose timeframe is under 30 days.",
+          "Same day as a reply: template 2.",
+          "Day 3 with no reply: template 3.",
+          "After they react to a listing: template 4.",
+          "Once a month for longer timeframes: template 5.",
+          "After about six weeks of silence: template 6.",
+        ],
+      },
+      {
+        heading: "CAN-SPAM basics for US agents",
+        paragraphs: ["Commercial email in the US has to follow the CAN-SPAM Act, even when you send it one at a time:"],
+        bullets: [
+          "Use a real sender name and a subject line that matches the email.",
+          "Include your brokerage's valid postal address.",
+          "Give a clear way to opt out, and honor it within 10 business days.",
+          "Add whatever your state requires, such as your license number in California.",
+        ],
+      },
+      {
+        heading: "Email first, then the phone",
+        paragraphs: [
+          "Calls and texts carry stricter rules than email. Check numbers against the National Do Not Call Registry, and do not send marketing texts without the person's prior written consent. When a buyer replies and asks you to call, you have a warm conversation instead of a cold one.",
+          "If you need buyers to write to, our files for [Miami and California](/usa-buyer-leads) list each buyer's target area, property type, budget and timeframe, which are the four things these templates use. You can get a free sample by email first. To check whether a file pays for itself, use the [lead ROI calculator](/tools/real-estate-lead-roi-calculator).",
+        ],
+      },
+    ],
+    faqs: [
+      {
+        question: "What should the first email to a buyer lead say?",
+        answer:
+          "Say who you are, repeat the area, property type and budget you have for them, and ask if it is still right. Keep it under about 80 words and offer to send three matching listings.",
+      },
+      {
+        question: "How many times should I follow up with a buyer lead?",
+        answer:
+          "For someone who never replies: a first email, a check-in after about three days, a few useful updates, and a final email after about six weeks. Stop at once if they ask you to.",
+      },
+      {
+        question: "Can I email real estate leads I bought?",
+        answer:
+          "In the US, CAN-SPAM allows commercial email without prior consent as long as you use honest headers and subject lines, include a postal address and honor opt-outs. Your email provider may still forbid purchased lists, so check its terms, send personally and in small numbers. The UK, the EU and Canada have stricter rules.",
+      },
+    ],
+  },
+  {
     slug: "pay-at-closing-real-estate-leads",
     title: "Pay at Closing Real Estate Leads: What They Really Cost",
     seo: {
