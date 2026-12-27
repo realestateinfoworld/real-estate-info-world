@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/PageHeader";
 import { CtaBand } from "@/components/CtaBand";
+import { PRODUCTS } from "@/lib/constants";
 import { GUIDES } from "@/lib/guides";
 import { SITE_URL, jsonLd, pageMetadata } from "@/lib/seo";
 
@@ -43,6 +44,32 @@ export default function GuidesPage() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="container pb-16 md:pb-20">
+        <h2 className="font-display text-3xl text-ivory">The data behind the guides</h2>
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-sand">
+          One-time purchase, no subscription. US agents can compare both files on the{" "}
+          <Link href="/usa-buyer-leads" className="text-brand underline-offset-4 hover:text-brand-pale hover:underline">
+            USA buyer leads
+          </Link>{" "}
+          page.
+        </p>
+        <ul className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {PRODUCTS.map((product) => (
+            <li key={product.slug}>
+              <Link
+                href={`/products/${product.slug}`}
+                className="flex h-full items-center justify-between gap-4 rounded-2xl border border-line bg-surface p-5 text-ivory transition-colors hover:border-brand/40"
+              >
+                <span>{product.name}</span>
+                <span className="whitespace-nowrap text-sm font-semibold text-brand">
+                  ${product.price.toLocaleString("en-US")}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </section>
 
       <section className="container pb-16 md:pb-20">
