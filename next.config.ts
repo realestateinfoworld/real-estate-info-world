@@ -17,6 +17,10 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Read from disk at request time (lib/samples.ts), so the build can't see them.
+  outputFileTracingIncludes: {
+    "/api/sample": ["./samples/**/*"],
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },

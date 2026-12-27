@@ -51,6 +51,8 @@ export function SampleRequestForm({ product: fixedProduct, products = PRODUCTS, 
   const id = useId();
   const [chosen, setChosen] = useState<string | null>(null);
   const [email, setEmail] = useState("");
+  // The sample went out by itself, rather than being sent by the team later.
+  const [delivered, setDelivered] = useState(false);
   const [whatsapp, setWhatsapp] = useState("");
   // Country picked by the visitor, and the one their IP points to.
   const [pickedCountry, setPickedCountry] = useState<CountryCode | null>(null);
@@ -132,6 +134,7 @@ export function SampleRequestForm({ product: fixedProduct, products = PRODUCTS, 
         throw new Error(result.error || "Failed to send. Please try again.");
       }
 
+      setDelivered(result.delivered === true);
       setSentTo(
         validation.data.whatsapp ? formatInternational(validation.data.whatsapp) : validation.data.email || ""
       );
@@ -164,10 +167,15 @@ export function SampleRequestForm({ product: fixedProduct, products = PRODUCTS, 
         <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-brand/15">
           <Check className="h-6 w-6 text-brand" strokeWidth={3} />
         </div>
-        <div className="mt-4 font-display text-xl text-ivory">Sample requested</div>
+        <div className="mt-4 font-display text-xl text-ivory">
+          {delivered ? "Check your inbox" : "Sample requested"}
+        </div>
         <p className="mt-2 text-sm leading-relaxed text-sand">
-          We&apos;ll send your {product.shortName} sample {byEmail ? "by email" : "on WhatsApp"} to{" "}
-          <strong className="text-ivory">{sentTo}</strong>, usually within a few hours.
+          {delivered
+            ? `We've emailed your ${product.shortName} sample to `
+            : `We'll send your ${product.shortName} sample ${byEmail ? "by email" : "on WhatsApp"} to `}
+          <strong className="text-ivory">{sentTo}</strong>
+          {delivered ? "." : ", usually within a few hours."}
           {byEmail && " Please check your spam folder too."}
         </p>
         <a
@@ -177,7 +185,7 @@ export function SampleRequestForm({ product: fixedProduct, products = PRODUCTS, 
           onClick={() => trackGaEvent("chat_click", { channel: "whatsapp", page_path: `sample:${source}` })}
           className={buttonVariants({ className: "mt-5 w-full" })}
         >
-          Want it now? Message us on WhatsApp <ArrowRight className="h-4 w-4" />
+          {delivered ? "Questions? Message us on WhatsApp" : "Want it now? Message us on WhatsApp"} <ArrowRight className="h-4 w-4" />
         </a>
         <Link
           href={`/products/${product.slug}`}
