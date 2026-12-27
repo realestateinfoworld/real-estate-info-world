@@ -16,7 +16,6 @@ import {
   LATEST_RELEASE,
   PRODUCTS,
   TESTIMONIALS,
-  CUSTOMER_PROOF,
   formatMarketList,
   getProductsByMarket,
 } from "@/lib/constants";
@@ -273,14 +272,6 @@ export default function Home() {
             title="Trusted by brokers who close."
             className="mb-14"
           />
-          <dl className="mb-4 grid gap-4 md:grid-cols-3">
-            {CUSTOMER_PROOF.map((p) => (
-              <div key={p.value} className="flex flex-col rounded-3xl border border-line bg-surface p-8">
-                <dt className="order-2 mt-2 text-sm leading-relaxed text-stone">{p.label}</dt>
-                <dd className="order-1 text-2xl font-semibold text-ivory">{p.value}</dd>
-              </div>
-            ))}
-          </dl>
           <div className="grid gap-4 md:grid-cols-3">
             {TESTIMONIALS.map((t, i) => (
               <Reveal key={t.name} delay={i * 0.08} className="h-full">
