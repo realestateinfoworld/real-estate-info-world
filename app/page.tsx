@@ -45,7 +45,7 @@ const HOME_FAQS = [
   {
     question: "How do I pay?",
     answer:
-      "By credit or debit card, or in USDT. Pick a payment method on the dataset page. For card payments we send you a secure payment link on WhatsApp or by email. Once payment is confirmed, your file is on its way.",
+      "By credit or debit card, or in USDT. Pick a payment method on the dataset page. Card payments go through a secure payment link. Once payment is confirmed, your file is on its way.",
   },
   {
     question: "How fast is delivery?",

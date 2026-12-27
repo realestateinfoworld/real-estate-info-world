@@ -888,7 +888,7 @@ export function getFaqs(product: Product): Faq[] {
     {
       question: "How do I pay?",
       answer:
-        "By credit or debit card, or in USDT. Pick a payment method in the order box. For card payments we send you a secure payment link on WhatsApp or by email.",
+        "By credit or debit card, or in USDT. Pick a payment method in the order box. Card payments go through a secure payment link.",
     },
     {
       question: "How is the data delivered?",
@@ -954,7 +954,7 @@ export const PURCHASE_STEPS = [
   },
   {
     title: "Pay by card or crypto",
-    body: "Get a secure card payment link on WhatsApp, or pay directly in USDT, BTC, ETH or SOL and upload the receipt.",
+    body: "Pay by card through a secure payment link, or pay directly in USDT, BTC, ETH or SOL and upload the receipt.",
   },
   {
     title: "Receive your Excel file",

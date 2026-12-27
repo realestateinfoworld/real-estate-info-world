@@ -7,6 +7,22 @@ export function purchaseEmailUrl(product: Product): string {
   return `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+/** What a buyer sends us after paying by card, so we can match the payment and send the file. */
+function paidMessage(product: Product): string {
+  return `Hello, I have paid $${product.price.toLocaleString("en-US")} by card for the ${product.name}. Please send the file to this email address: `;
+}
+
+/** wa.me link for a buyer who has just paid by card. */
+export function paidWhatsappUrl(product: Product): string {
+  return `https://wa.me/${CONTACT.whatsappRaw}?text=${encodeURIComponent(paidMessage(product))}`;
+}
+
+/** mailto: link for a buyer who has just paid by card. */
+export function paidEmailUrl(product: Product): string {
+  const subject = `Paid by card: ${product.name}`;
+  return `mailto:${CONTACT.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(paidMessage(product))}`;
+}
+
 /** wa.me link that opens a chat asking for the payment link for a product. */
 export function purchaseWhatsappUrl(product: Product, name?: string): string {
   const intro = name ? `Hello, this is ${name}.` : "Hello,";

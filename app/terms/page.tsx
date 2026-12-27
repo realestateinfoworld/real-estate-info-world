@@ -26,8 +26,8 @@ export default function Terms() {
 
           <h2>2. Ordering &amp; Payment</h2>
           <p>
-            To order, submit your name and email on the product page. We then send you a secure payment link on
-            WhatsApp. Prices are shown in US dollars and are one-time payments. Your order is confirmed once payment is
+            To order, choose a payment method on the product page. Card payments are made through a secure payment
+            link. Prices are shown in US dollars and are one-time payments. Your order is confirmed once payment is
             received.
           </p>
 
