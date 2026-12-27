@@ -83,6 +83,11 @@ const FAQS = [
     answer: `Our fee is ${FEE} USD a month for one campaign in one market. The ad budget is separate: you decide how much, and you pay it directly to Meta or Google from your own account. We take no percentage of the budget and no referral fee when you close.`,
   },
   {
+    question: "How do I pay your fee?",
+    answer:
+      "By card, through a secure payment link we send you once we have agreed on the campaign. You pay for one month at a time, in advance. Nothing is charged automatically: we send a new link before each new month.",
+  },
+  {
     question: "How many leads will I get?",
     answer:
       "We do not promise a number. It depends on your market, your budget, the offer and the season. Expect the first weeks to be testing. You see the real spend and cost per lead in your own ad account the whole time.",
