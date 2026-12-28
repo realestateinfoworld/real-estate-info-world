@@ -24,6 +24,49 @@ import { MetaPixelTracker } from "@/components/MetaPixelTracker";
 import { SITE_NAME, SITE_URL, faqPageSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import { ArrowLeft, Check, FileSpreadsheet, Lock, ShieldCheck, Zap } from "lucide-react";
 
+/** Guides and calculators listed on each buyer lead page, by market. */
+const MARKET_LINKS: Record<string, { heading: string; intro: string; links: readonly { href: string; label: string }[] }> = {
+  miami: {
+    heading: "Miami guides & tools",
+    intro: "Where Miami agents find serious buyers, and how to work this file once you have it:",
+    links: MIAMI_LINKS,
+  },
+  california: {
+    heading: "California guides & tools",
+    intro: "Where California agents find serious buyers, and how to work this file once you have it:",
+    links: [
+      { href: "/guides/california-real-estate-buyer-leads", label: "How to get buyer leads in California" },
+      { href: "/guides/los-angeles-buyer-leads", label: "Los Angeles buyer leads" },
+      { href: "/guides/orange-county-real-estate-leads", label: "Orange County buyer leads" },
+      { href: "/guides/san-diego-real-estate-leads", label: "San Diego buyer leads" },
+      { href: "/guides/real-estate-buyer-lead-email-templates", label: "Email templates for buyer leads" },
+      { href: "/guides/real-estate-cold-calling-laws", label: "Cold calling laws: TCPA and Do Not Call" },
+      { href: "/tools/california-transfer-tax-calculator", label: "California transfer tax calculator" },
+      { href: "/tools/real-estate-commission-split-calculator", label: "Commission split calculator" },
+    ],
+  },
+  uk: {
+    heading: "UK guides & tools",
+    intro: "How UK agents find serious buyers, and how to work this file once you have it:",
+    links: [
+      { href: "/guides/uk-property-buyer-leads", label: "How to get property buyer leads in the UK" },
+      { href: "/guides/real-estate-cold-calling-scripts", label: "Cold calling scripts and the TPS rules" },
+      { href: "/guides/real-estate-lead-conversion-rate", label: "Realistic lead conversion rates" },
+      { href: "/tools/real-estate-lead-roi-calculator", label: "Lead ROI calculator" },
+    ],
+  },
+  dubai: {
+    heading: "Dubai guides & tools",
+    intro: "How Dubai brokers find serious buyers, and how to work this file once you have it:",
+    links: [
+      { href: "/guides/how-to-find-property-buyers-in-dubai", label: "How to find property buyers in Dubai" },
+      { href: "/guides/dubai-real-estate-cold-calling-rules", label: "Dubai cold calling rules: Circular 02-2026" },
+      { href: "/guides/where-to-buy-real-estate-leads", label: "Where to buy real estate leads" },
+      { href: "/tools/dubai-dld-fees-calculator", label: "Dubai DLD fees calculator" },
+    ],
+  },
+};
+
 type Props = {
   params: Promise<{ slug: string }>;
 };
@@ -61,6 +104,7 @@ export default async function ProductPage({ params }: Props) {
   const market = getMarket(product);
   const faqs = getFaqs(product);
   const isBuyer = product.type === "buyer";
+  const marketLinks = isBuyer ? MARKET_LINKS[product.market] : undefined;
   // A review that matches what is on the page: owners, Dubai buyers, or the general one.
   const testimonial =
     product.type === "owner" ? TESTIMONIALS[0] : product.market === "dubai" ? TESTIMONIALS[1] : TESTIMONIALS[2];
@@ -272,14 +316,12 @@ export default async function ProductPage({ params }: Props) {
               </div>
             )}
 
-            {product.market === "miami" && (
+            {marketLinks && (
               <div>
-                <h2 className="eyebrow">Miami guides &amp; tools</h2>
-                <p className="mt-4 text-[0.9375rem] leading-relaxed text-sand">
-                  Where Miami agents find serious buyers, and how to work this file once you have it:
-                </p>
+                <h2 className="eyebrow">{marketLinks.heading}</h2>
+                <p className="mt-4 text-[0.9375rem] leading-relaxed text-sand">{marketLinks.intro}</p>
                 <ul className="mt-5 grid gap-x-6 gap-y-2.5 sm:grid-cols-2">
-                  {MIAMI_LINKS.map((link) => (
+                  {marketLinks.links.map((link) => (
                     <li key={link.href}>
                       <Link
                         href={link.href}

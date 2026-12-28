@@ -2619,7 +2619,7 @@ const CORE_GUIDES: readonly Guide[] = [
     seo: {
       title: "Real Estate Cold Calling Scripts for Agents (2026)",
       description:
-        "Cold calling scripts for real estate agents in 2026 — owner, landlord, expired and buyer openers, objection handling, and the rules on calling in the US, UK and UAE.",
+        "Cold calling scripts for real estate agents in 2026: owner, landlord, expired and buyer openers, objection handling, and the calling rules in the US, UK and UAE.",
       keywords: [
         "real estate cold calling scripts",
         "cold calling scripts for real estate agents",

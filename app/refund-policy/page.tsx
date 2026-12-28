@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Refund Policy | Real Estate Info World",
-  description: "7-day refund policy for the property owner databases and buyer leads.",
+  description: "The Real Estate Info World refund policy: when you can ask for your money back within 7 days of delivery, how to contact us and how refunds are paid.",
   path: "/refund-policy",
 });
 
