@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Terms of Service | Real Estate Info World",
-  description: "Terms for purchasing and using our property owner databases and buyer leads. For real estate professionals.",
+  description: "The terms for buying and using Real Estate Info World datasets and services: what you receive, how you may use the data, payment, delivery and your duties.",
   path: "/terms",
 });
 

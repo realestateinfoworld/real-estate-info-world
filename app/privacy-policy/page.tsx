@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy | Real Estate Info World",
-  description: "Privacy policy for Real Estate Info World property data and buyer leads service.",
+  description: "How Real Estate Info World collects, uses and protects the details you share when you ask for a sample, buy a dataset or contact us, and how to reach us.",
   path: "/privacy-policy",
 });
 

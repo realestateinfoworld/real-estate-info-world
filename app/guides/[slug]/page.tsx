@@ -44,6 +44,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** Calculators US agents use, linked at the end of the Miami and California guides. */
+const US_TOOLS = TOOLS.filter((tool) => /^(real-estate|florida|california)-/.test(tool.slug));
 const DUBAI_TOOLS = TOOLS.filter((tool) => tool.slug.startsWith("dubai-"));
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric" });
@@ -102,6 +104,18 @@ export default async function GuidePage({ params }: Props) {
                 )}
               </section>
             ))}
+            {(product?.market === "miami" || product?.market === "california") && (
+              <section>
+                <h2>Free calculators for US agents</h2>
+                <ul>
+                  {US_TOOLS.map((tool) => (
+                    <li key={tool.slug}>
+                      <Link href={`/tools/${tool.slug}`}>{tool.title}</Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
           </article>
 
           {/* The dataset this guide recommends, or the free tools when it sells none */}
