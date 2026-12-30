@@ -58,6 +58,7 @@ export async function POST(request: NextRequest) {
         `2. Reply to this email (it goes straight to them) with that number and the $${STARTER_PACK.price} payment link.`,
         `3. Fewer than ${STARTER_PACK.leads}? Say so before they pay, and offer the nearest area to make up the number.`,
         `4. After payment, send the Excel file with all the columns of the full file.`,
+        `5. If they buy the full ${product.shortName} file later, charge $${(product.price - STARTER_PACK.price).toLocaleString("en-US")} (the $${STARTER_PACK.price} comes off). The normal card link charges the full price, so make a separate link.`,
         "",
         `Area: ${area}`,
         `Cut from: ${product.name}`,
