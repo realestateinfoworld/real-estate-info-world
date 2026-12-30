@@ -6,8 +6,10 @@ import { ProductCard } from "@/components/ProductCard";
 import { SampleRequestForm } from "@/components/SampleRequestForm";
 import { SectionHeading } from "@/components/SectionHeading";
 import { SheetPreview } from "@/components/SheetPreview";
+import { StarterPackCallout } from "@/components/StarterPackCallout";
 import { MARKETS, getProduct, getUnitPriceLabel } from "@/lib/constants";
 import { SITE_URL, faqPageSchema, jsonLd, pageMetadata } from "@/lib/seo";
+import { STARTER_PACK } from "@/lib/starter-pack";
 import { US_CONTACT_RULE } from "@/lib/us-rules";
 
 const PATH = "/usa-buyer-leads";
@@ -65,7 +67,7 @@ const FAQS = [
   },
   {
     question: "How much do the US buyer leads cost?",
-    answer: `Each file is $${miami.price.toLocaleString("en-US")} USD, paid once: ${getUnitPriceLabel(miami)} for Miami and ${getUnitPriceLabel(california)} for California. There is no subscription, no fee per lead and no referral fee when you close.`,
+    answer: `Each file is $${miami.price.toLocaleString("en-US")} USD, paid once: ${getUnitPriceLabel(miami)} for Miami and ${getUnitPriceLabel(california)} for California. There is no subscription, no fee per lead and no referral fee when you close. To try one area first, the starter pack is $${STARTER_PACK.price} for up to ${STARTER_PACK.leads} buyers.`,
   },
   {
     question: "Are these leads exclusive to me?",
@@ -161,6 +163,7 @@ export default function UsaBuyerLeadsPage() {
               <ProductCard key={product.slug} product={product} />
             ))}
           </div>
+          <StarterPackCallout className="mt-10" />
         </div>
       </section>
 

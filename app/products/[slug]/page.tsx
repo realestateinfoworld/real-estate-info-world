@@ -21,6 +21,7 @@ import { MIAMI_LINKS } from "@/components/MiamiSpotlight";
 import { GaEvent } from "@/components/GaEvent";
 import { getGuideForProduct } from "@/lib/guides";
 import { MetaPixelTracker } from "@/components/MetaPixelTracker";
+import { STARTER_PACK } from "@/lib/starter-pack";
 import { SITE_NAME, SITE_URL, faqPageSchema, jsonLd, pageMetadata } from "@/lib/seo";
 import { ArrowLeft, Check, FileSpreadsheet, Lock, ShieldCheck, Zap } from "lucide-react";
 
@@ -371,6 +372,17 @@ export default async function ProductPage({ params }: Props) {
               </div>
 
               <PaymentChooser product={product} />
+
+              {isBuyer && (
+                <Link
+                  href={`${STARTER_PACK.path}?dataset=${product.slug}`}
+                  className="mt-4 block rounded-2xl border border-brand/25 bg-brand/[0.05] p-4 text-sm leading-relaxed text-sand transition-colors hover:border-brand/50"
+                >
+                  <span className="font-semibold text-ivory">Only work one area?</span> Get up to{" "}
+                  {STARTER_PACK.leads} buyers for it for ${STARTER_PACK.price}.{" "}
+                  <span className="font-semibold text-brand">See the starter pack →</span>
+                </Link>
+              )}
 
               <a
                 href={questionWhatsappUrl(product)}

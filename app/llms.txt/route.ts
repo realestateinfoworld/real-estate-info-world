@@ -65,6 +65,7 @@ ${guides}
 - [Home](${SITE_URL}/)
 - [All datasets](${SITE_URL}/products)
 - [Buyer leads for US agents](${SITE_URL}/usa-buyer-leads): Miami and California buyer files, prices, contact rules and a free sample by email
+- [Buyer leads starter pack](${SITE_URL}/starter-pack): up to 150 buyer leads for one area, cut from the Miami, California, Dubai or UK file; $199 one-time; the number of buyers is confirmed before payment
 - [Ads management for real estate agents](${SITE_URL}/real-estate-ads-management): Facebook, Instagram and Google ads run in the agent's own ad account; leads go only to that agent; $1,000 a month plus ad budget
 - [Free sample](${SITE_URL}/free-sample): request a free sample of any dataset before buying
 - [All guides](${SITE_URL}/guides)
