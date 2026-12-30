@@ -8,7 +8,7 @@ import { StarterPackForm } from "@/components/StarterPackForm";
 import { getMarket, getUnitPriceLabel } from "@/lib/constants";
 import { DUBAI_COLD_CALLING_GUIDE, DUBAI_OWNER_CONTACT_RULE_PLAIN } from "@/lib/dubai-rules";
 import { SITE_NAME, SITE_URL, faqPageSchema, jsonLd, pageMetadata } from "@/lib/seo";
-import { STARTER_PACK, STARTER_PRODUCTS } from "@/lib/starter-pack";
+import { STARTER_CREDIT, STARTER_PACK, STARTER_PRODUCTS } from "@/lib/starter-pack";
 import { US_CONTACT_RULE } from "@/lib/us-rules";
 
 const { path: PATH, price, leads } = STARTER_PACK;
@@ -37,6 +37,7 @@ const POINTS = [
   "Name, email, phone, budget and buying timeframe",
   "An Excel file you can import into your CRM",
   `$${price} one-time, with the same 7-day refund policy as the full files`,
+  `$${price} off the full file for that market if you buy it later`,
 ];
 
 const STEPS = [
@@ -60,6 +61,14 @@ const FAQS = [
     answer: `It costs less in total but more per lead: about $${(price / leads).toFixed(2)} each with ${leads} leads. ${STARTER_PRODUCTS.map(
       (p) => `The full ${getMarket(p).name} file is $${p.price.toLocaleString("en-US")} (${getUnitPriceLabel(p)})`
     ).join(". ")}. If you work across a whole market, the full file is better value.`,
+  },
+  {
+    question: "Can I upgrade to the full file later?",
+    answer: `Yes. ${STARTER_CREDIT} For example, the full ${getMarket(STARTER_PRODUCTS[0]).name} file would cost you $${(
+      STARTER_PRODUCTS[0].price - price
+    ).toLocaleString("en-US")} instead of $${STARTER_PRODUCTS[0].price.toLocaleString(
+      "en-US"
+    )}. Email us before you order and we'll send a payment link for the lower price.`,
   },
   {
     question: "Are these leads exclusive to me?",

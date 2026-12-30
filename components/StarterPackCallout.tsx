@@ -19,7 +19,8 @@ export function StarterPackCallout({ className }: { className?: string }) {
         </h3>
         <p className="mt-2 text-[0.9375rem] leading-relaxed text-sand">
           Up to {STARTER_PACK.leads} buyers looking in the area you choose, with the same columns as the full file. We
-          tell you how many we have before you pay.
+          tell you how many we have before you pay, and take the ${STARTER_PACK.price} off if you buy the full file for
+          that market later.
         </p>
       </div>
       <Link href={STARTER_PACK.path} className={buttonVariants({ size: "lg", className: "flex-shrink-0" })}>

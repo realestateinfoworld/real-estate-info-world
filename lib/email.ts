@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 import { CONTACT, type Product } from "@/lib/constants";
-import { OTHER_AREA, STARTER_PACK, starterAreaLabel, starterWhatsappUrl } from "@/lib/starter-pack";
+import { OTHER_AREA, STARTER_CREDIT, STARTER_PACK, starterAreaLabel, starterWhatsappUrl } from "@/lib/starter-pack";
 import { followUpWithVisitorUrl, purchaseWhatsappUrl, sampleWhatsappUrl } from "@/lib/whatsapp";
 
 const resend = process.env.RESEND_API_KEY
@@ -219,7 +219,7 @@ export function starterPackEmail(product: Product, area: string): {
     area === OTHER_AREA
       ? "Reply to this email with the area you work in. We'll count the buyers we have for it and send you the number."
       : "We're counting the buyers we have for your area. You'll get the number by email, usually within a few hours.";
-  const terms = `If it works for you, we send a secure payment link for $${STARTER_PACK.price} USD, one-time. Nothing has been charged.`;
+  const terms = `If it works for you, we send a secure payment link for $${STARTER_PACK.price} USD, one-time. Nothing has been charged. ${STARTER_CREDIT}`;
 
   const text = [
     "Hi,",

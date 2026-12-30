@@ -17,6 +17,12 @@ export const STARTER_PRODUCTS: readonly Product[] = [
   "uk-buyer-leads",
 ].map((slug) => getProduct(slug)!);
 
+/**
+ * The pack's price comes off the full file for the same market. The card links
+ * charge the full price, so the team sends a separate link for the difference.
+ */
+export const STARTER_CREDIT = `If you buy the full file for the same market later, we take the $${STARTER_PACK.price} off its price.`;
+
 /** For a buyer whose area is not in the list: the team asks which one by email. */
 export const OTHER_AREA = "Another area (we'll ask you)";
 
