@@ -42,6 +42,9 @@ export function Footer() {
               <Link href="/usa-buyer-leads" className={linkClass}>
                 Buyer leads for US agents
               </Link>
+              <Link href="/starter-pack" className={linkClass}>
+                $199 starter pack: one area
+              </Link>
               <Link href="/real-estate-ads-management" className={linkClass}>
                 Ads management for agents
               </Link>

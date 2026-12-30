@@ -2,6 +2,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { ProductGrid } from "@/components/ProductGrid";
+import { StarterPackCallout } from "@/components/StarterPackCallout";
 import { SectionHeading } from "@/components/SectionHeading";
 import { HowItWorks } from "@/components/HowItWorks";
 import { CtaBand } from "@/components/CtaBand";
@@ -37,7 +38,7 @@ const PRODUCTS_FAQS = [
   {
     question: "How much do real estate buyer leads cost?",
     answer:
-      "Our buyer lead files cost from $750 (UK) to $1,500 (Miami and California), paid once for the whole file. There is no subscription and no fee per lead or at closing.",
+      "Our buyer lead files cost from $750 (UK) to $1,500 (Miami and California), paid once for the whole file. There is no subscription and no fee per lead or at closing. To try one area first, the starter pack is $199 for up to 150 buyers.",
   },
   {
     question: "What is in a real estate leads list?",
@@ -66,6 +67,7 @@ export default function ProductsPage() {
 
       <section className="container py-16 md:py-20">
         <ProductGrid />
+        <StarterPackCallout className="mt-10" />
       </section>
 
       {/* Comparison */}

@@ -826,7 +826,7 @@ export function getMarketForPath(pathname: string): Market {
     const product = getProduct(pathname.slice(prefix.length).split("/")[0]);
     if (product) return MARKETS[product.market];
   }
-  if (pathname === "/usa-buyer-leads") return MARKETS.miami;
+  if (pathname === "/usa-buyer-leads" || pathname === "/starter-pack") return MARKETS.miami;
   return MARKETS.dubai;
 }
 

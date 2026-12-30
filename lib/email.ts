@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { CONTACT, type Product } from "@/lib/constants";
+import { OTHER_AREA, STARTER_PACK, starterAreaLabel, starterWhatsappUrl } from "@/lib/starter-pack";
 import { followUpWithVisitorUrl, purchaseWhatsappUrl, sampleWhatsappUrl } from "@/lib/whatsapp";
 
 const resend = process.env.RESEND_API_KEY
@@ -191,6 +192,61 @@ export function sampleConfirmationEmail(product: Product, byEmail = false): {
           <p style="margin:0;font-size:14px;color:#475467">Questions? Just reply to this email.</p>`);
 
   return { subject: `Your free ${product.shortName} sample is on its way`, text, html };
+}
+
+/** Confirmation of a starter pack request: we check the area first, then send a payment link. */
+export async function sendStarterPackConfirmation({
+  to,
+  product,
+  area,
+}: {
+  to: string;
+  product: Product;
+  area: string;
+}): Promise<boolean> {
+  return send({ to, replyTo: CONTACT.email, ...starterPackEmail(product, area) });
+}
+
+/** Subject, text and HTML of the starter pack confirmation (pure, for testing). */
+export function starterPackEmail(product: Product, area: string): {
+  subject: string;
+  text: string;
+  html: string;
+} {
+  const label = starterAreaLabel(product, area);
+  const whatsappUrl = starterWhatsappUrl(product, area);
+  const next =
+    area === OTHER_AREA
+      ? "Reply to this email with the area you work in. We'll count the buyers we have for it and send you the number."
+      : "We're counting the buyers we have for your area. You'll get the number by email, usually within a few hours.";
+  const terms = `If it works for you, we send a secure payment link for $${STARTER_PACK.price} USD, one-time. Nothing has been charged.`;
+
+  const text = [
+    "Hi,",
+    "",
+    `Thanks for asking for the ${STARTER_PACK.name}: up to ${STARTER_PACK.leads} buyer leads for ${label}.`,
+    "",
+    next,
+    "",
+    terms,
+    "",
+    `Prefer WhatsApp? ${whatsappUrl}`,
+    "",
+    "Questions? Just reply to this email.",
+    "",
+    "Real Estate Info World",
+    "https://realestate-info.world",
+  ].join("\n");
+
+  const html = emailShell(`
+          <p style="margin:0 0 16px;font-size:16px">Hi,</p>
+          <p style="margin:0 0 16px;font-size:16px;line-height:1.5">Thanks for asking for the <strong>${escapeHtml(STARTER_PACK.name)}</strong>: up to ${STARTER_PACK.leads} buyer leads for <strong>${escapeHtml(label)}</strong>.</p>
+          <p style="margin:0 0 16px;font-size:16px;line-height:1.5">${escapeHtml(next)}</p>
+          <p style="margin:0 0 24px;font-size:16px;line-height:1.5">${escapeHtml(terms)}</p>
+          ${emailButton(whatsappUrl, "Ask on WhatsApp instead")}
+          <p style="margin:0;font-size:14px;color:#475467">Questions? Just reply to this email.</p>`);
+
+  return { subject: `Your starter pack request: ${label}`, text, html };
 }
 
 /**
